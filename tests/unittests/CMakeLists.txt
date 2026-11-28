@@ -21,7 +21,6 @@ target_sources(unit_tests PRIVATE unit_test_main.cpp)
 
 target_compile_definitions(unit_tests PRIVATE
     TESTCOMMANDLINEENABLED=1
-    BUILD_FOR_TESTING=1
 )
 
 target_include_directories(unit_tests PRIVATE $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}>)
