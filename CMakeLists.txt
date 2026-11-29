@@ -28,7 +28,7 @@ find_package(Boost 1.87.0 REQUIRED COMPONENTS system charconv program_options)
 # This is an optimization of the build process and disc space. The library
 # and the unit tests do depend on doctest and the boost libraries.
 
-
+list(APPEND CMAKE_CTEST_ARGUMENTS "--output-on-failure")
 include(CTest)
 enable_testing()
 
