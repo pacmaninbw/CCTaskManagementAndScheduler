@@ -9,29 +9,11 @@
 // Project Header Files
 #include "CommandLineParser.h"
 #include "commonTestValues.h"
-#if 0
-#include "GoalQueryProcessor.h"
-#include "NoteQueryProcessor.h"
-#include "NoteModel.h"
-#include "OrganizationModel.h"
-#include "OrganizationQueryProcessor.h"
-#include "ScheduleItemModel.h"
-#include "ScheduleItemQueryProcessor.h"
-#include "TaskModel.h"
-#include "TaskQueryProcessor.h"
-#include "TestDBConnection.h"
-#include "TestStatus.h"
-#include "UserGoalModel.h"
-#include "UserModel.h"
-#include "UserQueryProcessor.h"
-#include "UtilityTimer.h"
-#endif
-
 #include "unit_test_GoalQueryProcessor.h"
 #include "unit_test_NoteModel.h"
 #include "unit_test_NoteQueryProcessor.h"
 #include "unit_test_OrganizationModel.h"
-#include "unit_test_OrganizationQueryProcessor.h"
+//#include "unit_test_OrganizationQueryProcessor.h"
 #include "unit_test_ScheduleItemModel.h"
 //#include "unit_test_ScheduleItemQueryProcessor.h"
 #include "unit_test_TaskModel.h"
@@ -208,27 +190,11 @@ int main(int argc, char* argv[])
 		if (const auto progOptions = parseCommandLine(argc, argv); progOptions.has_value())
 		{
 			programOptions = *progOptions;
-#if 0
-            UtilityTimer stopWatch;
 
             // User a common date to reduce the differences in the regression test
             // output. The date chosen is the date development started.
             common::initCommonTestValues("2024-05-14 08:31:53");
 
-            allTestsPassed = runAllTests();
-	
-            if (programOptions.enableExecutionTime)
-			{
-                stopWatch.stopTimerAndReport("Unit and Integration testing of all models MySQL database\n");
-			}
-
-            if (!allTestsPassed)
-            {
-                std::cerr << "Some tests FAILED!!!";
-                return EXIT_FAILURE;
-            }
-        }
-#endif
             context.setOption("order-by", "name");
 
             context.applyCommandLine(argc, argv);
