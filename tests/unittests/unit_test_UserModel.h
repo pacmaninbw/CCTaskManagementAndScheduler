@@ -157,6 +157,11 @@ TEST_CASE("B2 Test UserModel Insert")
         REQUIRE_EQ(unitTestUser.insert(), true);
     }
 
+    if (unitTestUser.m_verboseOutput)
+    {
+        std::cout << unitTestUser << std::endl;
+    }
+
     SUBCASE("B2.2 Force Exception")
     {
         unitTestUser.m_forceException = true;
@@ -165,15 +170,27 @@ TEST_CASE("B2 Test UserModel Insert")
         // the code handles the exception properly.
         unitTestUser.m_primaryKey = 0;
         REQUIRE_FALSE(unitTestUser.insert());
+        std::string expectedError = "Forcing Exception in CoreDBInterface::coRoutineGetFormatOptions";
+        REQUIRE(unitTestUser.getAllErrorMessages() == doctest::Contains(expectedError));
+        if (unitTestUser.m_verboseOutput)
+        {
+            std::cerr << unitTestUser.getAllErrorMessages() << std::endl;
+        }
     }
 
-    // Remove a required value and make sure the insert fails.S
+    // Remove a required value and make sure the insert fails.
     SUBCASE("B2.3 Missing Require Value")
     {
         unitTestUser.m_forceException = false;
         unitTestUser.m_primaryKey = 0;
         unitTestUser.m_lastName.clear();
         REQUIRE_FALSE(unitTestUser.insert());
+        std::string expectedError = "Missing User required Last Name!";
+        REQUIRE(unitTestUser.getAllErrorMessages() == doctest::Contains(expectedError));
+        if (unitTestUser.m_verboseOutput)
+        {
+            std::cerr << unitTestUser.getAllErrorMessages() << std::endl;
+        }
     }
 }
 
