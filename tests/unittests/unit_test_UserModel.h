@@ -9,6 +9,7 @@
 
 // Standard C++ Header Files
 
+// Test fixture to expose protected variables to unit testing.
 class unit_test_UserModel : public UserModel
 {
 public:
@@ -159,10 +160,14 @@ TEST_CASE("B2 Test UserModel Insert")
     SUBCASE("B2.2 Force Exception")
     {
         unitTestUser.m_forceException = true;
+        // Since the previous test was successful, the object primary key was set
+        // which would prevent the insert from executing. This test is to see if
+        // the code handles the exception properly.
         unitTestUser.m_primaryKey = 0;
         REQUIRE_FALSE(unitTestUser.insert());
     }
 
+    // Remove a required value and make sure the insert fails.S
     SUBCASE("B2.3 Missing Require Value")
     {
         unitTestUser.m_forceException = false;
