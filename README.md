@@ -25,20 +25,16 @@ Significant portions of the code were posted on the [Stack Overflow Code Review 
 
 ## Test Coverage  
 
-The models and database used by the tool access are tested separately. The test coverage of the models and database used by the tool is currently 95.7%.  
-
-Regression testing is automated with shell scripts using sh rather than bash.  
-
-![Test coverage of models and database access](images/ModelOnlyTestCoverage_06232026.png)
-
-There is a list of known issues.
+Currently rebuilding all testing using CTests and doctest.
 
 ## Development Environment  
  - Ubuntu 24.04  
  - g++ 14.2.0  
  - C++23
  - Qt 6.10.3  
- - cmake 4.3.3  
+ - cmake 4.5
+ - ctest 4.5
+ - doctest 2.5
  - Boost 187  
  - mariadb  Ver 15.1 Distrib 10.11.14-MariaDB
 
