@@ -27,7 +27,7 @@ target_include_directories(unit_tests PRIVATE $<BUILD_INTERFACE:${CMAKE_SOURCE_D
 
 target_include_directories(unit_tests PRIVATE $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>)
 
-target_compile_options(unit_tests PRIVATE -Wall -Wextra -pedantic -Werror -g -fprofile-arcs -ftest-coverage -lgcov)
+target_compile_options(unit_tests PRIVATE -Wall -Wextra -pedantic -Werror -g -fprofile-arcs -ftest-coverage --coverage -fprofile-update=atomic -pthread -lgcov)
 
 target_compile_features(unit_tests PRIVATE cxx_std_23)
 
