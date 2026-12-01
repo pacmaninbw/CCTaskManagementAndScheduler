@@ -17,7 +17,7 @@ public:
     {
         // Since this is unit testing, set m_selfTest to true, this prevents
         // the generated code from being executed and stored in the database.
-        m_selfTest = true;
+        setSelfTest(true);
     }
 // Member variables from CoreDBInterface or ModelDBInterface
     using UserModel::m_primaryKey;
@@ -166,6 +166,7 @@ TEST_CASE("B2 Test UserModel Insert")
 
     if (unitTestUser.m_verboseOutput)
     {
+        unitTestUser.m_showTimeStamps = true;
         std::cout << unitTestUser << std::endl;
     }
 
@@ -193,6 +194,34 @@ TEST_CASE("B2 Test UserModel Insert")
         unitTestUser.m_lastName.clear();
         REQUIRE_FALSE(unitTestUser.insert());
         std::string expectedError = "Missing User required Last Name!";
+        REQUIRE(unitTestUser.getAllErrorMessages() == doctest::Contains(expectedError));
+        if (unitTestUser.m_verboseOutput)
+        {
+            std::cerr << unitTestUser.getAllErrorMessages() << std::endl;
+        }
+    }
+
+    SUBCASE("B2.4 Already in database")
+    {
+        unitTestUser.m_forceException = false;
+        unitTestUser.m_primaryKey = 0;
+        unitTestUser.setUserID(1);
+        REQUIRE_FALSE(unitTestUser.insert());
+        std::string expectedError = "already in Database, use Update!";
+        REQUIRE(unitTestUser.getAllErrorMessages() == doctest::Contains(expectedError));
+        if (unitTestUser.m_verboseOutput)
+        {
+            std::cerr << unitTestUser.getAllErrorMessages() << std::endl;
+        }
+    }
+
+    SUBCASE("B2.5 Not modified")
+    {
+        unitTestUser.m_forceException = false;
+        unitTestUser.m_primaryKey = 0;
+        unitTestUser.clearModified();
+        REQUIRE_FALSE(unitTestUser.insert());
+        std::string expectedError = " not modified!";
         REQUIRE(unitTestUser.getAllErrorMessages() == doctest::Contains(expectedError));
         if (unitTestUser.m_verboseOutput)
         {
@@ -233,6 +262,19 @@ TEST_CASE("B3 Unit Test UserModel update")
             std::cerr << unitTestUser.getAllErrorMessages() << std::endl;
         }
     }
+
+    SUBCASE("B3.3 Not modified")
+    {
+        unitTestUser.m_forceException = false;
+        unitTestUser.clearModified();
+        REQUIRE_FALSE(unitTestUser.update());
+        std::string expectedError = " not modified!";
+        REQUIRE(unitTestUser.getAllErrorMessages() == doctest::Contains(expectedError));
+        if (unitTestUser.m_verboseOutput)
+        {
+            std::cerr << unitTestUser.getAllErrorMessages() << std::endl;
+        }
+    }
 }
 
 TEST_CASE("B4 Unit Test UserModel delete")
@@ -262,6 +304,100 @@ TEST_CASE("B4 Unit Test UserModel delete")
         REQUIRE_FALSE(unitTestUser.hide(1));
         std::string expectedError = "Forcing Exception in CoreDBInterface::coRoutineGetFormatOptions";
         REQUIRE(unitTestUser.getAllErrorMessages() == doctest::Contains(expectedError));
+    }
+
+    SUBCASE("B3.3 Not in database")
+    {
+        unitTestUser.m_primaryKey = 0;
+        REQUIRE_FALSE(unitTestUser.hide(1));
+        std::string expectedError = "not in Database, nothing to delete!";
+        REQUIRE(unitTestUser.getAllErrorMessages() == doctest::Contains(expectedError));
+    }
+}
+
+TEST_CASE("B5 Unit Test User Model automatic user name generation")
+{
+    unit_test_UserModel unitTestUser;
+
+    unitTestUser.setLastName("AnyLastName");
+    unitTestUser.setFirstName("AnyFirstName");
+    unitTestUser.setMiddleInitial("A");
+    unitTestUser.setEmail("AnyEmail@AnyDomain.dom");
+    unitTestUser.setLastModifiedBy(1);
+    unitTestUser.setLastLogin(common::TestTimeStampValue);
+    unitTestUser.setCreatedTimeStamp(common::TestTimeStampValue);
+    unitTestUser.setLastModifiedTimeStamp(common::TestTimeStampValue);
+
+    std::string testValue(unitTestUser.getLastName());
+    testValue += unitTestUser.getFirstName();
+    testValue += unitTestUser.getMiddleInitial();
+
+    SUBCASE("B5.1 Generate user name and password")
+    {
+        unitTestUser.autoGenerateLoginAndPassword();
+        REQUIRE_EQ(testValue, unitTestUser.getLoginName());
+        REQUIRE_EQ(testValue, unitTestUser.getPassword());
+        bool insertPassed = unitTestUser.insert();
+        if (!insertPassed)
+        {
+            std::cerr << "unitTestUser.m_selfTest = " << (unitTestUser.m_selfTest? "TRUE": "FALSE") << std::endl;
+            std::cerr << "Insert Failed " << unitTestUser.getAllErrorMessages() << std::endl;
+        }
+        CHECK_EQ(true, insertPassed);
+    }
+
+    SUBCASE("B5.2 Generate user name and password")
+    {
+        unitTestUser.setPassword("AnyPassword");
+        unitTestUser.setLoginName("AnyLoginName");
+        unitTestUser.autoGenerateLoginAndPassword();
+        REQUIRE_EQ("AnyLoginName", unitTestUser.getLoginName());
+        REQUIRE_EQ("AnyPassword", unitTestUser.getPassword());
+        bool insertPassed = unitTestUser.insert();
+        if (!insertPassed)
+        {
+            std::cerr << "unitTestUser.m_selfTest = " << (unitTestUser.m_selfTest? "TRUE": "FALSE") << std::endl;
+            std::cerr << "Insert Failed " << unitTestUser.getAllErrorMessages() << std::endl;
+        }
+        REQUIRE_EQ(true, insertPassed);
+    }
+}
+
+TEST_CASE("B6 Test UserModel save function")
+{
+    unit_test_UserModel unitTestUser;
+
+    unitTestUser.setLastName("AnyLastName");
+    unitTestUser.setFirstName("AnyFirstName");
+    unitTestUser.setMiddleInitial("A");
+    unitTestUser.setEmail("AnyEmail@AnyDomain.dom");
+
+    SUBCASE("B6.1 Missing Require values")
+    {
+        REQUIRE_FALSE(unitTestUser.save());
+        std::string expectedError = "Missing User required ";
+        REQUIRE(unitTestUser.getAllErrorMessages() == doctest::Contains(expectedError));
+    }
+
+    SUBCASE("B6.2 Not Modified")
+    {
+        unitTestUser.clearModified();
+        REQUIRE_FALSE(unitTestUser.save());
+        std::string expectedError = "not modified, no changes to save";
+        REQUIRE(unitTestUser.getAllErrorMessages() == doctest::Contains(expectedError));
+    }
+
+    SUBCASE("B6.3 should insert")
+    {
+        unitTestUser.autoGenerateLoginAndPassword();
+        REQUIRE(unitTestUser.save());
+    }
+
+    SUBCASE("B6.4 should update")
+    {
+        unitTestUser.autoGenerateLoginAndPassword();
+        unitTestUser.setUserID(1);
+        REQUIRE(unitTestUser.save());
     }
 }
 
