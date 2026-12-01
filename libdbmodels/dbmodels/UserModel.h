@@ -62,7 +62,7 @@ public:
     std::string getPassword() const noexcept { return m_password; };
     std::string getStartTime() const noexcept { return m_preferences.startTime; };
     std::string getEndTime() const noexcept { return m_preferences.endTime; };
-    std::size_t getUserID() const noexcept { return m_primaryKey; };
+    std::size_t getUserID() const noexcept { return getPrimaryKey(); };
     std::optional<std::chrono::system_clock::time_point> getLastLogin() const noexcept { return m_lastLogin; };
     std::size_t getOrganizationID() const { return m_organizationId.value_or(0); };
     bool isPriorityInSchedule() const noexcept { return m_preferences.includePriorityInSchedule; };
@@ -82,7 +82,7 @@ public:
     void setMinorPriorityInSchedule(bool inSchedule) noexcept;
     void setUsingLettersForMaorPriority(bool usingLetters) noexcept;
     void setSeparatingPriorityWithDot(bool separate) noexcept;
-    void setUserID(std::size_t UserID) noexcept { setPrimaryKey(UserID, true); };
+    void setUserID(std::size_t UserID) noexcept { setPrimaryKey(UserID); };
     void setLastLogin(std::chrono::system_clock::time_point dateAndTime) noexcept;
     void setOrganizationID(std::size_t organizationId) noexcept;
 /*
@@ -147,43 +147,6 @@ protected:
     UserPreferences m_preferences;
     std::optional<std::chrono::system_clock::time_point> m_lastLogin;
     std::optional<std::size_t> m_organizationId;
-
-/*
- * Unit testing, self testing.
- */
-    virtual void selfTestResetAllValues() noexcept override;
-    virtual TestStatus testEqualityOperator() noexcept override;
-    virtual TestStatus testAllInsertFailures() override;
-    virtual void testOutput() noexcept override
-    {
-        std::cout << "Test Output: " << *this << "\n";
-    };
-    virtual std::vector<AttributeTestFunction> initAttributeAccessTests() noexcept override;
-    TestStatus testUserIdAccesss() noexcept;
-    TestStatus testLastNameAccess() noexcept;
-    TestStatus testFirstNameAccess() noexcept;
-    TestStatus testMiddleInitialAccess() noexcept;
-    TestStatus testLoginNameAccess() noexcept;
-    TestStatus testPassWordAccess() noexcept;
-    TestStatus testCreatedDateAcfcess() noexcept;
-    TestStatus testLastLoginAccess() noexcept;
-    TestStatus testEmailAccess() noexcept;
-    TestStatus testOrganizationAccess() noexcept;
-    TestStatus testStartTimeAccess() noexcept;
-    TestStatus testEndTimeAccesss() noexcept;
-    TestStatus testLastModifiedAccess() noexcept;
-    TestStatus testLastModifiedByUserAccess() noexcept;
-    TestStatus testIncludePriorityInScheduleAccess() noexcept;
-    TestStatus testIncludeMinorPriorityInScheduleAccess() noexcept;
-    TestStatus testUseLetterForMajorPriorityAccess() noexcept;
-    TestStatus testSeparateMajorAndMinorWithDotAccess() noexcept;
-
-    virtual std::vector<ExceptionTestElement> initExceptionTests() noexcept override;
-    virtual TestStatus testExceptionInsert() noexcept override;
-    virtual TestStatus testExceptionUpdate() noexcept override;
-    virtual TestStatus testExceptionHide() noexcept override;
-
-    void initValidTestValues() noexcept;
 
 private:
 // Preference subfield indexes
