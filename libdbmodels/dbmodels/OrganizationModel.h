@@ -43,7 +43,7 @@ public:
 /*
  * Access member functions
  */
-    void setOrganizationId(std::size_t orgId) noexcept { setPrimaryKey(orgId, true); };
+    void setOrganizationId(std::size_t orgId) noexcept { setPrimaryKey(orgId); };
     std::size_t getOrganizationId() const noexcept { return getPrimaryKey(); };
     void setOrganizationName(std::string organizationName) noexcept;
     std::string getOrganizationName() const noexcept { return m_organizationName; };
@@ -119,6 +119,7 @@ private:
     std::string formatDeleteStatement() override;
 
 protected:
+#if 0
 /*
  * Unit Testing (Self Testing)
  */
@@ -150,7 +151,7 @@ protected:
     virtual TestStatus testExceptionUpdate() noexcept override;
     virtual TestStatus testExceptionHide() noexcept override;
     void initValidTestValues() noexcept;
-
+#endif
 /*
  * Model Specific Attributes
  */

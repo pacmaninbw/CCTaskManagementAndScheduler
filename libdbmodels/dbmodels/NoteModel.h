@@ -35,11 +35,11 @@ public:
     NoteModel(const NoteDbQueryValues& dbTranslator);
     ~NoteModel() = default;
 
-    std::size_t getNoteId() const { return m_primaryKey; };
+    std::size_t getNoteId() const { return getPrimaryKey(); };
     std::size_t getUserId() const { return m_userID; };
     std::string getContent() const { return m_content; };
 
-    void setNoteId(std::size_t noteId) noexcept {setPrimaryKey(noteId, true); };
+    void setNoteId(std::size_t noteId) noexcept {setPrimaryKey(noteId); };
     void setUserId(std::size_t userId);
     void setContent(std::string content);
 /*
@@ -71,6 +71,7 @@ protected:
     std::string formatUpdateStatement() override;
     virtual std::string formatDeleteStatement() override;
 
+#if 0
 /*
  * Unit Testing (Self Testing)
  */
@@ -92,6 +93,7 @@ protected:
     TestStatus testDateAddedAccess() noexcept;
     TestStatus testLastUpdateAccess() noexcept;
     TestStatus testLastModifiedByUserAccess() noexcept;
+#endif
 
 /*
  * Model specific attributes

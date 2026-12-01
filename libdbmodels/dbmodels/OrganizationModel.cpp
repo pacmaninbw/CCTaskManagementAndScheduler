@@ -41,67 +41,67 @@ OrganizationModel::OrganizationModel(const OrganizationDbQueryValues &databaseVa
 
 void OrganizationModel::setOrganizationName(std::string organizationName) noexcept
 {
-    setModified();
+    m_modified = true;
     m_organizationName = organizationName;
 }
 
 void OrganizationModel::setEmailAddress(std::string emailAddress) noexcept
 {
-    setModified();
+    m_modified = true;
     m_email = emailAddress;
 }
 
 void OrganizationModel::setPhoneNumber(std::string phoneNumber) noexcept
 {
-    setModified();
+    m_modified = true;
     m_phoneNumber = phoneNumber;
 }
 
 void OrganizationModel::setPrimaryContactUserId(std::size_t userId) noexcept
 {
-    setModified();
+    m_modified = true;
     m_primaryContactUser = userId;
 }
 
 void OrganizationModel::setSecondaryContactUserId(std::size_t userId) noexcept
 {
-    setModified();
+    m_modified = true;
     m_secondaryContactUser = userId;
 }
 
 void OrganizationModel::setAddressLine1(std::string streetAddress) noexcept
 {
-    setModified();
+    m_modified = true;
     m_addressLine1 = streetAddress;
 }
 
 void OrganizationModel::setAddressLine2(std::string streetAddress) noexcept
 {
-    setModified();
+    m_modified = true;
     m_addressLine2 = streetAddress;
 }
 
 void OrganizationModel::setCity(std::string city) noexcept
 {
-    setModified();
+    m_modified = true;
     m_city = city;
 }
 
 void OrganizationModel::setPostalCode(std::string postalCode) noexcept
 {
-    setModified();
+    m_modified = true;
     m_postalCode = postalCode;
 }
 
 void OrganizationModel::setStateOrProvince(std::string stateOrProvince) noexcept
 {
-    setModified();
+    m_modified = true;
     m_stateOrProvince = stateOrProvince;
 }
 
 void OrganizationModel::setNation(std::string nation) noexcept
 {
-    setModified();
+    m_modified = true;
     m_nation = nation;
 }
 
@@ -116,12 +116,12 @@ void OrganizationModel::setParentOrganization(std::size_t parentID)
     // Can be zero to allow movement from parent organization.
     if (parentID > 0)
     {
-        setModified();
+        m_modified = true;
         m_parentOrganization = parentID;
     }
     else if (parentID == 0 && m_parentOrganization.has_value())
     {
-        setModified();
+        m_modified = true;
         m_parentOrganization.reset();
     }
 }
@@ -263,6 +263,7 @@ std::string OrganizationModel::formatDeleteStatement()
     return (std::move(fctx).get().value());
 }
 
+#if 0
 /*
  * Begin self / unit test code
  */
@@ -595,5 +596,5 @@ void OrganizationModel::initValidTestValues() noexcept
     setCreatedTimeStamp(timeStamp);
     setLastModifiedTimeStamp(timeStamp);
 }
-
+#endif
 

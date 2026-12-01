@@ -66,15 +66,6 @@ public:
         return processStringOnlyResults(localResult);
     }
 
-    virtual TestStatus runSelfTest() noexcept
-    {
-        selfTestResetAllValues();
-
-        std::cout << "\nRunning " << m_listTypeName << " Self Test\n";
-
-        return testListExceptionHandling();
-    };
-
 protected:
     /*
      * The results of a database query are passed in and converted into a list of

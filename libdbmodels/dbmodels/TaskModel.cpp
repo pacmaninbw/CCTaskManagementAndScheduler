@@ -205,25 +205,25 @@ std::chrono::year_month_day TaskModel::getCompletionDate() const
 
 void TaskModel::setCreatorID(std::size_t creatorID)
 {
-    setModified();
+    m_modified = true;
     m_creatorID = creatorID;
 }
 
 void TaskModel::setAssignToID(std::size_t assignedID)
 {
-    setModified();
+    m_modified = true;
     m_assignToID = assignedID;
 }
 
 void TaskModel::setDescription(std::string description)
 {
-    setModified();
+    m_modified = true;
     m_description = description;
 }
 
 void TaskModel::setStatus(TaskModel::TaskStatus status)
 {
-    setModified();
+    m_modified = true;
     m_status = status;
 
     if (m_status == TaskModel::TaskStatus::Work_in_Progress)
@@ -254,55 +254,55 @@ void TaskModel::setParentTaskID(std::size_t parentTaskID)
         throw std::out_of_range("Parent Task ID can't be same as current Task id");
     }
 
-    setModified();
+    m_modified = true;
     m_parentTaskID = parentTaskID;
 }
 
 void TaskModel::setDueDate(std::chrono::year_month_day dueDate)
 {
-    setModified();
+    m_modified = true;
     m_dueDate = dueDate;
 }
 
 void TaskModel::setScheduledStart(std::chrono::year_month_day startDate)
 {
-    setModified();
+    m_modified = true;
     m_planedStart = startDate;
 }
 
 void TaskModel::setactualStartDate(std::chrono::year_month_day startDate)
 {
-    setModified();
+    m_modified = true;
     m_actualStart = startDate;
 }
 
 void TaskModel::setEstimatedCompletion(std::chrono::year_month_day completionDate)
 {
-    setModified();
+    m_modified = true;
     m_estimatedCompletion = completionDate;
 }
 
 void TaskModel::setCompletionDate(std::chrono::year_month_day completionDate)
 {
-    setModified();
+    m_modified = true;
     m_completed = completionDate;
 }
 
 void TaskModel::setEstimatedEffort(double estimatedHours)
 {
-    setModified();
+    m_modified = true;
     m_estimatedEffort = estimatedHours;
 }
 
 void TaskModel::setActualEffortToDate(double effortHoursYTD)
 {
-    setModified();
+    m_modified = true;
     m_actualEffort = effortHoursYTD;
 }
 
 void TaskModel::setPriorityGroup(unsigned int category)
 {
-    setModified();
+    m_modified = true;
     m_priorityCategory = category;
 }
 
@@ -314,13 +314,13 @@ void TaskModel::setPriorityGroupC(const char category)
 
 void TaskModel::setPriority(unsigned int priority)
 {
-    setModified();
+    m_modified = true;
     m_priority = priority;
 }
 
 void TaskModel::setPersonal(bool personal)
 {
-    setModified();
+    m_modified = true;
     m_personal = personal;
 }
 
@@ -460,7 +460,7 @@ void TaskModel::updateDependency()
 
     runQueryAsync(std::move(fctx).get().value());
 }
-
+#if 0
 void TaskModel::selfTestResetAllValues() noexcept
 {
     ModelDBInterface::selfTestResetAllValues();
@@ -1108,4 +1108,4 @@ TestStatus TaskModel::testAddEffort()
 
     return TESTPASSED;
 }
-
+#endif

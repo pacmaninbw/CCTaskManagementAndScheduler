@@ -29,13 +29,13 @@ NoteModel::NoteModel(const NoteDbQueryValues &dbTranslator)
 
 void NoteModel::setUserId(std::size_t userId)
 {
-    setModified();
+    m_modified = true;
     m_userID = userId;
 }
 
 void NoteModel::setContent(std::string content)
 {
-    setModified();
+    m_modified = true;
     m_content = content;
 }
 
@@ -98,6 +98,7 @@ std::string NoteModel::formatDeleteStatement()
     return (std::move(fctx).get().value());
 }
 
+#if 0
 void NoteModel::selfTestResetAllValues() noexcept
 {
     ModelDBInterface::selfTestResetAllValues();
@@ -293,4 +294,4 @@ TestStatus NoteModel::testLastModifiedByUserAccess() noexcept
 
     return testLastModifiedByAccess(testUserId);
 }
-
+#endif

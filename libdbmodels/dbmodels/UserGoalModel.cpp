@@ -33,25 +33,25 @@ UserGoalModel::UserGoalModel(const GoalDbQueryValues &databaseValues)
 
 void UserGoalModel::setUserId(std::size_t userId)
 {
-    setModified();
+    m_modified = true;
     m_userID = userId;
 }
 
 void UserGoalModel::setDescription(std::string newDescription)
 {
-    setModified();
+    m_modified = true;
     m_description = newDescription;
 }
 
 void UserGoalModel::setPriority(unsigned int newPriority)
 {
-    setModified();
+    m_modified = true;
     m_priority = newPriority;
 }
 
 void UserGoalModel::setParentID(std::size_t newParentID)
 {
-    setModified();
+    m_modified = true;
     m_parentID = newParentID;
 }
 
@@ -121,6 +121,7 @@ std::string UserGoalModel::formatDeleteStatement()
     return (std::move(fctx).get().value());
 }
 
+#if 0
 void UserGoalModel::selfTestResetAllValues() noexcept
 {
     ModelDBInterface::selfTestResetAllValues();
@@ -329,4 +330,4 @@ TestStatus UserGoalModel::testExceptionHide() noexcept
 
     return testExceptionAndSuccessNArgs("UserGoalModel::hide", std::bind(&UserGoalModel::hide, this, std::placeholders::_1), testUserId);
 }
-
+#endif

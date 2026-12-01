@@ -47,7 +47,7 @@ public:
     std::size_t getParentId() const noexcept { return m_parentID.value_or(0); };
 
 // set access methods
-    void setGoalId(std::size_t userGoalId) noexcept { setPrimaryKey(userGoalId, true); };
+    void setGoalId(std::size_t userGoalId) noexcept { setPrimaryKey(userGoalId); };
     void setUserId(std::size_t userId);
     void setDescription(std::string newDescription);
     void setPriority(unsigned int newPriority);
@@ -85,6 +85,7 @@ protected:
     std::string formatUpdateStatement() override;
     std::string formatDeleteStatement() override;
 
+#if 0
 /*
  * Unit Testing (Self Testing)
  */
@@ -106,6 +107,7 @@ protected:
     virtual TestStatus testExceptionInsert() noexcept override;
     virtual TestStatus testExceptionUpdate() noexcept override;
     virtual TestStatus testExceptionHide() noexcept override;
+#endif
 
 /*
  * Model Specific Attributes

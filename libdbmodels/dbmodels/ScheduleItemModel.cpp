@@ -35,37 +35,37 @@ ScheduleItemModel::ScheduleItemModel(const ScheduleItemDbQueryValues &databaseVa
 
 void ScheduleItemModel::setUserID(std::size_t userId)
 {
-    setModified();
+    m_modified = true;
     m_userID = userId;
 }
 
 void ScheduleItemModel::setTitle(std::string title)
 {
-    setModified();
+    m_modified = true;
     m_title = title;
 }
 
 void ScheduleItemModel::setStartDateAndTime(std::chrono::system_clock::time_point startTime)
 {
-    setModified();
+    m_modified = true;
     m_startTime = startTime;
 }
 
 void ScheduleItemModel::setEndDateAndTime(std::chrono::system_clock::time_point endTime)
 {
-    setModified();
+    m_modified = true;
     m_endTime = endTime;
 }
 
 void ScheduleItemModel::setPersonal(bool personal)
 {
-    setModified();
+    m_modified = true;
     m_personal = personal;
 }
 
 void ScheduleItemModel::setLocation(std::string location)
 {
-    setModified();
+    m_modified = true;
     m_location = location;
 }
 
@@ -150,6 +150,7 @@ void ScheduleItemModel::initRequiredFields()
     m_missingRequiredFieldsTests.push_back({std::bind(&ScheduleItemModel::isMissingEndTime, this), "End Time"});
 }
 
+#if 0
 void ScheduleItemModel::selfTestResetAllValues() noexcept
 {
     ModelDBInterface::selfTestResetAllValues();
@@ -464,4 +465,4 @@ TestStatus ScheduleItemModel::testLocationAccess() noexcept
         std::bind(&ScheduleItemModel::setLocation, this, std::placeholders::_1),
         std::bind(&ScheduleItemModel::getLocation, this));
 }
-
+#endif

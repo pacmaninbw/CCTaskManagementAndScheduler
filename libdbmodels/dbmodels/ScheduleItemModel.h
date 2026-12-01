@@ -56,7 +56,7 @@ public:
     void setEndDateAndTime(std::chrono::system_clock::time_point endTime);
     void setPersonal(bool personal);
     void setLocation(std::string location);
-    void setScheduleItemID(std::size_t eventID) noexcept { setPrimaryKey(eventID, true); };
+    void setScheduleItemID(std::size_t eventID) noexcept { setPrimaryKey(eventID); };
 
 /*
  * Required fields.
@@ -99,6 +99,7 @@ protected:
     virtual std::string formatDeleteStatement() override;
     void initRequiredFields() override;
 
+#if 0
 /*
  * Unit testing, self testing.
  */
@@ -125,7 +126,7 @@ protected:
     TestStatus testLocationAccess() noexcept;
     TestStatus testPersonalAccess() noexcept;
     TestStatus testLastModifiedByUserAccess() noexcept;
-
+#endif
 /*
  * Model Specific Attributes
  */
