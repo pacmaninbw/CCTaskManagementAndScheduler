@@ -15,6 +15,8 @@ class unit_test_UserModel : public UserModel
 public:
     unit_test_UserModel()
     {
+        // Since this is unit testing, set m_selfTest to true, this prevents
+        // the generated code from being executed and stored in the database.
         m_selfTest = true;
     }
 // Member variables from CoreDBInterface or ModelDBInterface
@@ -135,6 +137,11 @@ TEST_CASE("B1 Unit Test UserModel attribute access")
         REQUIRE_EQ(unitTestUser.m_lastModifiedByUser, testValue);
         REQUIRE_EQ(unitTestUser.getLastModifiedBy(), testValue);
     }
+
+    SUBCASE("B1.12 Get Model Name")
+    {
+        REQUIRE_EQ(unitTestUser.getModelName(), "User");
+    }
 }
 
 TEST_CASE("B2 Test UserModel Insert")
@@ -194,7 +201,69 @@ TEST_CASE("B2 Test UserModel Insert")
     }
 }
 
+TEST_CASE("B3 Unit Test UserModel update")
+{
+    unit_test_UserModel unitTestUser;
 
+    unitTestUser.setUserID(1);
+    unitTestUser.setLastName("AnyLastName");
+    unitTestUser.setFirstName("AnyFirstName");
+    unitTestUser.setMiddleInitial("A");
+    unitTestUser.setEmail("AnyEmail@AnyDomain.dom");
+    unitTestUser.setPassword("AnyPassword");
+    unitTestUser.setLoginName("AnyLoginName");
+    unitTestUser.setLastModifiedBy(1);
+    unitTestUser.setLastLogin(common::TestTimeStampValue);
+    unitTestUser.setCreatedTimeStamp(common::TestTimeStampValue);
+    unitTestUser.setLastModifiedTimeStamp(common::TestTimeStampValue);
+
+    SUBCASE("B3.1 Successful modification")
+    {
+        REQUIRE_EQ(unitTestUser.update(), true);
+    }
+
+    SUBCASE("B3.2 Force Exception")
+    {
+        unitTestUser.m_forceException = true;
+        REQUIRE_FALSE(unitTestUser.update());
+        std::string expectedError = "Forcing Exception in CoreDBInterface::coRoutineGetFormatOptions";
+        REQUIRE(unitTestUser.getAllErrorMessages() == doctest::Contains(expectedError));
+        if (unitTestUser.m_verboseOutput)
+        {
+            std::cerr << unitTestUser.getAllErrorMessages() << std::endl;
+        }
+    }
+}
+
+TEST_CASE("B4 Unit Test UserModel delete")
+{
+    unit_test_UserModel unitTestUser;
+
+    unitTestUser.setUserID(1);
+    unitTestUser.setLastName("AnyLastName");
+    unitTestUser.setFirstName("AnyFirstName");
+    unitTestUser.setMiddleInitial("A");
+    unitTestUser.setEmail("AnyEmail@AnyDomain.dom");
+    unitTestUser.setPassword("AnyPassword");
+    unitTestUser.setLoginName("AnyLoginName");
+    unitTestUser.setLastModifiedBy(1);
+    unitTestUser.setLastLogin(common::TestTimeStampValue);
+    unitTestUser.setCreatedTimeStamp(common::TestTimeStampValue);
+    unitTestUser.setLastModifiedTimeStamp(common::TestTimeStampValue);
+
+    SUBCASE("B4.1 Successful modification")
+    {
+        REQUIRE_EQ(unitTestUser.hide(1), true);
+    }
+
+    SUBCASE("B3.2 Force Exception")
+    {
+        unitTestUser.m_forceException = true;
+        REQUIRE_FALSE(unitTestUser.hide(1));
+        std::string expectedError = "Forcing Exception in CoreDBInterface::coRoutineGetFormatOptions";
+        REQUIRE(unitTestUser.getAllErrorMessages() == doctest::Contains(expectedError));
+    }
+}
 
 #endif // UNIT_TEST_USERMODEL_H_
 
