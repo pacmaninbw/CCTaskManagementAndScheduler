@@ -30,21 +30,6 @@ public:
     UserModelList getAllUsersDeletedOn(std::chrono::year_month_day dateDeleted) noexcept;
     UserModelList getAllUsersFrom(std::shared_ptr<OrganizationModel> organization) noexcept;
     UserModelList getAllActiveUsers() noexcept;
-
-#if 0
-private:
-    virtual std::vector<ListExceptionTestElement> initListExceptionTests() noexcept override;
-    TestStatus testExceptionsGetAllUsers() noexcept;
-    TestStatus testExceptionGetUserById() noexcept;
-    TestStatus testExceptionGetUserByLoginName() noexcept;
-    TestStatus testExceptionGetUserByEmail() noexcept;
-    TestStatus testExceptionGetUserByLoginAndPassword() noexcept;
-    TestStatus testExceptionGetUserByFullName() noexcept;
-    TestStatus testExceptionGetAllUsersAddedOnDate() noexcept;
-    TestStatus testExceptionGetAllUsersDeletedOnDate() noexcept;
-    TestStatus testExceptionGetAllUsersFrom() noexcept;
-    TestStatus testExceptionGetAllActiveUsers() noexcept;
-#endif
 };
 
 #endif // USERQUERYPROCESSOR_H_

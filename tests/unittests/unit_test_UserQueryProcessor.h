@@ -2,6 +2,7 @@
 #define UNIT_TEST_USERQUERYPROCESSOR_H_
 
 // Project Header Files
+#include "OrganizationModel.h"
 #include "UserQueryProcessor.h"
 
 // External Libraries
@@ -12,15 +13,196 @@
 class unit_test_UserQueryProcessor : public UserQueryProcessor
 {
 public:
+    unit_test_UserQueryProcessor()
+    {
+        m_selfTest = true;
+    }
+    using UserQueryProcessor::m_errorMessages;
+    using UserQueryProcessor::m_dbConnection;
+    using UserQueryProcessor::m_verboseOutput;
+    using UserQueryProcessor::m_forceError;
+    using UserQueryProcessor::m_forceException;
+    using UserQueryProcessor::m_selfTest;
+    using UserQueryProcessor::m_showTimeStamps;
+    using UserQueryProcessor::m_formatOpts;
 
 };
 
-TEST_CASE("Unit Test UserQueryProcessor::setNoteId") {
-    unit_test_UserQueryProcessor unitTestNote;
+TEST_CASE("D1 Unit Test UserQueryProcessor Exception Handling") {
+    unit_test_UserQueryProcessor unitTestUserQueries;
+    std::string expectedError = "Forcing Exception in CoreDBInterface::coRoutineExecuteSqlQuery";
 
-//    std::size_t testValue = 1;
-//    unitTestNote.setNoteId(testValue);
-//    CHECK(unitTestNote.m_primaryKey == testValue);
+    SUBCASE("D1.1 Test get all users for exception handling")
+    {
+        // First check to see that it is successful
+        UserModelList testList = unitTestUserQueries.getAllUsers();
+        REQUIRE_FALSE(testList.empty());
+        std::string shouldBeEmpty = unitTestUserQueries.getAllErrorMessages();
+        REQUIRE(shouldBeEmpty.empty());
+
+        // Now check to see that it properly handles an exception
+        unitTestUserQueries.m_forceException = true;
+        UserModelList expectEmptyList = unitTestUserQueries.getAllUsers();
+        REQUIRE(expectEmptyList.empty());
+        std::string actualError = unitTestUserQueries.getAllErrorMessages();
+        if (actualError != expectedError)
+        {
+            std::cerr << "Actual Error Message: " << actualError << std::endl;
+        }
+        REQUIRE(actualError == doctest::Contains(expectedError));
+    }
+
+    SUBCASE("D1.2 Test get user by User ID for exception handling")
+    {
+        UserModel_shp testUser = unitTestUserQueries.getUserByID(1);
+        REQUIRE(testUser != nullptr);
+        std::string shouldBeEmpty = unitTestUserQueries.getAllErrorMessages();
+        REQUIRE(shouldBeEmpty.empty());
+
+        unitTestUserQueries.m_forceException = true;
+        UserModel_shp expectNullPtr = unitTestUserQueries.getUserByID(1);
+        REQUIRE(expectNullPtr == nullptr);
+        std::string actualError = unitTestUserQueries.getAllErrorMessages();
+        if (actualError != expectedError)
+        {
+            std::cerr << "Actual Error Message: " << actualError << std::endl;
+        }
+        REQUIRE(actualError == doctest::Contains(expectedError));
+    }
+
+    SUBCASE("D1.3 Test get user by User Name for exception handling")
+    {
+        std::string testUser1("UserOne");
+        UserModel_shp testUser = unitTestUserQueries.getUserByLoginName(testUser1);
+        REQUIRE(testUser != nullptr);
+        std::string shouldBeEmpty = unitTestUserQueries.getAllErrorMessages();
+        REQUIRE(shouldBeEmpty.empty());
+
+        unitTestUserQueries.m_forceException = true;
+        UserModel_shp expectNullPtr = unitTestUserQueries.getUserByLoginName(testUser1);
+        REQUIRE(expectNullPtr == nullptr);
+        std::string actualError = unitTestUserQueries.getAllErrorMessages();
+        if (actualError != expectedError)
+        {
+            std::cerr << "Actual Error Message: " << actualError << std::endl;
+        }
+        REQUIRE(actualError == doctest::Contains(expectedError));
+    }
+
+    SUBCASE("D1.4 Test get user by email address for exception handling")
+    {
+        std::string testUser1("UserOne@readyUserOne.com");
+        UserModel_shp testUser = unitTestUserQueries.getUserByEmail(testUser1);
+        REQUIRE(testUser != nullptr);
+        std::string shouldBeEmpty = unitTestUserQueries.getAllErrorMessages();
+        REQUIRE(shouldBeEmpty.empty());
+
+        unitTestUserQueries.m_forceException = true;
+        UserModel_shp expectNullPtr = unitTestUserQueries.getUserByEmail(testUser1);
+        REQUIRE(expectNullPtr == nullptr);
+        std::string actualError = unitTestUserQueries.getAllErrorMessages();
+        if (actualError != expectedError)
+        {
+            std::cerr << "Actual Error Message: " << actualError << std::endl;
+        }
+        REQUIRE(actualError == doctest::Contains(expectedError));
+    }
+
+    SUBCASE("D1.5 Test get user by user login and password exception handling")
+    {
+        std::string testUser1("UserOne");
+        std::string testPassword("testPassword");
+        UserModel_shp testUser = unitTestUserQueries.getUserByLoginAndPassword(testUser1, testPassword);
+        REQUIRE(testUser != nullptr);
+        std::string shouldBeEmpty = unitTestUserQueries.getAllErrorMessages();
+        REQUIRE(shouldBeEmpty.empty());
+
+        unitTestUserQueries.m_forceException = true;
+        UserModel_shp expectNullPtr = unitTestUserQueries.getUserByLoginAndPassword(testUser1, testPassword);
+        REQUIRE(expectNullPtr == nullptr);
+        std::string actualError = unitTestUserQueries.getAllErrorMessages();
+        REQUIRE(actualError == doctest::Contains(expectedError));
+    }
+
+    SUBCASE("D1.6 Test get user by user login and password exception handling")
+    {
+        std::string testFirstName("First");
+        std::string testLastName("Last");
+        std::string testMiddleI("middle");
+
+        std::string testUser1("UserOne");
+        std::string testPassword("testPassword");
+        UserModel_shp testUser = unitTestUserQueries.getUserByFullName(testFirstName, testLastName, testMiddleI);
+        REQUIRE(testUser != nullptr);
+        std::string shouldBeEmpty = unitTestUserQueries.getAllErrorMessages();
+        REQUIRE(shouldBeEmpty.empty());
+
+        unitTestUserQueries.m_forceException = true;
+        UserModel_shp expectNullPtr = unitTestUserQueries.getUserByFullName(testFirstName, testLastName, testMiddleI);
+        REQUIRE(expectNullPtr == nullptr);
+        std::string actualError = unitTestUserQueries.getAllErrorMessages();
+        REQUIRE(actualError == doctest::Contains(expectedError));
+    }
+
+    SUBCASE("D1.7 Test get all users added on a specific date")
+    {
+        std::chrono::year_month_day testDate = common::ProductionTestDataAddedDate;
+        UserModelList testList = unitTestUserQueries.getAllUsersAddedOn(testDate);
+        REQUIRE_FALSE(testList.empty());
+        std::string shouldBeEmpty = unitTestUserQueries.getAllErrorMessages();
+        REQUIRE(shouldBeEmpty.empty());
+
+        unitTestUserQueries.m_forceException = true;
+        UserModelList expectEmptyList = unitTestUserQueries.getAllUsersAddedOn(testDate);
+        REQUIRE(expectEmptyList.empty());
+        std::string actualError = unitTestUserQueries.getAllErrorMessages();
+        REQUIRE(actualError == doctest::Contains(expectedError));
+    }
+
+    SUBCASE("D1.8 Test get all users deleted on a specific date")
+    {
+        std::chrono::year_month_day testDate = common::ProductionTestDataAddedDate;
+        UserModelList testList = unitTestUserQueries.getAllUsersDeletedOn(testDate);
+        REQUIRE_FALSE(testList.empty());
+        std::string shouldBeEmpty = unitTestUserQueries.getAllErrorMessages();
+        REQUIRE(shouldBeEmpty.empty());
+
+        unitTestUserQueries.m_forceException = true;
+        UserModelList expectEmptyList = unitTestUserQueries.getAllUsersDeletedOn(testDate);
+        REQUIRE(expectEmptyList.empty());
+        std::string actualError = unitTestUserQueries.getAllErrorMessages();
+        REQUIRE(actualError == doctest::Contains(expectedError));
+    }
+
+    SUBCASE("D1.9 Test get all active users")
+    {
+        UserModelList testList = unitTestUserQueries.getAllActiveUsers();
+        REQUIRE_FALSE(testList.empty());
+        std::string shouldBeEmpty = unitTestUserQueries.getAllErrorMessages();
+        REQUIRE(shouldBeEmpty.empty());
+
+        unitTestUserQueries.m_forceException = true;
+        UserModelList expectEmptyList = unitTestUserQueries.getAllActiveUsers();
+        REQUIRE(expectEmptyList.empty());
+        std::string actualError = unitTestUserQueries.getAllErrorMessages();
+        REQUIRE(actualError == doctest::Contains(expectedError));
+    }
+
+    SUBCASE("D1.10 Test get all users from a specific organization")
+    {
+        OrganizationModel_shp testOrganization = std::make_shared<OrganizationModel>();
+
+        UserModelList testList = unitTestUserQueries.getAllUsersFrom(testOrganization);
+        REQUIRE_FALSE(testList.empty());
+        std::string shouldBeEmpty = unitTestUserQueries.getAllErrorMessages();
+        REQUIRE(shouldBeEmpty.empty());
+
+        unitTestUserQueries.m_forceException = true;
+        UserModelList expectEmptyList = unitTestUserQueries.getAllUsersFrom(testOrganization);
+        REQUIRE(expectEmptyList.empty());
+        std::string actualError = unitTestUserQueries.getAllErrorMessages();
+        REQUIRE(actualError == doctest::Contains(expectedError));
+    }
 }
 
 #endif // UNIT_TEST_USERQUERYPROCESSOR_H_
