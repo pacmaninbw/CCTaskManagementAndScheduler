@@ -401,5 +401,136 @@ TEST_CASE("B6 Test UserModel save function")
     }
 }
 
+TEST_CASE("B7 Test Equality Operator")
+{
+    UserModel primary;
+    UserModel other;
+
+    primary.setUserID(22);
+    primary.setLastName("AnyLastName");
+    primary.setFirstName("AnyFirstName");
+    primary.setMiddleInitial("A");
+    primary.setEmail("AnyEmail@AnyDomain.dom");
+    primary.setPassword("AnyPassword");
+    primary.setLoginName("AnyLoginName");
+    primary.setLastModifiedBy(1);
+    primary.setLastLogin(common::TestTimeStampValue);
+    primary.setCreatedTimeStamp(common::TestTimeStampValue);
+    primary.setLastModifiedTimeStamp(common::TestTimeStampValue);
+
+    other = primary;
+    bool equality_test = primary == other;
+    REQUIRE(equality_test);
+
+    other.setUserID(1);
+    equality_test = primary == other;
+    REQUIRE_FALSE(equality_test);
+}
+
+/*
+ * This section is separate from the attribute testing because the preferences
+ * are likely to be moved into their own table, but until that class exists
+ * the code needs to be tested.
+ */
+TEST_CASE("B8 Test UserModel preference attributes access")
+{
+    unit_test_UserModel unitTestUser;
+
+    unitTestUser.setLastName("AnyLastName");
+    unitTestUser.setFirstName("AnyFirstName");
+    unitTestUser.setMiddleInitial("A");
+    unitTestUser.setEmail("AnyEmail@AnyDomain.dom");
+    unitTestUser.setPassword("AnyPassword");
+    unitTestUser.setLoginName("AnyLoginName");
+    unitTestUser.setLastLogin(common::TestTimeStampValue);
+    unitTestUser.setCreatedTimeStamp(common::TestTimeStampValue);
+    unitTestUser.setLastModifiedTimeStamp(common::TestTimeStampValue);
+    unitTestUser.m_preferences.includeMinorPriorityInSchedule = false;
+    unitTestUser.m_preferences.includePriorityInSchedule = false;
+    unitTestUser.m_preferences.userLetterForMajorPriority = false;
+    unitTestUser.m_preferences.separateMajorAndMinorWithDot = false;
+
+    SUBCASE("B8.1 Set preferred start schedule time")
+    {
+        std::string testValue("6:30 AM");
+        unitTestUser.setStartTime(testValue);
+        REQUIRE_EQ(testValue, unitTestUser.m_preferences.startTime);
+        REQUIRE_EQ(testValue, unitTestUser.getStartTime());
+        REQUIRE(unitTestUser.insert());
+    }
+
+    SUBCASE("B8.2 Set preferred end schedule time")
+    {
+        std::string testValue("4:30 PM");
+        unitTestUser.setEndTime(testValue);
+        REQUIRE_EQ(testValue, unitTestUser.m_preferences.endTime);
+        REQUIRE_EQ(testValue, unitTestUser.getEndTime());
+        REQUIRE(unitTestUser.insert());
+    }
+
+    SUBCASE("B8.3 Enable priority in schedule use")
+    {
+        bool testValue = true;;
+        unitTestUser.setPriorityInSchedule(testValue);
+        REQUIRE_EQ(testValue, unitTestUser.m_preferences.includePriorityInSchedule);
+        REQUIRE_EQ(testValue, unitTestUser.isPriorityInSchedule());
+        REQUIRE(unitTestUser.insert());
+    }
+
+    SUBCASE("B8.4 Enable minor priority in schedule use")
+    {
+        bool testValue = true;;
+        unitTestUser.setMinorPriorityInSchedule(testValue);
+        REQUIRE_EQ(testValue, unitTestUser.m_preferences.includeMinorPriorityInSchedule);
+        REQUIRE_EQ(testValue, unitTestUser.isMinorPriorityInSchedule());
+        REQUIRE(unitTestUser.insert());
+    }
+
+    SUBCASE("B8.5 Separate priority from minor priority with a dot in schedule use")
+    {
+        bool testValue = true;;
+        unitTestUser.setSeparatingPriorityWithDot(testValue);
+        REQUIRE_EQ(testValue, unitTestUser.m_preferences.separateMajorAndMinorWithDot);
+        REQUIRE_EQ(testValue, unitTestUser.isSeparatingPriorityWithDot());
+        REQUIRE(unitTestUser.insert());
+    }
+
+    SUBCASE("B8.6 Use a character in the alphabet for the major priority in schedule use")
+    {
+        bool testValue = true;;
+        unitTestUser.setUsingLettersForMaorPriority(testValue);
+        REQUIRE_EQ(testValue, unitTestUser.m_preferences.userLetterForMajorPriority);
+        REQUIRE_EQ(testValue, unitTestUser.isUsingLettersForMaorPriority());
+        REQUIRE(unitTestUser.insert());
+    }
+
+    SUBCASE("B8.7 Combine all the preferences into 1 insert")
+    {
+        std::string startTime("8:00 AM");
+        std::string endTime("5:00 PM");
+        bool allEnables = true;
+
+        unitTestUser.setStartTime(startTime);
+        REQUIRE_EQ(startTime, unitTestUser.m_preferences.startTime);
+
+        unitTestUser.setEndTime(endTime);
+        REQUIRE_EQ(endTime, unitTestUser.m_preferences.endTime);
+
+        unitTestUser.setPriorityInSchedule(allEnables);
+        REQUIRE_EQ(allEnables, unitTestUser.m_preferences.includePriorityInSchedule);
+
+        unitTestUser.setUsingLettersForMaorPriority(allEnables);
+        REQUIRE_EQ(allEnables, unitTestUser.m_preferences.userLetterForMajorPriority);
+
+        unitTestUser.setMinorPriorityInSchedule(allEnables);
+        REQUIRE_EQ(allEnables, unitTestUser.m_preferences.includeMinorPriorityInSchedule);
+
+        unitTestUser.setSeparatingPriorityWithDot(allEnables);
+        REQUIRE_EQ(allEnables, unitTestUser.m_preferences.separateMajorAndMinorWithDot);
+
+        REQUIRE(unitTestUser.insert());
+    }
+}
+
 #endif // UNIT_TEST_USERMODEL_H_
 
