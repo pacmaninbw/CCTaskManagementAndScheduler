@@ -20,7 +20,7 @@
 //#include "unit_test_TaskQueryProcessor.h"
 #include "unit_test_UserGoalModel.h"
 #include "unit_test_UserModel.h"
-//#include "unit_test_UserQueryProcessor.h"
+#include "unit_test_UserQueryProcessor.h"
 
 // Standard C++ Header Files
 #include <exception>
@@ -40,8 +40,6 @@ ProgramOptions programOptions;
 
 int main(int argc, char* argv[])
 {
-//    bool allTestsPassed = true;
-
     int res;
     doctest::Context context;
 
@@ -54,6 +52,27 @@ int main(int argc, char* argv[])
             // output. The date chosen is the date development started.
             common::initCommonTestValues("2024-05-14 08:31:53");
 
+            /*
+             *
+             * Test are named As A1 though Mn (where n is currently an unspecified)
+             * number. The capital letter is for a specific class being tested.
+             * The order is based on the location of the table for the Model in
+             * the database. There are dependecies in the database that force
+             * this order.
+             *  A - OrganizationModel
+             *  B - OrganizationQueryProcessor
+             *  C - UserModel
+             *  D - UserQueryProcessor
+             *  E - UserGoalModel
+             *  F - GoalQueryProcessor
+             *  G - NoteModel
+             *  H - NoteQueryProcessor
+             *  I - TaskModel
+             *  J - TaskQueryProcessor
+             *  L - ScheduleItemModel
+             *  M - ScheduleItemQueryProcessor
+             *
+             */
             context.setOption("order-by", "name");
 
             context.applyCommandLine(argc, argv);
@@ -67,8 +86,6 @@ int main(int argc, char* argv[])
 				return EXIT_FAILURE;
 			}
 		}
-
-
     } catch (const std::exception& err) {
         std::cerr << "Error: Test Program terminated abnormally!" << err.what() << std::endl;
         return EXIT_FAILURE;
