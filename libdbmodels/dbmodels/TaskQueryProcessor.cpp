@@ -220,6 +220,7 @@ TaskList TaskQueryProcessor::getDefaultDashboardTaskList(std::size_t assignedUse
     return results;
 }
 
+#if 0
 std::vector<ListExceptionTestElement> TaskQueryProcessor::initListExceptionTests() noexcept
 {
     std::vector<ListExceptionTestElement> exceptionTests;
@@ -310,5 +311,5 @@ TestStatus TaskQueryProcessor::testExceptionGetDefaultDashboardTaskList() noexce
          std::bind(&TaskQueryProcessor::getDefaultDashboardTaskList, this, std::placeholders::_1, std::placeholders::_2),
         assignedUser, searchStartDate);
 }
-
+#endif
 

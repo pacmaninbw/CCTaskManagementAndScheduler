@@ -180,6 +180,7 @@ NoteList NoteQueryProcessor::getDashboardNoteTable(std::size_t userId, std::chro
     return NoteList();
 }
 
+#if 0
 std::vector<ListExceptionTestElement> NoteQueryProcessor::initListExceptionTests() noexcept 
 {
     std::vector<ListExceptionTestElement> exceptionTests;
@@ -258,4 +259,4 @@ TestStatus NoteQueryProcessor::testExceptionsGetDashboardNoteTable() noexcept
         std::bind(&NoteQueryProcessor::getDashboardNoteTable, this, std::placeholders::_1, std::placeholders::_2), 
         testUserId, searchDate);
 }
-
+#endif

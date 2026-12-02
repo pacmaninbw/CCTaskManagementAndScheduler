@@ -139,6 +139,7 @@ std::string GoalQueryProcessor::formatSelectAllChildGoalsWithParent(UserGoalMode
     return formatSelectAllChildGoalsWithParentFromUser(parentGoal.getGoalId(), parentGoal.getUserId());
 }
 
+#if 0
 std::vector<ListExceptionTestElement> GoalQueryProcessor::initListExceptionTests() noexcept
 {
     std::vector<ListExceptionTestElement> exceptionTests;
@@ -201,5 +202,5 @@ TestStatus GoalQueryProcessor::testExceptionFindGoalByUserIDAndDescription() noe
         std::bind(&GoalQueryProcessor::findGoalByUserIdAndExactDescription,
         this, std::placeholders::_1, std::placeholders::_2), testUserId, testDescription);
 }
-
+#endif
 

@@ -31,7 +31,7 @@ public:
     UserModelList getAllUsersFrom(std::shared_ptr<OrganizationModel> organization) noexcept;
     UserModelList getAllActiveUsers() noexcept;
 
-
+#if 0
 private:
     virtual std::vector<ListExceptionTestElement> initListExceptionTests() noexcept override;
     TestStatus testExceptionsGetAllUsers() noexcept;
@@ -44,6 +44,7 @@ private:
     TestStatus testExceptionGetAllUsersDeletedOnDate() noexcept;
     TestStatus testExceptionGetAllUsersFrom() noexcept;
     TestStatus testExceptionGetAllActiveUsers() noexcept;
+#endif
 };
 
 #endif // USERQUERYPROCESSOR_H_

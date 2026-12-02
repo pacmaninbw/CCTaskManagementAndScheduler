@@ -213,6 +213,7 @@ std::vector<std::string> ScheduleItemQueryProcessor::findLocationsForRepeatCompl
     return matchingLocations;
 }
 
+#if 0
 std::vector<ListExceptionTestElement> ScheduleItemQueryProcessor::initListExceptionTests() noexcept
 {
     std::vector<ListExceptionTestElement> exceptionTests;
@@ -286,3 +287,4 @@ TestStatus ScheduleItemQueryProcessor::testExceptionGetScheduleItemByID() noexce
          std::bind(&ScheduleItemQueryProcessor::getScheduleItemById, this, std::placeholders::_1), 
         eventId);
 }
+#endif

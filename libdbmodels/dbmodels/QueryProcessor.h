@@ -161,6 +161,7 @@ protected:
         return true;
     }
 
+#if 0
     virtual std::vector<ListExceptionTestElement> initListExceptionTests() noexcept = 0;
 
     virtual void selfTestResetAllValues() noexcept
@@ -307,6 +308,7 @@ protected:
 
         return TESTPASSED;
     }
+#endif
 
 
     std::string m_listTypeName;

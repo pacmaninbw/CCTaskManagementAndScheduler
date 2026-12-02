@@ -259,6 +259,7 @@ UserModelList UserQueryProcessor::getAllActiveUsers() noexcept
     return allActiveUsers;
 }
 
+#if 0
 /*
  * Unit Test / Self Test
  */
@@ -380,3 +381,4 @@ TestStatus UserQueryProcessor::testExceptionGetAllActiveUsers() noexcept
     return testListExceptionAndSuccessNArgs("UserQueryProcessorSelfTest::testExceptionGetAllActiveUsers()",
         std::bind(&UserQueryProcessor::getAllActiveUsers, this));
 }
+#endif

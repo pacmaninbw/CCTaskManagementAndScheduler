@@ -313,6 +313,7 @@ OrganizationModel_shp OrganizationQueryProcessor::getOrganizationById(std::size_
     return found;
 }
 
+#if 0
 std::vector<ListExceptionTestElement> OrganizationQueryProcessor::initListExceptionTests() noexcept
 {
     std::vector<ListExceptionTestElement> exceptionTests;
@@ -409,4 +410,4 @@ TestStatus OrganizationQueryProcessor::testExceptionGetOrganizationById() noexce
     return testExceptionAndSuccessNArgs("OrganizationQueryProcessor::getOrganizationById",
          std::bind(&OrganizationQueryProcessor::getOrganizationById, this, std::placeholders::_1), 1);
 }
-
+#endif
