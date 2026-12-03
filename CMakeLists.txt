@@ -41,6 +41,11 @@ add_library(${PROJECT_NAME}::libdbmodels ALIAS libdbmodels)
 
 add_subdirectory(libdbmodels)
 
+add_custom_target(run_tests ALL
+    COMMAND ${CMAKE_CTEST_COMMAND} --output-on-failure --stop-on-failure -C $<CONFIG>
+    WORKING_DIRECTORY ${CMAKE_BINARY_DIR}
+    DEPENDS unit_tests
+)
 
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
