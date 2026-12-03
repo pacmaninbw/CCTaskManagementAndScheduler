@@ -2,6 +2,7 @@
 #define UNIT_TEST_USERMODEL_H_
 
 // Project Header Files
+#include "chronoBoostConversions.h"
 #include "UserModel.h"
 
 // External Libraries
@@ -427,12 +428,48 @@ TEST_CASE("C7 Test Equality Operator")
     REQUIRE_FALSE(equality_test);
 }
 
+TEST_CASE("C9 Test second constructor, the data base side constructor")
+{
+    UserDbQueryValues existingDataBaseDat;
+    existingDataBaseDat.user_id = 23;
+    existingDataBaseDat.id_organization = 3;
+    existingDataBaseDat.last_name = "User";
+    existingDataBaseDat.first_name = "Existing";
+    existingDataBaseDat.middle_initial = "any";
+    existingDataBaseDat.email_address = "AnyValidEmail@anyValidDomain.com";
+    existingDataBaseDat.user_login = "ExistingUserany";
+    existingDataBaseDat.hashed_password = "Why5mE3@mHm";
+    existingDataBaseDat.created_timestamp = common::toBoostDateTime(common::TestTimeStampValue);
+    existingDataBaseDat.last_modified_time_stamp = common::toBoostDateTime(common::TestTimeStampValue);
+    existingDataBaseDat.last_login = common::toBoostDateTime(common::TestTimeStampValue);
+    existingDataBaseDat.preferences = "8:30 AM;5:00 PM;1;1;1;0";
+    existingDataBaseDat.deleted = 0;
+    existingDataBaseDat.last_modified_by_user = 1;
+
+    UserModel_shp unitTestexistingData = std::make_shared<UserModel>(existingDataBaseDat);
+    REQUIRE(unitTestexistingData != nullptr);
+    REQUIRE_EQ(unitTestexistingData->getUserID(), static_cast<std::size_t>(existingDataBaseDat.user_id));
+    REQUIRE_EQ(unitTestexistingData->getOrganizationID(), static_cast<std::size_t>(existingDataBaseDat.id_organization.value()));
+    REQUIRE_EQ(unitTestexistingData->getLastName(), existingDataBaseDat.last_name);
+    REQUIRE_EQ(unitTestexistingData->getFirstName(), existingDataBaseDat.first_name);
+    REQUIRE_EQ(unitTestexistingData->getMiddleInitial(), existingDataBaseDat.middle_initial);
+    REQUIRE_EQ(unitTestexistingData->getEmail(), existingDataBaseDat.email_address);
+    REQUIRE_EQ(unitTestexistingData->getLoginName(), existingDataBaseDat.user_login);
+    REQUIRE_EQ(unitTestexistingData->getPassword(), existingDataBaseDat.hashed_password);
+    REQUIRE_EQ(unitTestexistingData->getLastModifiedBy(), static_cast<std::size_t>(existingDataBaseDat.last_modified_by_user));
+    REQUIRE_EQ(unitTestexistingData->getStartTime(), "8:30 AM");
+    REQUIRE_EQ(unitTestexistingData->getEndTime(), "5:00 PM");
+    REQUIRE(unitTestexistingData->isPriorityInSchedule());
+    REQUIRE(unitTestexistingData->isMinorPriorityInSchedule());
+    REQUIRE(unitTestexistingData->isUsingLettersForMaorPriority());
+    REQUIRE_FALSE(unitTestexistingData->isSeparatingPriorityWithDot());
+}
 /*
  * This section is separate from the attribute testing because the preferences
  * are likely to be moved into their own table, but until that class exists
  * the code needs to be tested.
  */
-TEST_CASE("C8 Test UserModel preference attributes access")
+TEST_CASE("C10 Test UserModel preference attributes access")
 {
     unit_test_UserModel unitTestUser;
 
