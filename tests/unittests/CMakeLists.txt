@@ -1,3 +1,4 @@
+# Build the unit tests.
 
 target_sources(unit_tests PRIVATE
     unit_test_CoreDBInterface.h

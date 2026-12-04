@@ -1,4 +1,6 @@
-
+# Commands for building and running the tests
+# unit tests are still being developed
+# integration test development has not started yet
 
 target_include_directories(unit_tests PRIVATE $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>)
 
@@ -23,6 +25,7 @@ file(
     DESTINATION "${CMAKE_CURRENT_BINARY_DIR}"
 )
 
+# Add the test database to the database server.
 add_test(
     NAME setup_test_env
     COMMAND sh ${CMAKE_SOURCE_DIR}/libdbmodels/sqlscripts/createTestDataBase.sh

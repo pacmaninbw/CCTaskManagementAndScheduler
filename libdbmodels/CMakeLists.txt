@@ -1,4 +1,5 @@
-
+# Tell the library how to build from the sources in both the common directory
+# and the dbmodels directory
 
 add_subdirectory(common)
 

@@ -56,15 +56,16 @@ find_program(LCOV_PATH lcov REQUIRED)
 find_program(GENHTML_PATH genhtml REQUIRED)
 
 # Generate a test coverage report for the tests
+# The CTest test coverage does not provide the granularity to improve test coverage.
 # TOTO make this unit_test_coverage run only in debug mode.
 add_custom_target(unit_test_coverage ALL
-    COMMAND ${LCOV_PATH} --directory ./TestCoverage --zerocounters
+    COMMAND ${LCOV_PATH} --directory ${CMAKE_BINARY_DIR}/TestCoverage --zerocounters
 
-    COMMAND ${LCOV_PATH} --directory . --capture --output-file ./TestCoverage/unit_test_coverage.info
+    COMMAND ${LCOV_PATH} --directory ${CMAKE_BINARY_DIR} --capture --output-file ${CMAKE_BINARY_DIR}/TestCoverage/unit_test_coverage.info
 
-    COMMAND ${LCOV_PATH} --remove ./TestCoverage/unit_test_coverage.info '/usr/include/*' '*/boost/*' '*/unittests/*' '*/doctest.h' --output-file ./TestCoverage/unit_test_coverage.info
+    COMMAND ${LCOV_PATH} --remove ${CMAKE_BINARY_DIR}/TestCoverage/unit_test_coverage.info '/usr/include/*' '*/boost/*' '*/unittests/*' '*/doctest.h' --output-file ${CMAKE_BINARY_DIR}/TestCoverage/unit_test_coverage.info
 
-    COMMAND ${GENHTML_PATH} ./TestCoverage/unit_test_coverage.info --output-directory ./TestCoverage
+    COMMAND ${GENHTML_PATH} ${CMAKE_BINARY_DIR}/TestCoverage/unit_test_coverage.info --output-directory ${CMAKE_BINARY_DIR}/TestCoverage
 
     WORKING_DIRECTORY ${CMAKE_BINARY_DIR}
     DEPENDS run_tests
