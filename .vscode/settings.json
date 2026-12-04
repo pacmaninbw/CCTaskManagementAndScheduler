@@ -1,4 +1,6 @@
 {
+    "cmake.generator": "Ninja",
+    "cmake.parallelJobs": 0,
     "files.associations": {
         "any": "cpp",
         "array": "cpp",
