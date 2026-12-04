@@ -41,6 +41,8 @@ add_library(${PROJECT_NAME}::libdbmodels ALIAS libdbmodels)
 
 add_subdirectory(libdbmodels)
 
+# Run the unit tests prior to building the application, there is no need to
+# build the application if the unit tests fail.
 add_custom_target(run_tests ALL
     COMMAND ${CMAKE_CTEST_COMMAND} --output-on-failure --stop-on-failure -C $<CONFIG>
     WORKING_DIRECTORY ${CMAKE_BINARY_DIR}
