@@ -2,6 +2,7 @@
 #define UNIT_TEST_ORGANIZATIONMODEL_H_
 
 // Project Header Files
+#include "chronoBoostConversions.h"
 #include "OrganizationModel.h"
 
 // External Libraries
@@ -409,5 +410,26 @@ TEST_CASE("A5 Test Equality Operator")
     REQUIRE_FALSE(equality_test);
 }
 
+TEST_CASE("A6 Test second constructor, the data base side constructor")
+{
+    OrganizationDbQueryValues existingDataBaseDat;
+    existingDataBaseDat.id_organization = 3;
+    existingDataBaseDat.organization_name = "Any organization name up to 255 characters, Inc.";
+    existingDataBaseDat.email_address = "Any_organization_email_up_to 255 characters@gmail.com";
+    existingDataBaseDat.phone_number = "Any_organization_phone number";
+    existingDataBaseDat.primary_contact_user = 23;
+    existingDataBaseDat.secondary_contact_user = 24;
+    existingDataBaseDat.created_timestamp = common::toBoostDateTime(common::TestTimeStampValue);
+    existingDataBaseDat.last_modified_time_stamp = common::toBoostDateTime(common::TestTimeStampValue);
+    existingDataBaseDat.deleted = 0;
+    existingDataBaseDat.last_modified_by_user = 1;
+
+    OrganizationModel_shp unitTestexistingData = std::make_shared<OrganizationModel>(existingDataBaseDat);
+    REQUIRE(unitTestexistingData != nullptr);
+    REQUIRE_EQ(unitTestexistingData->getOrganizationId(), static_cast<std::size_t>(existingDataBaseDat.id_organization));
+    REQUIRE_EQ(unitTestexistingData->getOrganizationName(), existingDataBaseDat.organization_name);
+    REQUIRE_EQ(unitTestexistingData->getEmailAddress(), existingDataBaseDat.email_address);
+    REQUIRE_EQ(unitTestexistingData->getLastModifiedBy(), static_cast<std::size_t>(existingDataBaseDat.last_modified_by_user.value()));
+}
 
 #endif // UNIT_TEST_ORGANIZATIONMODEL_H_
