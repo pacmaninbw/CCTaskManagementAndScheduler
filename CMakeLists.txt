@@ -56,5 +56,7 @@ find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Core)
 
 qt_add_executable(${PROJECT_NAME})
 
+add_dependencies(${PROJECT_NAME} run_tests)
+
 add_subdirectory(app)
 
