@@ -24,10 +24,6 @@ OrganizationList OrganizationQueryProcessor::getAllOrganizations() noexcept
     clearErrorMessages();
 
     OrganizationList organizationList;
-/*
- * Prepend function name to any error messages.
- */
-    appendErrorMessage(std::format("OrganizationQueryProcessor::{} : ", __func__));
 
     try
     {
@@ -41,9 +37,9 @@ OrganizationList OrganizationQueryProcessor::getAllOrganizations() noexcept
 
     catch(const std::exception& e)
     {
-        appendErrorMessage(e.what());
+        appendErrorMessage(std::format("OrganizationQueryProcessor::{} : {}", __func__, e.what()));
     }
-    
+
     return organizationList;
 }
 
@@ -52,8 +48,6 @@ OrganizationList OrganizationQueryProcessor::getAllActiveOrganizations() noexcep
     clearErrorMessages();
 
     OrganizationList organizationList;
-
-    appendErrorMessage(std::format("OrganizationQueryProcessor::{} : ", __func__));
 
     try
     {
@@ -67,9 +61,9 @@ OrganizationList OrganizationQueryProcessor::getAllActiveOrganizations() noexcep
 
     catch(const std::exception& e)
     {
-        appendErrorMessage(e.what());
+        appendErrorMessage(std::format("OrganizationQueryProcessor::{} : {}", __func__, e.what()));
     }
-    
+
     return organizationList;
 }
 
@@ -78,8 +72,6 @@ OrganizationList OrganizationQueryProcessor::getAllDeletedOrganizations() noexce
     clearErrorMessages();
 
     OrganizationList organizationList;
-
-    appendErrorMessage(std::format("OrganizationQueryProcessor::{} : ", __func__));
 
     try
     {
@@ -93,9 +85,9 @@ OrganizationList OrganizationQueryProcessor::getAllDeletedOrganizations() noexce
 
     catch(const std::exception& e)
     {
-        appendErrorMessage(e.what());
+        appendErrorMessage(std::format("OrganizationQueryProcessor::{} : {}", __func__, e.what()));
     }
-    
+
     return organizationList;
 }
 
@@ -104,8 +96,6 @@ OrganizationList OrganizationQueryProcessor::findOrganizationsByName(std::string
     clearErrorMessages();
     
     OrganizationList organizationList;
-
-    appendErrorMessage(std::format("OrganizationQueryProcessor::{} : ", __func__));
 
     try
     {
@@ -123,9 +113,9 @@ OrganizationList OrganizationQueryProcessor::findOrganizationsByName(std::string
 
     catch(const std::exception& e)
     {
-        appendErrorMessage(e.what());
+        appendErrorMessage(std::format("OrganizationQueryProcessor::{} : {}", __func__, e.what()));
     }
-    
+
     return organizationList;
 }
 
@@ -134,8 +124,6 @@ OrganizationList OrganizationQueryProcessor::findOrganizationsByPrimaryContactID
     clearErrorMessages();
     
     OrganizationList organizationList;
-
-    appendErrorMessage(std::format("OrganizationQueryProcessor::{} : ", __func__));
 
     try
     {
@@ -151,7 +139,7 @@ OrganizationList OrganizationQueryProcessor::findOrganizationsByPrimaryContactID
 
     catch(const std::exception& e)
     {
-        appendErrorMessage(e.what());
+        appendErrorMessage(std::format("OrganizationQueryProcessor::{} : {}", __func__, e.what()));
     }
     
     return organizationList;
@@ -173,12 +161,11 @@ OrganizationList OrganizationQueryProcessor::findOrganizationsByPrimaryContactNa
     
     OrganizationList organizationList;
 
-    appendErrorMessage(std::format("OrganizationQueryProcessor::{} : ", __func__));
-
     UserQueryProcessor userFinder;
     UserModel_shp foundUser = userFinder.getUserByFullName(lastName, firstName, middleInitial);
     if (foundUser == nullptr)
     {
+        appendErrorMessage(std::format("OrganizationQueryProcessor::{} :", __func__));
         appendErrorMessage(userFinder.getAllErrorMessages());
         return organizationList;
     }
@@ -195,8 +182,6 @@ OrganizationList OrganizationQueryProcessor::getAllOrganizationsAddedBetween(
     
     OrganizationList organizationList;
 
-    appendErrorMessage(std::format("OrganizationQueryProcessor::{} : ", __func__));
-
     try
     {
         boost::mysql::format_context fctx(getFormatOptions());
@@ -212,7 +197,7 @@ OrganizationList OrganizationQueryProcessor::getAllOrganizationsAddedBetween(
 
     catch(const std::exception& e)
     {
-        appendErrorMessage(e.what());
+        appendErrorMessage(std::format("OrganizationQueryProcessor::{} : {}", __func__, e.what()));
     }
     
     return organizationList;
@@ -223,8 +208,6 @@ OrganizationList OrganizationQueryProcessor::getAnyOrganizationsAddedOnDate(std:
     clearErrorMessages();
     
     OrganizationList organizationList;
-
-    appendErrorMessage(std::format("OrganizationQueryProcessor::{} : ", __func__));
 
     try
     {
@@ -246,9 +229,9 @@ OrganizationList OrganizationQueryProcessor::getAnyOrganizationsAddedOnDate(std:
 
     catch(const std::exception& e)
     {
-        appendErrorMessage(e.what());
+        appendErrorMessage(std::format("OrganizationQueryProcessor::{} : {}", __func__, e.what()));
     }
-    
+
     return organizationList;
 }
 
@@ -257,8 +240,6 @@ OrganizationList OrganizationQueryProcessor::getAnyOrganizationsModifiedOnDate(s
     clearErrorMessages();
     
     OrganizationList organizationList;
-
-    appendErrorMessage(std::format("OrganizationQueryProcessor::{} : ", __func__));
 
     try
     {
@@ -280,9 +261,9 @@ OrganizationList OrganizationQueryProcessor::getAnyOrganizationsModifiedOnDate(s
 
     catch(const std::exception& e)
     {
-        appendErrorMessage(e.what());
+        appendErrorMessage(std::format("OrganizationQueryProcessor::{} : {}", __func__, e.what()));
     }
-    
+
     return organizationList;
 }
 
@@ -291,8 +272,6 @@ OrganizationModel_shp OrganizationQueryProcessor::getOrganizationById(std::size_
     clearErrorMessages();
     
     OrganizationModel_shp found;
-
-    appendErrorMessage(std::format("OrganizationQueryProcessor::{} : ", __func__));
 
     try
     {
@@ -307,9 +286,9 @@ OrganizationModel_shp OrganizationQueryProcessor::getOrganizationById(std::size_
 
     catch(const std::exception& e)
     {
-        appendErrorMessage(e.what());
+        appendErrorMessage(std::format("OrganizationQueryProcessor::{} : {}", __func__, e.what()));
     }
-    
+
     return found;
 }
 
