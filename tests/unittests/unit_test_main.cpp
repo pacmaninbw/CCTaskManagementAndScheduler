@@ -9,16 +9,7 @@
 // Project Header Files
 #include "CommandLineParser.h"
 #include "commonTestValues.h"
-//#include "unit_test_GoalQueryProcessor.h"
-#include "unit_test_NoteModel.h"
-//#include "unit_test_NoteQueryProcessor.h"
 #include "unit_test_OrganizationModel.h"
-//#include "unit_test_OrganizationQueryProcessor.h"
-#include "unit_test_ScheduleItemModel.h"
-//#include "unit_test_ScheduleItemQueryProcessor.h"
-#include "unit_test_TaskModel.h"
-//#include "unit_test_TaskQueryProcessor.h"
-#include "unit_test_UserGoalModel.h"
 #include "unit_test_UserModel.h"
 #include "unit_test_UserQueryProcessor.h"
 
