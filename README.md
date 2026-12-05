@@ -1,3 +1,6 @@
+This branch is a static representation of the code that was reviewed on the Stack Overflow Code Review site. Development and bug fixes will be on the master 
+branch. This branch will only contain the code that was reviewed on the Code Review site, as well as the questions that were posted on that site. The code here is under the protection of the [Stack Overflow Creative Commons License](https://stackoverflow.com/help/licensing). 
+
 # CCTaskManagementAndScheduler
 Personal planner, organizer and scheduler task management system using C++23, CMake, QT and MySQL
 
