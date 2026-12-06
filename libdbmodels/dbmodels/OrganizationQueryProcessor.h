@@ -33,20 +33,6 @@ public:
     OrganizationList getAnyOrganizationsAddedOnDate(std::chrono::year_month_day searchDate) noexcept;
     OrganizationList getAnyOrganizationsModifiedOnDate(std::chrono::year_month_day searchDate) noexcept;
     OrganizationModel_shp getOrganizationById(std::size_t id_organization) noexcept;
-
-#if 0
-private:
-    virtual std::vector<ListExceptionTestElement> initListExceptionTests() noexcept override;
-    TestStatus testExceptionGetAllOrganizations() noexcept;
-    TestStatus testExceptionGetAllActiveOrganizations() noexcept;
-    TestStatus testExceptionGetAllDeletedOrganizations() noexcept;
-    TestStatus testExceptionFindOrganizationsByName() noexcept;
-    TestStatus testExceptionFindOrganizationsByPrimaryContactID() noexcept;
-    TestStatus testExceptionGetAllOrganizationsAddedBetween() noexcept;
-    TestStatus testExceptionGetAnyOrganizationsAddedOnDate() noexcept;
-    TestStatus testExceptionGetAnyOrganizationsModifiedOnDate() noexcept;
-    TestStatus testExceptionGetOrganizationById() noexcept;
-#endif
 };
 
 #endif // ORGANIZATIONQUERYPROCESSOR_H_
