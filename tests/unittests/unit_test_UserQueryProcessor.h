@@ -15,6 +15,9 @@ class unit_test_UserQueryProcessor : public UserQueryProcessor
 public:
     unit_test_UserQueryProcessor()
     {
+        // By setting m_selfTest to true, the queries are not actually sent
+        // to the database server, data retrieved will not be examined for
+        // content, since it didn't come from the database.
         m_selfTest = true;
     }
     using UserQueryProcessor::m_errorMessages;
