@@ -13,24 +13,27 @@
 class unit_test_OrganizationModel : public OrganizationModel
 {
 public:
-// Member variables from CoreDBInterface or ModelDBInterface
     unit_test_OrganizationModel()
     {
+        // By setting m_selfTest to true, the queries are not actually sent
+        // to the database server, data retrieved will not be examined for
+        // content, since it didn't come from the database.
         m_selfTest = true;
     }
-    using OrganizationModel::m_primaryKey;
-    using OrganizationModel::m_errorMessages;
+    // Member variables from CoreDBInterface or ModelDBInterface
+    using OrganizationModel::m_createdTimeStamp;
     using OrganizationModel::m_dbConnection;
-    using OrganizationModel::m_verboseOutput;
+    using OrganizationModel::m_errorMessages;
     using OrganizationModel::m_forceError;
     using OrganizationModel::m_forceException;
-    using OrganizationModel::m_selfTest;
-    using OrganizationModel::m_showTimeStamps;
     using OrganizationModel::m_formatOpts;
     using OrganizationModel::m_lastModifiedByUser;
-    using OrganizationModel::m_createdTimeStamp;
     using OrganizationModel::m_lastUpdateTimeStamp;
-// Member variables from OrganizationModel
+    using OrganizationModel::m_primaryKey;
+    using OrganizationModel::m_selfTest;
+    using OrganizationModel::m_showTimeStamps;
+    using OrganizationModel::m_verboseOutput;
+    // Member variables from OrganizationModel
     using OrganizationModel::m_organizationName;
     using OrganizationModel::m_email;
     using OrganizationModel::m_phoneNumber;
