@@ -1,14 +1,11 @@
 # Build the unit tests.
 
 target_sources(unit_tests PRIVATE
-    unit_test_CoreDBInterface.h
     unit_test_GoalQueryProcessor.h
-    unit_test_ModelDBInterface.h
     unit_test_NoteModel.h
     unit_test_NoteQueryProcessor.h
     unit_test_OrganizationModel.h
     unit_test_OrganizationQueryProcessor.h
-    unit_test_QueryProcessor.h
     unit_test_ScheduleItemModel.h
     unit_test_ScheduleItemQueryProcessor.h
     unit_test_TaskModel.h

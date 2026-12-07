@@ -1,7 +1,42 @@
+// External Libraries
 #define DOCTEST_CONFIG_IMPLEMENT
 #include "doctest.h"
 
-#define UNIT_TEST_ID_GOAL   "E"
+/*
+ * Three classes are tested only by inheritence, they are not directly tested:
+ *      CoreDBInterface
+ *      ModelDBInterface
+ *      QueryProcessor
+ * Test are named As A1 though Ln (where n is currently an unspecified)
+ * number. The capital letter is for a specific class being tested.
+ * The order is based on the location of the table for the Model in
+ * the database. There are dependecies in the database that force
+ * this order.
+ *  A - OrganizationModel
+ *  B - OrganizationQueryProcessor
+ *  C - UserModel
+ *  D - UserQueryProcessor
+ *  E - UserGoalModel
+ *  F - GoalQueryProcessor
+ *  G - NoteModel
+ *  H - NoteQueryProcessor
+ *  I - TaskModel
+ *  J - TaskQueryProcessor
+ *  K - ScheduleItemModel
+ *  L - ScheduleItemQueryProcessor
+ */
+#define UNIT_TEST_ID_ORGMODEL   "A"
+#define UINT_TEST_ID_ORGQUERY   "B"
+#define UNIT_TEST_ID_USERMODEL  "C"
+#define UNIT_TEST_ID_USERQUERY  "D"
+#define UNIT_TEST_ID_GOALMODEL  "E"
+#define UNIT_TEST_ID_GOALQUERY  "F"
+#define UNIT_TEST_ID_NOTEMODEL  "G"
+#define UNIT_TEST_ID_NOTEQUERY  "H"
+#define UNIT_TEST_ID_TASKMODEL  "I"
+#define UNIT_TEST_ID_TASKQUERY  "J"
+#define UNIT_TEST_ID_EVENTMODEL "K"
+#define UNIT_TEST_ID_EVENTQUERY "L"
 /*
  * Perform unit tests and integration tests on the database models and the
  * database queries.
@@ -10,15 +45,15 @@
 // Project Header Files
 #include "CommandLineParser.h"
 #include "commonTestValues.h"
-//#include "unit_test_GoalQueryProcessor.h"
+#include "unit_test_GoalQueryProcessor.h"
 #include "unit_test_NoteModel.h"
-//#include "unit_test_NoteQueryProcessor.h"
+#include "unit_test_NoteQueryProcessor.h"
 #include "unit_test_OrganizationModel.h"
 #include "unit_test_OrganizationQueryProcessor.h"
-//#include "unit_test_ScheduleItemModel.h"
-//#include "unit_test_ScheduleItemQueryProcessor.h"
-//#include "unit_test_TaskModel.h"
-//#include "unit_test_TaskQueryProcessor.h"
+#include "unit_test_ScheduleItemModel.h"
+#include "unit_test_ScheduleItemQueryProcessor.h"
+#include "unit_test_TaskModel.h"
+#include "unit_test_TaskQueryProcessor.h"
 #include "unit_test_UserGoalModel.h"
 #include "unit_test_UserModel.h"
 #include "unit_test_UserQueryProcessor.h"
@@ -53,27 +88,6 @@ int main(int argc, char* argv[])
             // output. The date chosen is the date development started.
             common::initCommonTestValues("2024-05-14 08:31:53");
 
-            /*
-             *
-             * Test are named As A1 though Mn (where n is currently an unspecified)
-             * number. The capital letter is for a specific class being tested.
-             * The order is based on the location of the table for the Model in
-             * the database. There are dependecies in the database that force
-             * this order.
-             *  A - OrganizationModel
-             *  B - OrganizationQueryProcessor
-             *  C - UserModel
-             *  D - UserQueryProcessor
-             *  E - UserGoalModel
-             *  F - GoalQueryProcessor
-             *  G - NoteModel
-             *  H - NoteQueryProcessor
-             *  I - TaskModel
-             *  J - TaskQueryProcessor
-             *  L - ScheduleItemModel
-             *  M - ScheduleItemQueryProcessor
-             *
-             */
             context.setOption("order-by", "name");
 
             context.applyCommandLine(argc, argv);
