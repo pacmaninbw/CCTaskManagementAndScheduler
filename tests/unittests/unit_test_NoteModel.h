@@ -34,10 +34,10 @@ public:
 
 };
 
-TEST_CASE("G1 Unit Test NoteModel attribute access") {
+TEST_CASE(UNIT_TEST_ID_NOTEMODEL"1 Unit Test NoteModel attribute access") {
     unit_test_NoteModel unitTestNote;
 
-    SUBCASE("G1.1 Note ID access")
+    SUBCASE(UNIT_TEST_ID_NOTEMODEL"1.1 Note ID access")
     {
         std::size_t testValue = 1;
         unitTestNote.setNoteId(testValue);
@@ -45,7 +45,7 @@ TEST_CASE("G1 Unit Test NoteModel attribute access") {
         REQUIRE_EQ(unitTestNote.getNoteId(), testValue);
     }
 
-    SUBCASE("G1.2 Creation Date Access")
+    SUBCASE(UNIT_TEST_ID_NOTEMODEL"1.2 Creation Date Access")
     {
         std::chrono::system_clock::time_point testValue = common::TestTimeStampValue;
         unitTestNote.setCreatedTimeStamp(testValue);
@@ -53,7 +53,7 @@ TEST_CASE("G1 Unit Test NoteModel attribute access") {
         REQUIRE_EQ(unitTestNote.getCreatedTSValue(), testValue);
     }
 
-    SUBCASE("G1.3 Last Modified TimeStamp Access")
+    SUBCASE(UNIT_TEST_ID_NOTEMODEL"1.3 Last Modified TimeStamp Access")
     {
         std::chrono::system_clock::time_point testValue = common::TestTimeStampValue;
         unitTestNote.setLastModifiedTimeStamp(testValue);
@@ -61,7 +61,7 @@ TEST_CASE("G1 Unit Test NoteModel attribute access") {
         REQUIRE_EQ(unitTestNote.getLastModifiedValue(), testValue);
     }
 
-    SUBCASE("G1.4 Last Modified by User Access")
+    SUBCASE(UNIT_TEST_ID_NOTEMODEL"1.4 Last Modified by User Access")
     {
         std::size_t testValue = 3;
         unitTestNote.setLastModifiedBy(testValue);
@@ -69,12 +69,12 @@ TEST_CASE("G1 Unit Test NoteModel attribute access") {
         REQUIRE_EQ(unitTestNote.getLastModifiedBy(), testValue);
     }
 
-    SUBCASE("G1.5 Get Model Name")
+    SUBCASE(UNIT_TEST_ID_NOTEMODEL"1.5 Get Model Name")
     {
         REQUIRE_EQ(unitTestNote.getModelName(), "Note");
     }
 
-    SUBCASE("G1.6 Note User ID access")
+    SUBCASE(UNIT_TEST_ID_NOTEMODEL"1.6 Note User ID access")
     {
         std::size_t testValue = 23;
         unitTestNote.setUserId(testValue);
@@ -82,7 +82,7 @@ TEST_CASE("G1 Unit Test NoteModel attribute access") {
         REQUIRE_EQ(unitTestNote.getUserId(), testValue);
     }
 
-    SUBCASE("G1.6 Note content access")
+    SUBCASE(UNIT_TEST_ID_NOTEMODEL"1.6 Note content access")
     {
         std::string testValue("Any note content up to 1023 characters");
         unitTestNote.setContent(testValue);
@@ -91,7 +91,7 @@ TEST_CASE("G1 Unit Test NoteModel attribute access") {
     }
 }
 
-TEST_CASE("G2 Test NoteModel Insert")
+TEST_CASE(UNIT_TEST_ID_NOTEMODEL"2 Test NoteModel Insert")
 {
     unit_test_NoteModel unitTestNote;
 
@@ -101,7 +101,7 @@ TEST_CASE("G2 Test NoteModel Insert")
     unitTestNote.setCreatedTimeStamp(common::TestTimeStampValue);
     unitTestNote.setLastModifiedTimeStamp(common::TestTimeStampValue);
 
-    SUBCASE("G2.1 Successful insertion")
+    SUBCASE(UNIT_TEST_ID_NOTEMODEL"2.1 Successful insertion")
     {
         bool insertSucceded = unitTestNote.insert();
         if (!insertSucceded)
@@ -117,7 +117,7 @@ TEST_CASE("G2 Test NoteModel Insert")
         std::cout << unitTestNote << std::endl;
     }
 
-    SUBCASE("G2.2 Force Exception")
+    SUBCASE(UNIT_TEST_ID_NOTEMODEL"2.2 Force Exception")
     {
         unitTestNote.m_forceException = true;
         // Since the previous test was successful, the object primary key was set
@@ -134,7 +134,7 @@ TEST_CASE("G2 Test NoteModel Insert")
     }
 
     // Remove a required value and make sure the insert fails.
-    SUBCASE("G2.3 Missing Require Value")
+    SUBCASE(UNIT_TEST_ID_NOTEMODEL"2.3 Missing Require Value")
     {
         unitTestNote.m_forceException = false;
         unitTestNote.m_primaryKey = 0;
@@ -148,7 +148,7 @@ TEST_CASE("G2 Test NoteModel Insert")
         }
     }
 
-    SUBCASE("G2.4 Already in database")
+    SUBCASE(UNIT_TEST_ID_NOTEMODEL"2.4 Already in database")
     {
         unitTestNote.m_forceException = false;
         unitTestNote.m_primaryKey = 0;
@@ -162,7 +162,7 @@ TEST_CASE("G2 Test NoteModel Insert")
         }
     }
 
-    SUBCASE("G2.5 Not modified")
+    SUBCASE(UNIT_TEST_ID_NOTEMODEL"2.5 Not modified")
     {
         unitTestNote.m_forceException = false;
         unitTestNote.m_primaryKey = 0;
@@ -177,7 +177,7 @@ TEST_CASE("G2 Test NoteModel Insert")
     }
 }
 
-TEST_CASE("G3 Unit Test NoteModel update")
+TEST_CASE(UNIT_TEST_ID_NOTEMODEL"3 Unit Test NoteModel update")
 {
     unit_test_NoteModel unitTestNote;
 
@@ -189,12 +189,12 @@ TEST_CASE("G3 Unit Test NoteModel update")
     unitTestNote.setLastModifiedTimeStamp(common::TestTimeStampValue);
     unitTestNote.setLastModifiedTimeStamp(common::TestTimeStampValue);
 
-    SUBCASE("G3.1 Successful modification")
+    SUBCASE(UNIT_TEST_ID_NOTEMODEL"3.1 Successful modification")
     {
         REQUIRE_EQ(unitTestNote.update(), true);
     }
 
-    SUBCASE("G3.2 Force Exception")
+    SUBCASE(UNIT_TEST_ID_NOTEMODEL"3.2 Force Exception")
     {
         unitTestNote.m_forceException = true;
         REQUIRE_FALSE(unitTestNote.update());
@@ -206,7 +206,7 @@ TEST_CASE("G3 Unit Test NoteModel update")
         }
     }
 
-    SUBCASE("G3.3 Not modified")
+    SUBCASE(UNIT_TEST_ID_NOTEMODEL"3.3 Not modified")
     {
         unitTestNote.m_forceException = false;
         unitTestNote.clearModified();
@@ -220,7 +220,7 @@ TEST_CASE("G3 Unit Test NoteModel update")
     }
 }
 
-TEST_CASE("G4 Unit Test NoteModel delete")
+TEST_CASE(UNIT_TEST_ID_NOTEMODEL"4 Unit Test NoteModel delete")
 {
     unit_test_NoteModel unitTestNote;
 
@@ -231,12 +231,12 @@ TEST_CASE("G4 Unit Test NoteModel delete")
     unitTestNote.setCreatedTimeStamp(common::TestTimeStampValue);
     unitTestNote.setLastModifiedTimeStamp(common::TestTimeStampValue);
 
-    SUBCASE("G4.1 Successful modification")
+    SUBCASE(UNIT_TEST_ID_NOTEMODEL"4.1 Successful modification")
     {
         REQUIRE_EQ(unitTestNote.hide(1), true);
     }
 
-    SUBCASE("G4.2 Force Exception")
+    SUBCASE(UNIT_TEST_ID_NOTEMODEL"4.2 Force Exception")
     {
         unitTestNote.m_forceException = true;
         REQUIRE_FALSE(unitTestNote.hide(1));
@@ -244,7 +244,7 @@ TEST_CASE("G4 Unit Test NoteModel delete")
         REQUIRE(unitTestNote.getAllErrorMessages() == doctest::Contains(expectedError));
     }
 
-    SUBCASE("G4.3 Not in database")
+    SUBCASE(UNIT_TEST_ID_NOTEMODEL"4.3 Not in database")
     {
         unitTestNote.m_primaryKey = 0;
         REQUIRE_FALSE(unitTestNote.hide(1));
@@ -253,14 +253,14 @@ TEST_CASE("G4 Unit Test NoteModel delete")
     }
 }
 
-TEST_CASE("G6 Test NoteModel save function")
+TEST_CASE(UNIT_TEST_ID_NOTEMODEL"6 Test NoteModel save function")
 {
     unit_test_NoteModel unitTestNote;
 
     unitTestNote.setUserId(23);
     unitTestNote.setContent("Any note content up to 1023 characters");
 
-    SUBCASE("G6.1 Missing Require values")
+    SUBCASE(UNIT_TEST_ID_NOTEMODEL"6.1 Missing Require values")
     {
         unitTestNote.m_userID = 0;
         REQUIRE_FALSE(unitTestNote.save());
@@ -268,7 +268,7 @@ TEST_CASE("G6 Test NoteModel save function")
         REQUIRE(unitTestNote.getAllErrorMessages() == doctest::Contains(expectedError));
     }
 
-    SUBCASE("G6.2 Not Modified")
+    SUBCASE(UNIT_TEST_ID_NOTEMODEL"6.2 Not Modified")
     {
         unitTestNote.clearModified();
         REQUIRE_FALSE(unitTestNote.save());
@@ -276,19 +276,19 @@ TEST_CASE("G6 Test NoteModel save function")
         REQUIRE(unitTestNote.getAllErrorMessages() == doctest::Contains(expectedError));
     }
 
-    SUBCASE("G6.3 should insert")
+    SUBCASE(UNIT_TEST_ID_NOTEMODEL"6.3 should insert")
     {
         REQUIRE(unitTestNote.save());
     }
 
-    SUBCASE("G6.4 should update")
+    SUBCASE(UNIT_TEST_ID_NOTEMODEL"6.4 should update")
     {
         unitTestNote.setNoteId(1);
         REQUIRE(unitTestNote.save());
     }
 }
 
-TEST_CASE("G7 Test Equality Operator")
+TEST_CASE(UNIT_TEST_ID_NOTEMODEL"7 Test Equality Operator")
 {
     NoteModel primary;
     NoteModel other;
@@ -308,7 +308,7 @@ TEST_CASE("G7 Test Equality Operator")
     REQUIRE_FALSE(equality_test);
 }
 
-TEST_CASE("G9 Test second constructor, the data base side constructor")
+TEST_CASE(UNIT_TEST_ID_NOTEMODEL"9 Test second constructor, the data base side constructor")
 {
     NoteDbQueryValues existingDataBaseDat;
     existingDataBaseDat.user_id = 23;
