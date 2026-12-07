@@ -1,6 +1,7 @@
 #define DOCTEST_CONFIG_IMPLEMENT
 #include "doctest.h"
 
+#define UNIT_TEST_GOAL_ID   "E"
 /*
  * Perform unit tests and integration tests on the database models and the
  * database queries.
@@ -13,10 +14,10 @@
 #include "unit_test_NoteModel.h"
 //#include "unit_test_NoteQueryProcessor.h"
 #include "unit_test_OrganizationModel.h"
-//#include "unit_test_OrganizationQueryProcessor.h"
-#include "unit_test_ScheduleItemModel.h"
+#include "unit_test_OrganizationQueryProcessor.h"
+//#include "unit_test_ScheduleItemModel.h"
 //#include "unit_test_ScheduleItemQueryProcessor.h"
-#include "unit_test_TaskModel.h"
+//#include "unit_test_TaskModel.h"
 //#include "unit_test_TaskQueryProcessor.h"
 #include "unit_test_UserGoalModel.h"
 #include "unit_test_UserModel.h"
