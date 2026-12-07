@@ -1,7 +1,7 @@
 #define DOCTEST_CONFIG_IMPLEMENT
 #include "doctest.h"
 
-#define UNIT_TEST_GOAL_ID   "E"
+#define UNIT_TEST_ID_GOAL   "E"
 /*
  * Perform unit tests and integration tests on the database models and the
  * database queries.
