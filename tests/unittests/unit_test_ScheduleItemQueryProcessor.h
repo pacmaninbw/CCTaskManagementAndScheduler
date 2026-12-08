@@ -12,15 +12,26 @@
 class unit_test_ScheduleItemQueryProcessor : public ScheduleItemQueryProcessor
 {
 public:
-
+    unit_test_ScheduleItemQueryProcessor() : ScheduleItemQueryProcessor(1)
+    {
+        // By setting m_selfTest to true, the queries are not actually sent
+        // to the database server, data retrieved will not be examined for
+        // content, since it didn't come from the database.
+        m_selfTest = true;
+    }
+    using ScheduleItemQueryProcessor::m_dbConnection;
+    using ScheduleItemQueryProcessor::m_errorMessages;
+    using ScheduleItemQueryProcessor::m_forceError;
+    using ScheduleItemQueryProcessor::m_forceException;
+    using ScheduleItemQueryProcessor::m_formatOpts;
+    using ScheduleItemQueryProcessor::m_selfTest;
+    using ScheduleItemQueryProcessor::m_showTimeStamps;
+    using ScheduleItemQueryProcessor::m_verboseOutput;
 };
 
-TEST_CASE("Unit Test ScheduleItemQueryProcessor::setNoteId") {
-    unit_test_ScheduleItemQueryProcessor unitTestNote(1);
+TEST_CASE(UNIT_TEST_ID_EVENTQUERY"1")
+{
 
-//    std::size_t testValue = 1;
-//    unitTestNote.setNoteId(testValue);
-//    CHECK(unitTestNote.m_primaryKey == testValue);
 }
 
 #endif // UNIT_TEST_SCHEDULEITEMLQUERYPROCESSOR_H_
