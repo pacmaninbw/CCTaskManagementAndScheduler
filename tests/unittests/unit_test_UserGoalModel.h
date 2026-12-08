@@ -36,11 +36,11 @@ public:
     using UserGoalModel::m_userID;
 };
 
-TEST_CASE(UNIT_TEST_ID_GOAL"1 Unit Test UserGoalModel attribute access")
+TEST_CASE(UNIT_TEST_ID_GOALMODEL"1 Unit Test UserGoalModel attribute access")
 {
     unit_test_UserGoalModel unitTestGoal;
 
-    SUBCASE(UNIT_TEST_ID_GOAL"1.1 UserGoalModel ID access")
+    SUBCASE(UNIT_TEST_ID_GOALMODEL"1.1 UserGoalModel ID access")
     {
         std::size_t testValue = 1;
         unitTestGoal.setGoalId(testValue);
@@ -48,7 +48,7 @@ TEST_CASE(UNIT_TEST_ID_GOAL"1 Unit Test UserGoalModel attribute access")
         REQUIRE_EQ(unitTestGoal.getGoalId(), testValue);
     }
 
-    SUBCASE(UNIT_TEST_ID_GOAL"1.2 Creation Date Access")
+    SUBCASE(UNIT_TEST_ID_GOALMODEL"1.2 Creation Date Access")
     {
         std::chrono::system_clock::time_point testValue = common::TestTimeStampValue;
         unitTestGoal.setCreatedTimeStamp(testValue);
@@ -56,7 +56,7 @@ TEST_CASE(UNIT_TEST_ID_GOAL"1 Unit Test UserGoalModel attribute access")
         REQUIRE_EQ(unitTestGoal.getCreatedTSValue(), testValue);
     }
 
-    SUBCASE(UNIT_TEST_ID_GOAL"1.3 Last Modified TimeStamp Access")
+    SUBCASE(UNIT_TEST_ID_GOALMODEL"1.3 Last Modified TimeStamp Access")
     {
         std::chrono::system_clock::time_point testValue = common::TestTimeStampValue;
         unitTestGoal.setLastModifiedTimeStamp(testValue);
@@ -64,7 +64,7 @@ TEST_CASE(UNIT_TEST_ID_GOAL"1 Unit Test UserGoalModel attribute access")
         REQUIRE_EQ(unitTestGoal.getLastModifiedValue(), testValue);
     }
 
-    SUBCASE(UNIT_TEST_ID_GOAL"1.4 Last Modified by User Access")
+    SUBCASE(UNIT_TEST_ID_GOALMODEL"1.4 Last Modified by User Access")
     {
         std::size_t testValue = 3;
         unitTestGoal.setLastModifiedBy(testValue);
@@ -72,12 +72,12 @@ TEST_CASE(UNIT_TEST_ID_GOAL"1 Unit Test UserGoalModel attribute access")
         REQUIRE_EQ(unitTestGoal.getLastModifiedBy(), testValue);
     }
 
-    SUBCASE(UNIT_TEST_ID_GOAL"1.5 Get Model Name")
+    SUBCASE(UNIT_TEST_ID_GOALMODEL"1.5 Get Model Name")
     {
         REQUIRE_EQ(unitTestGoal.getModelName(), "UserGoalModel");
     }
 
-    SUBCASE(UNIT_TEST_ID_GOAL"1.6 UserGoalModel User ID access")
+    SUBCASE(UNIT_TEST_ID_GOALMODEL"1.6 UserGoalModel User ID access")
     {
         std::size_t testValue = 23;
         unitTestGoal.setUserId(testValue);
@@ -85,7 +85,7 @@ TEST_CASE(UNIT_TEST_ID_GOAL"1 Unit Test UserGoalModel attribute access")
         REQUIRE_EQ(unitTestGoal.getUserId(), testValue);
     }
 
-    SUBCASE(UNIT_TEST_ID_GOAL "1.6 UserGoalModel description access")
+    SUBCASE(UNIT_TEST_ID_GOALMODEL "1.6 UserGoalModel description access")
     {
         std::string testValue("Any goal description up to 1023 characters");
         unitTestGoal.setDescription(testValue);
@@ -93,7 +93,7 @@ TEST_CASE(UNIT_TEST_ID_GOAL"1 Unit Test UserGoalModel attribute access")
         REQUIRE_EQ(unitTestGoal.getDescription(), testValue);
     }
 
-    SUBCASE(UNIT_TEST_ID_GOAL "1.7 UserGoalModel priority access")
+    SUBCASE(UNIT_TEST_ID_GOALMODEL "1.7 UserGoalModel priority access")
     {
         unsigned int testValue = 1;
         unitTestGoal.setPriority(testValue);
@@ -101,7 +101,7 @@ TEST_CASE(UNIT_TEST_ID_GOAL"1 Unit Test UserGoalModel attribute access")
         REQUIRE_EQ(unitTestGoal.getPriority(), testValue);
     }
 
-    SUBCASE(UNIT_TEST_ID_GOAL "1.8 UserGoalModel partent goal access")
+    SUBCASE(UNIT_TEST_ID_GOALMODEL "1.8 UserGoalModel partent goal access")
     {
         std::size_t testValue = 1;
         unitTestGoal.setParentID(testValue);
@@ -110,7 +110,7 @@ TEST_CASE(UNIT_TEST_ID_GOAL"1 Unit Test UserGoalModel attribute access")
     }
 }
 
-TEST_CASE(UNIT_TEST_ID_GOAL"2 Test UserGoalModel Insert")
+TEST_CASE(UNIT_TEST_ID_GOALMODEL"2 Test UserGoalModel Insert")
 {
     unit_test_UserGoalModel unitTestGoal;
 
@@ -120,7 +120,7 @@ TEST_CASE(UNIT_TEST_ID_GOAL"2 Test UserGoalModel Insert")
     unitTestGoal.setCreatedTimeStamp(common::TestTimeStampValue);
     unitTestGoal.setLastModifiedTimeStamp(common::TestTimeStampValue);
 
-    SUBCASE(UNIT_TEST_ID_GOAL"2.1 Successful insertion")
+    SUBCASE(UNIT_TEST_ID_GOALMODEL"2.1 Successful insertion")
     {
         bool insertSucceded = unitTestGoal.insert();
         if (!insertSucceded)
@@ -136,7 +136,7 @@ TEST_CASE(UNIT_TEST_ID_GOAL"2 Test UserGoalModel Insert")
         std::cout << unitTestGoal << std::endl;
     }
 
-    SUBCASE(UNIT_TEST_ID_GOAL"2.2 Force Exception")
+    SUBCASE(UNIT_TEST_ID_GOALMODEL"2.2 Force Exception")
     {
         unitTestGoal.m_forceException = true;
         // Since the previous test was successful, the object primary key was set
@@ -153,7 +153,7 @@ TEST_CASE(UNIT_TEST_ID_GOAL"2 Test UserGoalModel Insert")
     }
 
     // Remove a required value and make sure the insert fails.
-    SUBCASE(UNIT_TEST_ID_GOAL"2.3 Missing Require Value")
+    SUBCASE(UNIT_TEST_ID_GOALMODEL"2.3 Missing Require Value")
     {
         unitTestGoal.m_forceException = false;
         unitTestGoal.m_primaryKey = 0;
@@ -167,7 +167,7 @@ TEST_CASE(UNIT_TEST_ID_GOAL"2 Test UserGoalModel Insert")
         }
     }
 
-    SUBCASE(UNIT_TEST_ID_GOAL"2.4 Already in database")
+    SUBCASE(UNIT_TEST_ID_GOALMODEL"2.4 Already in database")
     {
         unitTestGoal.m_forceException = false;
         unitTestGoal.m_primaryKey = 0;
@@ -181,7 +181,7 @@ TEST_CASE(UNIT_TEST_ID_GOAL"2 Test UserGoalModel Insert")
         }
     }
 
-    SUBCASE(UNIT_TEST_ID_GOAL"2.5 Not modified")
+    SUBCASE(UNIT_TEST_ID_GOALMODEL"2.5 Not modified")
     {
         unitTestGoal.m_forceException = false;
         unitTestGoal.m_primaryKey = 0;
@@ -196,7 +196,7 @@ TEST_CASE(UNIT_TEST_ID_GOAL"2 Test UserGoalModel Insert")
     }
 }
 
-TEST_CASE(UNIT_TEST_ID_GOAL"3 Unit Test UserGoalModel update")
+TEST_CASE(UNIT_TEST_ID_GOALMODEL"3 Unit Test UserGoalModel update")
 {
     unit_test_UserGoalModel unitTestGoal;
 
@@ -208,12 +208,12 @@ TEST_CASE(UNIT_TEST_ID_GOAL"3 Unit Test UserGoalModel update")
     unitTestGoal.setLastModifiedTimeStamp(common::TestTimeStampValue);
     unitTestGoal.setLastModifiedTimeStamp(common::TestTimeStampValue);
 
-    SUBCASE(UNIT_TEST_ID_GOAL"3.1 Successful modification")
+    SUBCASE(UNIT_TEST_ID_GOALMODEL"3.1 Successful modification")
     {
         REQUIRE_EQ(unitTestGoal.update(), true);
     }
 
-    SUBCASE(UNIT_TEST_ID_GOAL"3.2 Force Exception")
+    SUBCASE(UNIT_TEST_ID_GOALMODEL"3.2 Force Exception")
     {
         unitTestGoal.m_forceException = true;
         REQUIRE_FALSE(unitTestGoal.update());
@@ -225,7 +225,7 @@ TEST_CASE(UNIT_TEST_ID_GOAL"3 Unit Test UserGoalModel update")
         }
     }
 
-    SUBCASE(UNIT_TEST_ID_GOAL"3.3 Not modified")
+    SUBCASE(UNIT_TEST_ID_GOALMODEL"3.3 Not modified")
     {
         unitTestGoal.m_forceException = false;
         unitTestGoal.clearModified();
@@ -239,7 +239,7 @@ TEST_CASE(UNIT_TEST_ID_GOAL"3 Unit Test UserGoalModel update")
     }
 }
 
-TEST_CASE(UNIT_TEST_ID_GOAL"4 Unit Test UserGoalModel delete")
+TEST_CASE(UNIT_TEST_ID_GOALMODEL"4 Unit Test UserGoalModel delete")
 {
     unit_test_UserGoalModel unitTestGoal;
 
@@ -250,12 +250,12 @@ TEST_CASE(UNIT_TEST_ID_GOAL"4 Unit Test UserGoalModel delete")
     unitTestGoal.setCreatedTimeStamp(common::TestTimeStampValue);
     unitTestGoal.setLastModifiedTimeStamp(common::TestTimeStampValue);
 
-    SUBCASE(UNIT_TEST_ID_GOAL"4.1 Successful modification")
+    SUBCASE(UNIT_TEST_ID_GOALMODEL"4.1 Successful modification")
     {
         REQUIRE_EQ(unitTestGoal.hide(1), true);
     }
 
-    SUBCASE(UNIT_TEST_ID_GOAL"4.2 Force Exception")
+    SUBCASE(UNIT_TEST_ID_GOALMODEL"4.2 Force Exception")
     {
         unitTestGoal.m_forceException = true;
         REQUIRE_FALSE(unitTestGoal.hide(1));
@@ -263,7 +263,7 @@ TEST_CASE(UNIT_TEST_ID_GOAL"4 Unit Test UserGoalModel delete")
         REQUIRE(unitTestGoal.getAllErrorMessages() == doctest::Contains(expectedError));
     }
 
-    SUBCASE(UNIT_TEST_ID_GOAL"4.3 Not in database")
+    SUBCASE(UNIT_TEST_ID_GOALMODEL"4.3 Not in database")
     {
         unitTestGoal.m_primaryKey = 0;
         REQUIRE_FALSE(unitTestGoal.hide(1));
@@ -272,14 +272,14 @@ TEST_CASE(UNIT_TEST_ID_GOAL"4 Unit Test UserGoalModel delete")
     }
 }
 
-TEST_CASE(UNIT_TEST_ID_GOAL"6 Test UserGoalModel save function")
+TEST_CASE(UNIT_TEST_ID_GOALMODEL"6 Test UserGoalModel save function")
 {
     unit_test_UserGoalModel unitTestGoal;
 
     unitTestGoal.setUserId(23);
     unitTestGoal.setDescription("Any goal description up to 1023 characters");
 
-    SUBCASE(UNIT_TEST_ID_GOAL"6.1 Missing Require values")
+    SUBCASE(UNIT_TEST_ID_GOALMODEL"6.1 Missing Require values")
     {
         unitTestGoal.m_userID = 0;
         REQUIRE_FALSE(unitTestGoal.save());
@@ -287,7 +287,7 @@ TEST_CASE(UNIT_TEST_ID_GOAL"6 Test UserGoalModel save function")
         REQUIRE(unitTestGoal.getAllErrorMessages() == doctest::Contains(expectedError));
     }
 
-    SUBCASE(UNIT_TEST_ID_GOAL"6.2 Not Modified")
+    SUBCASE(UNIT_TEST_ID_GOALMODEL"6.2 Not Modified")
     {
         unitTestGoal.clearModified();
         REQUIRE_FALSE(unitTestGoal.save());
@@ -295,19 +295,19 @@ TEST_CASE(UNIT_TEST_ID_GOAL"6 Test UserGoalModel save function")
         REQUIRE(unitTestGoal.getAllErrorMessages() == doctest::Contains(expectedError));
     }
 
-    SUBCASE(UNIT_TEST_ID_GOAL"6.3 should insert")
+    SUBCASE(UNIT_TEST_ID_GOALMODEL"6.3 should insert")
     {
         REQUIRE(unitTestGoal.save());
     }
 
-    SUBCASE(UNIT_TEST_ID_GOAL"6.4 should update")
+    SUBCASE(UNIT_TEST_ID_GOALMODEL"6.4 should update")
     {
         unitTestGoal.setGoalId(1);
         REQUIRE(unitTestGoal.save());
     }
 }
 
-TEST_CASE(UNIT_TEST_ID_GOAL"7 Test Equality Operator")
+TEST_CASE(UNIT_TEST_ID_GOALMODEL"7 Test Equality Operator")
 {
     UserGoalModel primary;
     UserGoalModel other;
@@ -327,7 +327,7 @@ TEST_CASE(UNIT_TEST_ID_GOAL"7 Test Equality Operator")
     REQUIRE_FALSE(equality_test);
 }
 
-TEST_CASE(UNIT_TEST_ID_GOAL"9 Test second constructor, the data base side constructor")
+TEST_CASE(UNIT_TEST_ID_GOALMODEL"9 Test second constructor, the data base side constructor")
 {
     GoalDbQueryValues existingDataBaseDat;
     existingDataBaseDat.user_id = 23;
