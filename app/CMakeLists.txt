@@ -26,7 +26,7 @@ target_compile_options(${PROJECT_NAME} PRIVATE -Wall -Wextra -pedantic -Werror -
 
 target_compile_features(${PROJECT_NAME} PRIVATE cxx_std_23)
 
-target_link_libraries(${PROJECT_NAME} PRIVATE ${PROJECT_NAME}::libdbmodels Qt${QT_VERSION_MAJOR}::Widgets ${Boost_LIBRARIES} ssl crypto gcov)
+target_link_libraries(${PROJECT_NAME} PRIVATE libdbmodels Qt${QT_VERSION_MAJOR}::Widgets ${Boost_LIBRARIES} ssl crypto gcov)
 
 target_compile_features(${PROJECT_NAME} PRIVATE cxx_std_23)
 

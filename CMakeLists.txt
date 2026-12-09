@@ -28,6 +28,11 @@ find_package(Boost 1.87.0 REQUIRED COMPONENTS system charconv program_options)
 # This is an optimization of the build process and disc space. The library
 # and the unit tests do depend on doctest and the boost libraries.
 
+add_library(libdbmodels STATIC)
+# add_library(${PROJECT_NAME}::libdbmodels ALIAS libdbmodels)
+
+add_subdirectory(libdbmodels)
+
 list(APPEND CMAKE_CTEST_ARGUMENTS "--output-on-failure")
 include(CTest)
 enable_testing()
@@ -35,11 +40,6 @@ enable_testing()
 add_executable(unit_tests)
 
 add_subdirectory(tests)
-
-add_library(libdbmodels STATIC)
-add_library(${PROJECT_NAME}::libdbmodels ALIAS libdbmodels)
-
-add_subdirectory(libdbmodels)
 
 # Run the unit tests prior to building the application, there is no need to
 # build the application if the unit tests fail.
