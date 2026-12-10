@@ -2,6 +2,8 @@
 #define UNIT_TEST_NOTEQUERYPROCESSOR_H_
 
 // Project Header Files
+#include "chronoBoostConversions.h"
+#include "commonTestValues.h"
 #include "NoteQueryProcessor.h"
 
 // External Libraries
@@ -19,23 +21,27 @@ public:
         // content, since it didn't come from the database.
         m_selfTest = true;
     }
+    /*
+     * Member variables from CoreDBInterface or QueryProcessor.h
+     */
     using NoteQueryProcessor::m_dbConnection;
     using NoteQueryProcessor::m_errorMessages;
     using NoteQueryProcessor::m_forceError;
     using NoteQueryProcessor::m_forceException;
     using NoteQueryProcessor::m_formatOpts;
+    using NoteQueryProcessor::m_listTypeName;
+    using NoteQueryProcessor::m_QPmodelName;
     using NoteQueryProcessor::m_selfTest;
     using NoteQueryProcessor::m_showTimeStamps;
+    using NoteQueryProcessor::m_stringOnlyResults;
     using NoteQueryProcessor::m_verboseOutput;
 };
 
 TEST_CASE(UNIT_TEST_ID_NOTEQUERY"1 ")
 {
-    unit_test_NoteQueryProcessor unitTestNote;
+    unit_test_NoteQueryProcessor unitTestNoteQP;
 
-//    std::size_t testValue = 1;
-//    unitTestNote.setNoteId(testValue);
-//    CHECK(unitTestNote.m_primaryKey == testValue);
+    REQUIRE_EQ(unitTestNoteQP.m_selfTest, true);
 }
 
 #endif // UNIT_TEST_NOTEQUERYPROCESSOR_H_

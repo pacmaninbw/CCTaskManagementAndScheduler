@@ -2,6 +2,8 @@
 #define UNIT_TEST_TASKQUERYPROCESSOR_H_
 
 // Project Header Files
+#include "chronoBoostConversions.h"
+#include "commonTestValues.h"
 #include "TaskQueryProcessor.h"
 
 // External Libraries
@@ -19,23 +21,27 @@ public:
         // content, since it didn't come from the database.
         m_selfTest = true;
     }
+    /*
+     * Member variables from CoreDBInterface or QueryProcessor.h
+     */
     using TaskQueryProcessor::m_dbConnection;
     using TaskQueryProcessor::m_errorMessages;
     using TaskQueryProcessor::m_forceError;
     using TaskQueryProcessor::m_forceException;
     using TaskQueryProcessor::m_formatOpts;
+    using TaskQueryProcessor::m_listTypeName;
+    using TaskQueryProcessor::m_QPmodelName;
     using TaskQueryProcessor::m_selfTest;
     using TaskQueryProcessor::m_showTimeStamps;
+    using TaskQueryProcessor::m_stringOnlyResults;
     using TaskQueryProcessor::m_verboseOutput;
 };
 
 TEST_CASE(UNIT_TEST_ID_TASKQUERY"1")
 {
-    unit_test_TaskQueryProcessor unitTestNote;
+    unit_test_TaskQueryProcessor unitTestTaskQP;
 
-//    std::size_t testValue = 1;
-//    unitTestNote.setNoteId(testValue);
-//    CHECK(unitTestNote.m_primaryKey == testValue);
+    REQUIRE_EQ(unitTestTaskQP.m_selfTest, true);
 }
 
 #endif // UNIT_TEST_TASKQUERYPROCESSOR_H_

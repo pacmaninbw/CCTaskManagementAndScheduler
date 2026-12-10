@@ -2,6 +2,8 @@
 #define UNIT_TEST_GOALQUERYPROCESSOR_H_
 
 // Project Header Files
+#include "chronoBoostConversions.h"
+#include "commonTestValues.h"
 #include "GoalQueryProcessor.h"
 
 // External Libraries
@@ -19,23 +21,27 @@ public:
         // content, since it didn't come from the database.
         m_selfTest = true;
     }
+    /*
+     * Member variables from CoreDBInterface or QueryProcessor.h
+     */
     using GoalQueryProcessor::m_dbConnection;
     using GoalQueryProcessor::m_errorMessages;
     using GoalQueryProcessor::m_forceError;
     using GoalQueryProcessor::m_forceException;
     using GoalQueryProcessor::m_formatOpts;
+    using GoalQueryProcessor::m_listTypeName;
+    using GoalQueryProcessor::m_QPmodelName;
     using GoalQueryProcessor::m_selfTest;
     using GoalQueryProcessor::m_showTimeStamps;
+    using GoalQueryProcessor::m_stringOnlyResults;
     using GoalQueryProcessor::m_verboseOutput;
 };
 
 TEST_CASE(UNIT_TEST_ID_GOALQUERY"1")
 {
-    unit_test_GoalQueryProcessor unitTestNote;
+    unit_test_GoalQueryProcessor unitTestGoalQP;
 
-//    std::size_t testValue = 1;
-//    unitTestNote.setNoteId(testValue);
-//    CHECK(unitTestNote.m_primaryKey == testValue);
+    REQUIRE_EQ(unitTestGoalQP.m_selfTest, true);
 }
 
 #endif // UNIT_TEST_GOALQUERYPROCESSOR_H_

@@ -2,6 +2,8 @@
 #define UNIT_TEST_ORGANIZATIONQUERYPROCESSOR_H_
 
 // Project Header Files
+#include "chronoBoostConversions.h"
+#include "commonTestValues.h"
 #include "OrganizationQueryProcessor.h"
 
 // External Libraries
@@ -19,13 +21,19 @@ public:
         // content, since it didn't come from the database.
         m_selfTest = true;
     }
+    /*
+     * Member variables from CoreDBInterface or QueryProcessor.h
+     */
     using OrganizationQueryProcessor::m_dbConnection;
     using OrganizationQueryProcessor::m_errorMessages;
     using OrganizationQueryProcessor::m_forceError;
     using OrganizationQueryProcessor::m_forceException;
     using OrganizationQueryProcessor::m_formatOpts;
+    using OrganizationQueryProcessor::m_listTypeName;
+    using OrganizationQueryProcessor::m_QPmodelName;
     using OrganizationQueryProcessor::m_selfTest;
     using OrganizationQueryProcessor::m_showTimeStamps;
+    using OrganizationQueryProcessor::m_stringOnlyResults;
     using OrganizationQueryProcessor::m_verboseOutput;
 };
 

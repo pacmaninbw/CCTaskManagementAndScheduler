@@ -374,6 +374,8 @@ TEST_CASE(UNIT_TEST_ID_EVENTMODEL "9 Test second constructor, the data base side
     REQUIRE_EQ(unitTestexistingData->getTitle(), existingDataBaseDat.title);
     REQUIRE_EQ(unitTestexistingData->getCreatedTSValue(), common::toChronoTimePoint(existingDataBaseDat.created_timestamp));
     REQUIRE_EQ(unitTestexistingData->getLastModifiedBy(), static_cast<std::size_t>(existingDataBaseDat.last_modified_by_user));
+    REQUIRE_EQ(unitTestexistingData->getStartTime(), common::toChronoTimePoint(existingDataBaseDat.start_date_time));
+    REQUIRE_EQ(unitTestexistingData->getEndTime(), common::toChronoTimePoint(existingDataBaseDat.end_date_time));
 }
 
 #endif // UNIT_TEST_SCHEDULEITEMMODEL_H_

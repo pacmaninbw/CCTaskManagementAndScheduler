@@ -2,6 +2,8 @@
 #define UNIT_TEST_TASKMODEL_H_
 
 // Project Header Files
+#include "chronoBoostConversions.h"
+#include "commonTestValues.h"
 #include "TaskModel.h"
 
 // External Libraries

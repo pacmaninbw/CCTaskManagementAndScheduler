@@ -2,6 +2,8 @@
 #define UNIT_TEST_USERQUERYPROCESSOR_H_
 
 // Project Header Files
+#include "chronoBoostConversions.h"
+#include "commonTestValues.h"
 #include "OrganizationModel.h"
 #include "UserQueryProcessor.h"
 
@@ -20,15 +22,20 @@ public:
         // content, since it didn't come from the database.
         m_selfTest = true;
     }
-    using UserQueryProcessor::m_errorMessages;
+    /*
+     * Member variables from CoreDBInterface or QueryProcessor.h
+     */
     using UserQueryProcessor::m_dbConnection;
-    using UserQueryProcessor::m_verboseOutput;
+    using UserQueryProcessor::m_errorMessages;
     using UserQueryProcessor::m_forceError;
     using UserQueryProcessor::m_forceException;
+    using UserQueryProcessor::m_formatOpts;
+    using UserQueryProcessor::m_listTypeName;
+    using UserQueryProcessor::m_QPmodelName;
     using UserQueryProcessor::m_selfTest;
     using UserQueryProcessor::m_showTimeStamps;
-    using UserQueryProcessor::m_formatOpts;
-
+    using UserQueryProcessor::m_stringOnlyResults;
+    using UserQueryProcessor::m_verboseOutput;
 };
 
 TEST_CASE("D1 Unit Test UserQueryProcessor Exception Handling") {
