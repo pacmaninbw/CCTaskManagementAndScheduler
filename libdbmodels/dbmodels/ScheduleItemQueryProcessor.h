@@ -27,7 +27,7 @@ public:
     std::vector<std::string> findEventsForRepeatCompletion() noexcept;
     std::vector<std::string> findLocationsForRepeatCompletion() noexcept; 
 
-private:
+protected:
 #if 0
     virtual std::vector<ListExceptionTestElement> initListExceptionTests() noexcept override;
     TestStatus testExceptionGetUserDaySchedule() noexcept;
