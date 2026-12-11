@@ -28,16 +28,6 @@ public:
     std::vector<std::string> findLocationsForRepeatCompletion() noexcept; 
 
 protected:
-#if 0
-    virtual std::vector<ListExceptionTestElement> initListExceptionTests() noexcept override;
-    TestStatus testExceptionGetUserDaySchedule() noexcept;
-    TestStatus testExceptionFindUserScheduleItemsByContentAndDateRange() noexcept;
-    TestStatus testExceptionFindEventSToRepeat() noexcept;
-    TestStatus testExceptionFindEventsForRepeatCompletion() noexcept;
-    TestStatus testExceptionFindLocationsForRepeatCompletion() noexcept;
-    TestStatus testExceptionGetScheduleItemByID() noexcept;
-#endif
-
     std::size_t m_userID;
 };
 
