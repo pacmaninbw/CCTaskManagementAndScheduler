@@ -42,7 +42,6 @@ ScheduleItemModel_shp ScheduleItemQueryProcessor::getScheduleItemById(std::size_
 ScheduleItemList ScheduleItemQueryProcessor::getUserDaySchedule(std::chrono::year_month_day scheduleDate) noexcept
 {
     clearErrorMessages();
-    appendErrorMessage("In ScheduleItemQueryProcessor::getUserDaySchedule : ");
 
     try
     {
@@ -79,7 +78,6 @@ ScheduleItemList ScheduleItemQueryProcessor::findUserScheduleItemsByContentAndDa
 ) noexcept
 {
     clearErrorMessages();
-    appendErrorMessage("In ScheduleItemQueryProcessor::findUserScheduleItemsByContentAndDateRange : ");
 
     try
     {
@@ -108,7 +106,6 @@ std::vector<std::string> ScheduleItemQueryProcessor::findEventSToRepeat(std::str
 {
     clearErrorMessages();
     std::vector<std::string> matchingEvents;
-    appendErrorMessage("In ScheduleItemQueryProcessor::findEventSToRepeat : ");
 
     try
     {
@@ -157,7 +154,6 @@ std::vector<std::string> ScheduleItemQueryProcessor::findEventsForRepeatCompleti
 {
     clearErrorMessages();
     std::vector<std::string> matchingEvents;
-    appendErrorMessage("In ScheduleItemQueryProcessor::findEventsForRepeatCompletion : ");
 
     try
     {
@@ -187,7 +183,6 @@ std::vector<std::string> ScheduleItemQueryProcessor::findLocationsForRepeatCompl
 {
     clearErrorMessages();
     std::vector<std::string> matchingLocations;
-    appendErrorMessage("In ScheduleItemQueryProcessor::findLocationsForRepeatCompletion : ");
 
     try
     {
