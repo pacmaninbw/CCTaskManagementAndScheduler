@@ -119,7 +119,6 @@ public:
     bool isMissingAssignedID() const noexcept { return m_assignToID == 0; };
     bool isMissingEffortEstimate() const noexcept { return m_estimatedEffort == 0.0; };
     bool isMissingPriorityGroup() const noexcept { return m_priorityCategory == 0; };
-    bool isMissingCreationDate() const noexcept { return !m_createdTimeStamp.has_value(); };
     bool isMissingScheduledStart() const noexcept { return !m_planedStart.has_value(); };
     bool isMissingDueDate() const noexcept { return !m_dueDate.has_value(); };
 

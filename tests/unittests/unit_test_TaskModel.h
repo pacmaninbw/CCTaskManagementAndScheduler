@@ -329,6 +329,18 @@ TEST_CASE(UNIT_TEST_ID_TASKMODEL"1 Unit Test TaskModel attribute access")
     {
         std::string testString = unitTestTaskModel.taskStatusString(TaskModel::TaskStatus::Complete);
         REQUIRE_EQ(testString, "Completed");
+
+        testString = unitTestTaskModel.taskStatusString(TaskModel::TaskStatus::Not_Started);
+        REQUIRE_EQ(testString, "Not Started");
+
+        testString = unitTestTaskModel.taskStatusString(TaskModel::TaskStatus::On_Hold);
+        REQUIRE_EQ(testString, "On Hold");
+
+        testString = unitTestTaskModel.taskStatusString(TaskModel::TaskStatus::Waiting_for_Dependency);
+        REQUIRE_EQ(testString, "Waiting for Dependency");
+
+        testString = unitTestTaskModel.taskStatusString(TaskModel::TaskStatus::Work_in_Progress);
+        REQUIRE_EQ(testString, "Work in Progress");
     }
 }
 
@@ -478,6 +490,7 @@ TEST_CASE(UNIT_TEST_ID_TASKMODEL"4 Unit Test TaskModel delete")
 
     unitTestTaskModel.setTaskID(1);
     unitTestTaskModel.setCreatorID(23);
+    unitTestTaskModel.setAssignToID(24);
     unitTestTaskModel.setDescription("Any any task description up to 255 characters");
     unitTestTaskModel.setLastModifiedBy(1);
     unitTestTaskModel.setCreatedTimeStamp(common::TestTimeStampValue);
@@ -501,6 +514,13 @@ TEST_CASE(UNIT_TEST_ID_TASKMODEL"4 Unit Test TaskModel delete")
         unitTestTaskModel.m_primaryKey = 0;
         REQUIRE_FALSE(unitTestTaskModel.hide(1));
         std::string expectedError = "not in Database, nothing to delete!";
+        REQUIRE(unitTestTaskModel.getAllErrorMessages() == doctest::Contains(expectedError));
+    }
+
+    SUBCASE(UNIT_TEST_ID_TASKMODEL "4.3 Wrong user trying to delete task")
+    {
+        REQUIRE_FALSE(unitTestTaskModel.hide(24));
+        std::string expectedError = "Permission denied, deleting user (";
         REQUIRE(unitTestTaskModel.getAllErrorMessages() == doctest::Contains(expectedError));
     }
 }
