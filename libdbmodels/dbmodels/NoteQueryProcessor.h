@@ -31,17 +31,6 @@ public:
     NoteList getAllNotesForUserEditedInDatgeRange(std::size_t userId,
         std::chrono::year_month_day startDate, std::chrono::year_month_day endDate) noexcept;
     NoteList getDashboardNoteTable(std::size_t userId, std::chrono::year_month_day searchDate) noexcept;
-
-#if 0
-private:
-    virtual std::vector<ListExceptionTestElement> initListExceptionTests() noexcept override;
-    TestStatus testExceptionGetNoteByID() noexcept;
-    TestStatus testExceptionsGetAllNotes() noexcept;
-    TestStatus testExceptionsGetNotesForUserLikeContent() noexcept;
-    TestStatus testExceptionsGetNotesForUserCreatedDateRange() noexcept;
-    TestStatus testExceptionsGetNotesForUserEditedDateRange() noexcept;
-    TestStatus testExceptionsGetDashboardNoteTable() noexcept;
-#endif
 };
 
 #endif // NOTEQUERYPROCESSOR_H_

@@ -41,10 +41,6 @@ NoteModel_shp NoteQueryProcessor::getNoteById(std::size_t noteId) noexcept
 NoteList NoteQueryProcessor::getAllNotesForUser(std::size_t userId) noexcept
 {
     clearErrorMessages();
-/*
- * Prepend function name to any error messages.
- */
-    appendErrorMessage("In NoteQueryProcessor::getAllNotesForUser : ");
 
     try
     {
@@ -69,7 +65,6 @@ NoteList NoteQueryProcessor::getAllNotesForUser(std::size_t userId) noexcept
 NoteList NoteQueryProcessor::getNotesForUserSimlarToContent(std::size_t userId, std::string likeContent) noexcept
 {
     clearErrorMessages();
-    appendErrorMessage("In NoteQueryProcessor::getNotesForUserSimlarToContent : ");
 
     try
     {
@@ -98,7 +93,6 @@ NoteList NoteQueryProcessor::getAllNotesForUserCreatedInDatgeRange(
     std::size_t userId, std::chrono::year_month_day startDate, std::chrono::year_month_day endDate) noexcept
 {
     clearErrorMessages();
-    appendErrorMessage("In NoteQueryProcessor::getAllNotesForUserCreatedInDatgeRange : ");
 
     try
     {
@@ -126,7 +120,6 @@ NoteList NoteQueryProcessor::getAllNotesForUserEditedInDatgeRange(
     std::size_t userId, std::chrono::year_month_day startDate, std::chrono::year_month_day endDate) noexcept
 {
     clearErrorMessages();
-    appendErrorMessage("In NoteQueryProcessor::getAllNotesForUserEditedInDatgeRange : ");
 
     try
     {
@@ -153,7 +146,6 @@ NoteList NoteQueryProcessor::getAllNotesForUserEditedInDatgeRange(
 NoteList NoteQueryProcessor::getDashboardNoteTable(std::size_t userId, std::chrono::year_month_day searchDate) noexcept
 {
     clearErrorMessages();
-    appendErrorMessage("In NoteQueryProcessor::getDashboardNoteTable : ");
 
     try
     {
@@ -180,83 +172,4 @@ NoteList NoteQueryProcessor::getDashboardNoteTable(std::size_t userId, std::chro
     return NoteList();
 }
 
-#if 0
-std::vector<ListExceptionTestElement> NoteQueryProcessor::initListExceptionTests() noexcept 
-{
-    std::vector<ListExceptionTestElement> exceptionTests;
-    exceptionTests.push_back({std::bind(&NoteQueryProcessor::testExceptionGetNoteByID, this), "getNoteById"});
-    exceptionTests.push_back({std::bind(&NoteQueryProcessor::testExceptionsGetAllNotes, this), "getAllNotesForUser"});
-    exceptionTests.push_back({std::bind(&NoteQueryProcessor::testExceptionsGetNotesForUserLikeContent, this), "getNotesForUserSimlarToContent"});
-    exceptionTests.push_back({std::bind(&NoteQueryProcessor::testExceptionsGetNotesForUserCreatedDateRange, this), "getAllNotesForUserCreatedInDatgeRange"});
-    exceptionTests.push_back({std::bind(&NoteQueryProcessor::testExceptionsGetNotesForUserEditedDateRange, this), "getAllNotesForUserEditedInDatgeRange"});
-    exceptionTests.push_back({std::bind(&NoteQueryProcessor::testExceptionsGetDashboardNoteTable, this), "testExceptionsGetDashboardNoteTable"});
 
-    return exceptionTests;
-}
-
-TestStatus NoteQueryProcessor::testExceptionGetNoteByID() noexcept
-{
-    selfTestResetAllValues();
-
-    return testExceptionAndSuccessNArgs("NoteQueryProcessor::getNoteById",
-         std::bind(&NoteQueryProcessor::getNoteById, this, std::placeholders::_1), 1);
-}
-
-TestStatus NoteQueryProcessor::testExceptionsGetAllNotes() noexcept
-{
-    selfTestResetAllValues();
-
-    return testListExceptionAndSuccessNArgs("NoteQueryProcessor::testExceptionsGetAllNotes()",
-         std::bind(&NoteQueryProcessor::getAllNotesForUser, this, std::placeholders::_1), 1);
-}
-
-TestStatus NoteQueryProcessor::testExceptionsGetNotesForUserLikeContent() noexcept
-{
-    selfTestResetAllValues();
-
-    std::size_t testUserId = 1;
-    std::string testContent("Test Content");
-
-    return testListExceptionAndSuccessNArgs("NoteQueryProcessor::testExceptionsGetNotesForUserLikeContent()",
-         std::bind(&NoteQueryProcessor::getNotesForUserSimlarToContent, this, std::placeholders::_1, std::placeholders::_2), 
-        testUserId, testContent);
-}
-
-TestStatus NoteQueryProcessor::testExceptionsGetNotesForUserCreatedDateRange() noexcept
-{
-    selfTestResetAllValues();
-
-    std::size_t testUserId = 1;
-    std::chrono::year_month_day startDate = common::TestDateRangeStartValue;
-    std::chrono::year_month_day endDate = common::TestDateValue;
-
-    return testListExceptionAndSuccessNArgs("NoteQueryProcessor::testExceptionsGetNotesForUserCreatedDateRange()",
-        std::bind(&NoteQueryProcessor::getAllNotesForUserCreatedInDatgeRange, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3), 
-        testUserId, startDate, endDate);
-  }
-
-TestStatus NoteQueryProcessor::testExceptionsGetNotesForUserEditedDateRange() noexcept
-{
-    selfTestResetAllValues();
-
-    std::size_t testUserId = 1;
-    std::chrono::year_month_day startDate = common::TestDateRangeStartValue;
-    std::chrono::year_month_day endDate = common::TestDateValue;
-
-    return testListExceptionAndSuccessNArgs("NoteQueryProcessor::testExceptionsGetNotesForUserEditedDateRange()",
-        std::bind(&NoteQueryProcessor::getAllNotesForUserEditedInDatgeRange, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3), 
-        testUserId, startDate, endDate);
-}
-
-TestStatus NoteQueryProcessor::testExceptionsGetDashboardNoteTable() noexcept
-{
-    selfTestResetAllValues();
-
-    std::size_t testUserId = 1;
-    std::chrono::year_month_day searchDate = common::TestDateValue;
-
-    return testListExceptionAndSuccessNArgs("NoteQueryProcessor::testExceptionsGetDashboardNoteTable()",
-        std::bind(&NoteQueryProcessor::getDashboardNoteTable, this, std::placeholders::_1, std::placeholders::_2), 
-        testUserId, searchDate);
-}
-#endif
