@@ -53,7 +53,7 @@ TEST_CASE(UNIT_TEST_ID_TASKMODEL"1 Unit Test TaskModel attribute access")
 {
     unit_test_TaskModel unitTestTaskModel;
 
-    SUBCASE(UNIT_TEST_ID_TASKMODEL"1.1 Note ID access")
+    SUBCASE(UNIT_TEST_ID_TASKMODEL"1.1 Task ID access")
     {
         std::size_t testValue = 1;
         unitTestTaskModel.setTaskID(testValue);
@@ -106,12 +106,229 @@ TEST_CASE(UNIT_TEST_ID_TASKMODEL"1 Unit Test TaskModel attribute access")
         REQUIRE_EQ(unitTestTaskModel.getAssignToID(), testValue);
     }
 
-    SUBCASE(UNIT_TEST_ID_TASKMODEL"1.8 Note content access")
+    SUBCASE(UNIT_TEST_ID_TASKMODEL"1.8 Task description access")
     {
         std::string testValue("Any any task description up to 255 characters");
         unitTestTaskModel.setDescription(testValue);
         REQUIRE_EQ(unitTestTaskModel.m_description, testValue);
         REQUIRE_EQ(unitTestTaskModel.getDescription(), testValue);
+    }
+
+    SUBCASE(UNIT_TEST_ID_TASKMODEL "1.9 Task status access")
+    {
+        TaskModel::TaskStatus testValue = TaskModel::TaskStatus::On_Hold;
+        unitTestTaskModel.setStatus(testValue);
+        REQUIRE_EQ(unitTestTaskModel.m_status.value(), testValue);
+        REQUIRE_EQ(unitTestTaskModel.getStatus(), testValue);
+    }
+
+    SUBCASE(UNIT_TEST_ID_TASKMODEL "1.10 Task due date access")
+    {
+        std::chrono::year_month_day testValue = common::TestDateValue;
+        unitTestTaskModel.setDueDate(testValue);
+        REQUIRE_EQ(unitTestTaskModel.m_dueDate.value(), testValue);
+        REQUIRE_EQ(unitTestTaskModel.getDueDate(), testValue);
+    }
+
+    SUBCASE(UNIT_TEST_ID_TASKMODEL "1.11 Task scheduled start date access")
+    {
+        std::chrono::year_month_day testValue = common::TestDateValue;
+        unitTestTaskModel.setScheduledStart(testValue);
+        REQUIRE_EQ(unitTestTaskModel.m_planedStart.value(), testValue);
+        REQUIRE_EQ(unitTestTaskModel.getScheduledStart(), testValue);
+    }
+
+    SUBCASE(UNIT_TEST_ID_TASKMODEL "1.12 Task actual start date access")
+    {
+        std::chrono::year_month_day testValue = common::TestDateValue;
+        unitTestTaskModel.setactualStartDate(testValue);
+        REQUIRE_EQ(unitTestTaskModel.m_actualStart.value(), testValue);
+        REQUIRE_EQ(unitTestTaskModel.getactualStartDate(), testValue);
+    }
+
+    SUBCASE(UNIT_TEST_ID_TASKMODEL "1.13 Task expected completion date access")
+    {
+        std::chrono::year_month_day testValue = common::TestDateValue;
+        unitTestTaskModel.setEstimatedCompletion(testValue);
+        REQUIRE_EQ(unitTestTaskModel.m_estimatedCompletion.value(), testValue);
+        REQUIRE_EQ(unitTestTaskModel.getEstimatedCompletion(), testValue);
+    }
+
+    SUBCASE(UNIT_TEST_ID_TASKMODEL "1.14 Task completion (delivery) date access")
+    {
+        std::chrono::year_month_day testValue = common::TestDateValue;
+        unitTestTaskModel.setCompletionDate(testValue);
+        REQUIRE_EQ(unitTestTaskModel.m_completed.value(), testValue);
+        REQUIRE_EQ(unitTestTaskModel.getCompletionDate(), testValue);
+    }
+
+    SUBCASE(UNIT_TEST_ID_TASKMODEL "1.15 Task completion (delivery) date access through status change")
+    {
+        std::chrono::year_month_day testValue = common::getTodaysDate();
+        unitTestTaskModel.setStatus(TaskModel::TaskStatus::Complete);
+        REQUIRE_EQ(unitTestTaskModel.m_completed.value(), testValue);
+        REQUIRE_EQ(unitTestTaskModel.getCompletionDate(), testValue);
+    }
+
+    SUBCASE(UNIT_TEST_ID_TASKMODEL "1.16 Task completion (delivery) date access and status access through status change")
+    {
+        std::chrono::year_month_day testDateValue = common::getTodaysDate();
+        TaskModel::TaskStatus testStatusValue = TaskModel::TaskStatus::Complete;
+        unitTestTaskModel.markComplete();
+        REQUIRE_EQ(unitTestTaskModel.m_status.value(), testStatusValue);
+        REQUIRE_EQ(unitTestTaskModel.getStatus(), testStatusValue);
+        REQUIRE_EQ(unitTestTaskModel.m_completed.value(), testDateValue);
+        REQUIRE_EQ(unitTestTaskModel.getCompletionDate(), testDateValue);
+    }
+
+    SUBCASE(UNIT_TEST_ID_TASKMODEL "1.17 Task actual start date access through status change")
+    {
+        std::chrono::year_month_day testValue = common::getTodaysDate();
+        unitTestTaskModel.setStatus(TaskModel::TaskStatus::Work_in_Progress);
+        REQUIRE_EQ(unitTestTaskModel.m_actualStart.value(), testValue);
+        REQUIRE_EQ(unitTestTaskModel.getactualStartDate(), testValue);
+    }
+
+    SUBCASE(UNIT_TEST_ID_TASKMODEL "1.18.a Task status access using strings")
+    {
+        std::chrono::year_month_day testValue = common::getTodaysDate();
+        TaskModel::TaskStatus testStatusValue = TaskModel::TaskStatus::Work_in_Progress;
+        unitTestTaskModel.setStatus("Work in Progress");
+        REQUIRE_EQ(unitTestTaskModel.m_status.value(), testStatusValue);
+        REQUIRE_EQ(unitTestTaskModel.getStatus(), testStatusValue);
+        REQUIRE_EQ(unitTestTaskModel.m_actualStart.value(), testValue);
+        REQUIRE_EQ(unitTestTaskModel.getactualStartDate(), testValue);
+    }
+
+    SUBCASE(UNIT_TEST_ID_TASKMODEL "1.18.b Task status access using strings")
+    {
+        TaskModel::TaskStatus testStatusValue = TaskModel::TaskStatus::Work_in_Progress;
+        unitTestTaskModel.setStatus(testStatusValue);
+        REQUIRE_EQ(unitTestTaskModel.m_status.value(), testStatusValue);
+        REQUIRE_EQ(unitTestTaskModel.getStatusStringVal(), "Work in Progress");
+    }
+
+    SUBCASE(UNIT_TEST_ID_TASKMODEL "1.19 Task estimated effort access")
+    {
+        double testValue = 23.5;
+        unitTestTaskModel.setEstimatedEffort(testValue);
+        REQUIRE_EQ(unitTestTaskModel.m_estimatedEffort, testValue);
+        REQUIRE_EQ(unitTestTaskModel.getEstimatedEffort(), testValue);
+    }
+
+    SUBCASE(UNIT_TEST_ID_TASKMODEL "1.20 Task actual effort access")
+    {
+        double testValue = 23.5;
+        unitTestTaskModel.setActualEffortToDate(testValue);
+        REQUIRE_EQ(unitTestTaskModel.m_actualEffort, testValue);
+        REQUIRE_EQ(unitTestTaskModel.getactualEffortToDate(), testValue);
+    }
+
+    SUBCASE(UNIT_TEST_ID_TASKMODEL"1.21 Task add effort access")
+    {
+        double testValue = 23.5;
+        unitTestTaskModel.addEffortHours(testValue);
+        REQUIRE_EQ(unitTestTaskModel.m_actualEffort, testValue);
+        REQUIRE_EQ(unitTestTaskModel.getactualEffortToDate(), testValue);
+    }
+
+    SUBCASE(UNIT_TEST_ID_TASKMODEL"1.22.a Task set parent ID access")
+    {
+        std::size_t testValue = 55;
+        unitTestTaskModel.setParentTaskID(testValue);
+        REQUIRE_EQ(unitTestTaskModel.m_parentTaskID.value(), testValue);
+        REQUIRE_EQ(unitTestTaskModel.getParentTaskID(), testValue);
+    }
+
+    SUBCASE(UNIT_TEST_ID_TASKMODEL"1.22.b Task set parent ID access")
+    {
+        std::size_t testValue = 3;
+        TaskModel_shp parentTask = std::make_shared<TaskModel>(2, "Any task description up to 255 characters in length");
+        parentTask->setTaskID(testValue);
+        parentTask->setCreatorID(23);
+        parentTask->setAssignToID(24);
+        parentTask->setDescription("Any any task description up to 255 characters");
+        parentTask->setLastModifiedBy(1);
+        parentTask->setEstimatedEffort(23.5);
+        parentTask->setScheduledStart(common::TestDateValue);
+        parentTask->setDueDate(common::TestDateRangeEndValue);
+        parentTask->setPriority(2);
+        parentTask->setPriorityGroup(1);
+
+        unitTestTaskModel.setParentTaskID(parentTask);
+        REQUIRE_EQ(unitTestTaskModel.m_parentTaskID.value(), testValue);
+        REQUIRE_EQ(unitTestTaskModel.getParentTaskID(), testValue);
+    }
+
+    SUBCASE(UNIT_TEST_ID_TASKMODEL"1.22.c Task set parent ID access error")
+    {
+        unitTestTaskModel.setTaskID(1);
+        REQUIRE_THROWS_WITH(unitTestTaskModel.setParentTaskID(1), "Parent Task ID can't be same as current Task id");
+    }
+
+    SUBCASE(UNIT_TEST_ID_TASKMODEL"1.22.c Task set parent ID access error")
+    {
+        REQUIRE_THROWS_WITH(unitTestTaskModel.setParentTaskID(0), "Parent Task ID must be greater than zero.");
+    }
+
+    SUBCASE(UNIT_TEST_ID_TASKMODEL"1.23 Task personal access")
+    {
+        bool testValue = true;
+        unitTestTaskModel.setPersonal(testValue);
+        REQUIRE_EQ(unitTestTaskModel.m_personal, testValue);
+        REQUIRE_EQ(unitTestTaskModel.isPersonal(), testValue);
+    }
+
+    SUBCASE(UNIT_TEST_ID_TASKMODEL"1.24.a Task priority access")
+    {
+        unsigned int testPriorityGroup = 1;
+        unsigned int testPriority = 3;
+        unitTestTaskModel.setPriorityGroup(testPriorityGroup);
+        REQUIRE_EQ(unitTestTaskModel.m_priorityCategory, testPriorityGroup);
+        REQUIRE_EQ(unitTestTaskModel.getPriorityGroup(), testPriorityGroup);
+        unitTestTaskModel.setPriority(testPriority);
+        REQUIRE_EQ(unitTestTaskModel.m_priority, testPriority);
+        REQUIRE_EQ(unitTestTaskModel.getPriority(), testPriority);
+    }
+
+    SUBCASE(UNIT_TEST_ID_TASKMODEL"1.24.b Task priority group character access")
+    {
+        const char testPriorityGroup = 'A';
+        unsigned int testPriority = 3;
+        unitTestTaskModel.setPriorityGroupC(testPriorityGroup);
+        bool priorityIsEqual = unitTestTaskModel.m_priorityCategory == 1;
+        REQUIRE(priorityIsEqual);
+        priorityIsEqual = unitTestTaskModel.getPriorityGroup() == 1;
+        REQUIRE(priorityIsEqual);
+        unitTestTaskModel.setPriority(testPriority);
+        REQUIRE_EQ(unitTestTaskModel.m_priority, testPriority);
+        REQUIRE_EQ(unitTestTaskModel.getPriority(), testPriority);
+    }
+
+    SUBCASE(UNIT_TEST_ID_TASKMODEL"1.24.c Task priority group character access")
+    {
+        const char testPriorityGroup = 'B';
+        unsigned int testPriority = 3;
+        unitTestTaskModel.setPriorityGroupC(testPriorityGroup);
+        REQUIRE(unitTestTaskModel.m_priorityCategory == 2);
+        REQUIRE(unitTestTaskModel.getPriorityGroup() == 2);
+        unitTestTaskModel.setPriority(testPriority);
+        REQUIRE_EQ(unitTestTaskModel.m_priority, testPriority);
+        REQUIRE_EQ(unitTestTaskModel.getPriority(), testPriority);
+    }
+
+    SUBCASE(UNIT_TEST_ID_TASKMODEL"1.25 Task alternate constructor")
+    {
+        std::size_t testValue = 23;
+        TaskModel testCreatorAndAssigned(testValue);
+        REQUIRE_EQ(testCreatorAndAssigned.getCreatorID(), testValue);
+        REQUIRE_EQ(testCreatorAndAssigned.getAssignToID(), testValue);
+    }
+
+    SUBCASE(UNIT_TEST_ID_TASKMODEL"1.26 Task status enum to string conversion")
+    {
+        std::string testString = unitTestTaskModel.taskStatusString(TaskModel::TaskStatus::Complete);
+        REQUIRE_EQ(testString, "Completed");
     }
 }
 
@@ -128,6 +345,9 @@ TEST_CASE(UNIT_TEST_ID_TASKMODEL"2 Test TaskModel Insert")
     unitTestTaskModel.setDueDate(common::TestDateRangeEndValue);
     unitTestTaskModel.setPriority(2);
     unitTestTaskModel.setPriorityGroup(1);
+    unitTestTaskModel.setParentTaskID(3);
+    unitTestTaskModel.setStatus(TaskModel::TaskStatus::Work_in_Progress);
+    unitTestTaskModel.setEstimatedCompletion(common::TestDateValue);
 
     SUBCASE(UNIT_TEST_ID_TASKMODEL"2.1 Successful insertion")
     {
@@ -219,6 +439,7 @@ TEST_CASE(UNIT_TEST_ID_TASKMODEL"3 Unit Test TaskModel update")
     unitTestTaskModel.setDueDate(common::TestDateRangeEndValue);
     unitTestTaskModel.setPriority(2);
     unitTestTaskModel.setPriorityGroup(1);
+    unitTestTaskModel.setParentTaskID(3);
 
     SUBCASE(UNIT_TEST_ID_TASKMODEL"3.1 Successful modification")
     {
