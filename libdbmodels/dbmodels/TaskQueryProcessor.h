@@ -26,18 +26,6 @@ public:
     TaskList getTasksByAssignedIDandParentID(std::size_t assignedUserID, std::size_t parentID) noexcept;
     TaskList getDefaultDashboardTaskList(std::size_t assignedUserID,
         std::chrono::year_month_day searchStartDate) noexcept;
-
-#if 0
-private:
-    virtual std::vector<ListExceptionTestElement> initListExceptionTests() noexcept override;
-    TestStatus testExceptionGetByTaskID() noexcept;
-    TestStatus testExceptionGetByDescriptionAndAssignedUser() noexcept;
-    TestStatus testExceptionGetActiveTasksForAssignedUser() noexcept;
-    TestStatus testExceptionGetUnstartedDueForStartForAssignedUser() noexcept;
-    TestStatus testExceptionGetTasksCompletedByAssignedAfterDate() noexcept;
-    TestStatus testExceptionGetTasksByAssignedIDandParentID() noexcept;
-    TestStatus testExceptionGetDefaultDashboardTaskList() noexcept;
-#endif
 };
 
 #endif // TASKQUERYPROCESSOR_H_
