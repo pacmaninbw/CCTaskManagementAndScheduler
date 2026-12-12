@@ -28,7 +28,7 @@ public:
     UserGoalList getAllChildrenFromParent(UserGoalModel parentGoal) noexcept;
     UserGoalList findGoalsByUserIdAndSimilarDescription(std::size_t userID, std::string searchString) noexcept;
 
-protected:
+private:
     std::string formatSelectAllChildGoalsWithParentFromUser(std::size_t parentId, std::size_t userId);
     std::string formatSelectAllChildGoalsWithParent(UserGoalModel& parentGoal);
 };
