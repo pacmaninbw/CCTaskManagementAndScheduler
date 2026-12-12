@@ -28,19 +28,9 @@ public:
     UserGoalList getAllChildrenFromParent(UserGoalModel parentGoal) noexcept;
     UserGoalList findGoalsByUserIdAndSimilarDescription(std::size_t userID, std::string searchString) noexcept;
 
-private:
-
+protected:
     std::string formatSelectAllChildGoalsWithParentFromUser(std::size_t parentId, std::size_t userId);
     std::string formatSelectAllChildGoalsWithParent(UserGoalModel& parentGoal);
-
-#if 0
-    virtual std::vector<ListExceptionTestElement> initListExceptionTests() noexcept override;
-    TestStatus testExceptionsGetAllGoalsForUser() noexcept;
-    TestStatus testExceptionsGetAllChildrenFromParent() noexcept;
-    TestStatus testExceptionsFindGoalsWithSimilarDescription() noexcept;
-    TestStatus testExceptionGetGoalByGoalID() noexcept;
-    TestStatus testExceptionFindGoalByUserIDAndDescription() noexcept;
-#endif
 };
 
 #endif // GOALQUERYPROCESSOR_H_
