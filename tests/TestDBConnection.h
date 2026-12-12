@@ -21,7 +21,7 @@ public:
     TestDBConnection();
     ~TestDBConnection() = default;
     void debugShowVariables(std::string functionName) const noexcept;
-    TestStatus runTestConnect();
+    bool runTestConnect();
     void testAllConnections() { m_testProductionConn = true; };
     
 private:

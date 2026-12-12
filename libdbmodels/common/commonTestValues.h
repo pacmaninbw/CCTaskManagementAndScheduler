@@ -2,7 +2,6 @@
 #define COMMONTESTVALUE_H_
 
 // Project Header Files
-#include "TestStatus.h"
 
 // Standard C++ Header Files
 #include <chrono>
@@ -16,7 +15,6 @@ namespace common {
     extern std::chrono::year_month_day ProductionTestDataAddedDate;
 
     extern void initCommonTestValues(std::string testTimeStampStr);
-    extern void separateTestCaseOutput(std::string separatorString) noexcept;
 }
 
 #endif	// COMMONTESTVALUE_H_

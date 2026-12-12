@@ -33,7 +33,7 @@ void TestDBConnection::debugShowVariables(std::string functionName) const noexce
     std::cerr << std::endl;
 }
 
-TestStatus TestDBConnection::runTestConnect()
+bool TestDBConnection::runTestConnect()
 {
     try
     {
@@ -45,7 +45,7 @@ TestStatus TestDBConnection::runTestConnect()
         if (!m_formatOpts.has_value())
         {
             std::cerr << std::format("Failed to get format options from {} : TEST FAILED", programOptions.mySqlDBName) << std::endl;
-            return TESTFAILED;
+            return false;
         }
         else
         {
@@ -64,7 +64,7 @@ TestStatus TestDBConnection::runTestConnect()
             if (!m_formatOpts.has_value())
             {
                 std::cerr << std::format("Failed to get format options from {} : TEST FAILED", programOptions.mySqlDBName) << std::endl;
-                return TESTFAILED;
+                return false;
             }
             else
             {
@@ -74,13 +74,13 @@ TestStatus TestDBConnection::runTestConnect()
 
         programOptions.canConnectToDatabase = true;
         
-        return TESTPASSED;
+        return true;
     }
     catch(const std::exception& e)
     {
         std::cerr << e.what() << '\n';
         debugShowVariables("");
-        return TESTFAILED;
+        return false;
     }    
 }
 

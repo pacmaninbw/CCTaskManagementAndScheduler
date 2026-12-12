@@ -3,7 +3,6 @@
 
 // Project Header Files
 #include "CoreDBInterface.h"
-#include "TestStatus.h"
 
 // External Libraries
 #include <boost/asio.hpp>
@@ -16,14 +15,6 @@
 #include <optional>
 #include <string>
 #include <vector>
-
-using AttributeTestFunction = std::function<TestStatus(void)>;
-
-struct ExceptionTestElement
-{
-    std::function<TestStatus(void)> testExceptionFunction;
-    std::string_view functionUnderTest;
-};
 
 
 class ModelDBInterface : public CoreDBInterface
