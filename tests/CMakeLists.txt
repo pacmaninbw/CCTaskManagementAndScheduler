@@ -2,15 +2,15 @@
 # unit tests are still being developed
 # integration test development has not started yet
 
-target_include_directories(unit_tests PRIVATE $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>)
-
-target_sources(unit_tests PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/TestDBConnection.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/TestDBConnection.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/UtilityTimer.h
-)
 
 add_subdirectory(unittests)
+
+add_executable(integration_tests)
+
+target_include_directories(integration_tests PRIVATE $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>)
+
+add_subdirectory(integrationtests)
+
 
 # Since the shell command runs in the current binary directory we need to copy
 # the test database source file to this directory.
@@ -36,6 +36,11 @@ add_test(
     COMMAND $<TARGET_FILE:unit_tests>  --verbose --time-tests 
 )
 
+add_test(
+    NAME run_integration_tests
+    COMMAND $<TARGET_FILE:integration_tests>  --verbose --time-tests 
+)
+
 set_tests_properties(setup_test_env PROPERTIES
     FIXTURES_SETUP my_env_fixture
 )
@@ -43,7 +48,5 @@ set_tests_properties(setup_test_env PROPERTIES
 set_tests_properties(run_unit_tests PROPERTIES
     FIXTURES_REQUIRED my_env_fixture
 )
-
-add_subdirectory(integrationtests)
 
 

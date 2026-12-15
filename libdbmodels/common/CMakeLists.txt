@@ -9,5 +9,7 @@ target_sources(libdbmodels PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/commonTestValues.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/chronoBoostConversions.h
     ${CMAKE_CURRENT_SOURCE_DIR}/chronoBoostConversions.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/TestDBConnection.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/TestDBConnection.cpp
 )
 

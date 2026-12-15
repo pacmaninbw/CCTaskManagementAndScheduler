@@ -37,7 +37,6 @@ private:
     bool m_selfTest;
     bool m_testProductionConn;
     std::optional<boost::mysql::format_options> m_formatOpts;
-
 };
 
 #endif
