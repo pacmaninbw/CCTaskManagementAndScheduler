@@ -1,6 +1,7 @@
 # Build the unit tests.
 
 target_sources(unit_tests PRIVATE
+    unit_test_main.cpp
     unit_test_GoalQueryProcessor.h
     unit_test_NoteModel.h
     unit_test_NoteQueryProcessor.h
@@ -14,8 +15,6 @@ target_sources(unit_tests PRIVATE
     unit_test_UserModel.h
     unit_test_UserQueryProcessor.h
 )
-
-target_sources(unit_tests PRIVATE unit_test_main.cpp)
 
 target_include_directories(unit_tests PRIVATE $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}>)
 
