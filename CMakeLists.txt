@@ -39,6 +39,8 @@ enable_testing()
 
 add_executable(unit_tests)
 
+add_executable(integration_tests)
+
 add_subdirectory(tests)
 
 # Run the unit tests prior to building the application, there is no need to
@@ -46,7 +48,7 @@ add_subdirectory(tests)
 add_custom_target(run_tests ALL
     COMMAND ${CMAKE_CTEST_COMMAND} --output-on-failure --stop-on-failure
     WORKING_DIRECTORY ${CMAKE_BINARY_DIR}
-    DEPENDS unit_tests
+    DEPENDS unit_tests integration_tests
 )
 
 file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/TestCoverage")

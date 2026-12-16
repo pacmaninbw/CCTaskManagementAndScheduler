@@ -1,7 +1,7 @@
 # Build the integration tests.
 
 target_sources(integration_tests PRIVATE
-integration_test_dbConnection.h
+    integration_test_dbConnection.h
     integration_test_main.cpp
     integration_test_NoteModel.h
     integration_test_OrganizationModel.h
