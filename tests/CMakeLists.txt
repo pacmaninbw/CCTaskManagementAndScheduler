@@ -5,10 +5,6 @@
 
 add_subdirectory(unittests)
 
-add_executable(integration_tests)
-
-target_include_directories(integration_tests PRIVATE $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>)
-
 add_subdirectory(integrationtests)
 
 
@@ -33,12 +29,12 @@ add_test(
 
 add_test(
     NAME run_unit_tests
-    COMMAND $<TARGET_FILE:unit_tests>  --verbose --time-tests 
+    COMMAND $<TARGET_FILE:unit_tests>  --verbose 
 )
 
 add_test(
     NAME run_integration_tests
-    COMMAND $<TARGET_FILE:integration_tests>  --verbose --time-tests 
+    COMMAND $<TARGET_FILE:integration_tests>  --verbose 
 )
 
 set_tests_properties(setup_test_env PROPERTIES

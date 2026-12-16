@@ -38,7 +38,6 @@ static po::options_description addOptions()
 		("mysql-dbname", po::value<std::string>()->default_value("test_ptsdb"), "The name of the database that contains the tables")
 		("user-data-file", po::value<std::string>()->default_value("Testing/testData/userData.txt"), "File path including file name to user test data")
 		("task-data-file", po::value<std::string>()->default_value("Testing/testData/planData.txt"), "File path including file name to task test data")
-		("time-tests", "Time the execution of the tests")
 		("verbose", "Output additional information for testing and debugging.")
 		("run-self-test", "Execute model self test")
 		("force-errors,e", "Force error conditions during negative test path")
@@ -93,8 +92,7 @@ struct ProgOptionValuePair
 	std::string *value;
 };
 
-static auto checkOptionsWithStringArguments(po::variables_map& inputOptions) -> 
-	std::expected<ProgramOptions, ProgOptStatus>
+static auto checkOptionsWithStringArguments(po::variables_map &inputOptions, const std::string &progName) -> std::expected<ProgramOptions, ProgOptStatus>
 {
 	ProgramOptions progOptions;
 	std::vector<ProgOptionValuePair> optionsAndValuesForArgCheck = 
@@ -107,7 +105,9 @@ static auto checkOptionsWithStringArguments(po::variables_map& inputOptions) ->
 		{"task-data-file", &progOptions.taskTestDataFile}
 	};
 	ProgOptStatus hasArguments = ProgOptStatus::NoErrors;
-	
+
+	progOptions.progName = progName;
+
 	// Process as many options as possible.
 	for (auto optionToCheck: optionsAndValuesForArgCheck)
 	{
@@ -136,9 +136,7 @@ static auto processProgramOptions(po::variables_map& inputOptions,
 {
 	ProgramOptions programOptions;
 
-	programOptions.progName = progName;
-
-	const auto argCheck = checkOptionsWithStringArguments(inputOptions);
+	const auto argCheck = checkOptionsWithStringArguments(inputOptions, progName);
 	if (argCheck.has_value())
 	{
 		programOptions = *argCheck;
@@ -150,10 +148,6 @@ static auto processProgramOptions(po::variables_map& inputOptions,
 
 	programOptions.mySqlPort = (inputOptions.count("mysql-port")) ?
 			inputOptions["mysql-port"].as<unsigned int>() : 3306;
-
-	if (inputOptions.count("time-tests")) {
-		programOptions.enableExecutionTime = true;
-	}
 
 	if (inputOptions.count("verbose")) {
 		programOptions.verboseOutput = true;

@@ -15,7 +15,6 @@ struct ProgramOptions
     std::string mySqlDBName;
     std::string userTestDataFile;
     std::string taskTestDataFile;
-	bool enableExecutionTime = false;
     bool verboseOutput = false;
     bool runSelfTest = false;
     bool forceErrors = false;
