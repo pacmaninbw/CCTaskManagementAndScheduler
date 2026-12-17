@@ -1,0 +1,193 @@
+#ifndef UNIT_TEST_COMMANDLINEPARSER_H_
+#define UNIT_TEST_COMMANDLINEPARSER_H_
+
+// Project Header Files
+#include "CommandLineParser.h"
+
+// External Libraries
+#include "doctest.h"
+
+// Standard C++ Header Files
+#include <cstdlib>
+#include <string>
+
+TEST_CASE(UNIT_TEST_ID_COMMANDLINEPARSER "1 Positive path tests")
+{
+    char programName[] = "unit_test_commandlneparser";
+    const char *environmentMySQLUser = std::getenv("CHERNICKSW_PLANNERORGANIZER_DBUSERNAME");
+    const char* environmentMySQLPassword = std::getenv("CHERNICKSW_PLANNERORGANIZER_PASSWORD");
+
+    SUBCASE(UNIT_TEST_ID_COMMANDLINEPARSER "1.1 Simple test program name only.")
+    {
+        char *test_argv[] = {programName, nullptr};
+        int test_argc = (sizeof(test_argv) / sizeof(*test_argv)) - 1;
+
+        const auto progOptions = parseCommandLine(test_argc, test_argv);
+        REQUIRE(progOptions.has_value());
+
+        ProgramOptions testProgramOptions = *progOptions;
+        REQUIRE(testProgramOptions.progName == "unit_test_commandlneparser");
+        REQUIRE(testProgramOptions.mySqlPort == 3306);
+        REQUIRE(testProgramOptions.mySqlDBName == "test_ptsdb");
+        REQUIRE(testProgramOptions.mySqlUrl == "127.0.0.1");
+        REQUIRE_FALSE(testProgramOptions.forceErrors);
+        REQUIRE_FALSE(testProgramOptions.forceExceptions);
+        REQUIRE_FALSE(testProgramOptions.runSelfTest);
+        REQUIRE_FALSE(testProgramOptions.quitFirstFail);
+        REQUIRE_FALSE(testProgramOptions.canConnectToDatabase);
+        REQUIRE_FALSE(testProgramOptions.showTimeStamps);
+        REQUIRE_FALSE(testProgramOptions.verboseOutput);
+
+        if (environmentMySQLUser != nullptr)
+        {
+            REQUIRE(testProgramOptions.mySqlUser == std::string(environmentMySQLUser));
+        }
+
+        if (environmentMySQLPassword != nullptr)
+        {
+            REQUIRE(testProgramOptions.mySqlPassword == std::string(environmentMySQLPassword));
+        }
+    }
+
+    SUBCASE(UNIT_TEST_ID_COMMANDLINEPARSER "1.2 Test program name and one boolean argument.")
+    {
+        char testBoolean[] = "--verbose";
+        char *test_argv[] = {programName, testBoolean, nullptr};
+        int test_argc = (sizeof(test_argv) / sizeof(*test_argv)) - 1;
+
+        const auto progOptions = parseCommandLine(test_argc, test_argv);
+        REQUIRE(progOptions.has_value());
+
+        ProgramOptions testProgramOptions = *progOptions;
+        REQUIRE(testProgramOptions.progName == "unit_test_commandlneparser");
+        REQUIRE(testProgramOptions.mySqlPort == 3306);
+        REQUIRE(testProgramOptions.mySqlDBName == "test_ptsdb");
+        REQUIRE(testProgramOptions.mySqlUrl == "127.0.0.1");
+        REQUIRE_FALSE(testProgramOptions.forceErrors);
+        REQUIRE_FALSE(testProgramOptions.forceExceptions);
+        REQUIRE_FALSE(testProgramOptions.runSelfTest);
+        REQUIRE_FALSE(testProgramOptions.quitFirstFail);
+        REQUIRE_FALSE(testProgramOptions.canConnectToDatabase);
+        REQUIRE_FALSE(testProgramOptions.showTimeStamps);
+        REQUIRE(testProgramOptions.verboseOutput);
+
+        if (environmentMySQLUser != nullptr)
+        {
+            REQUIRE(testProgramOptions.mySqlUser == std::string(environmentMySQLUser));
+        }
+
+        if (environmentMySQLPassword != nullptr)
+        {
+            REQUIRE(testProgramOptions.mySqlPassword == std::string(environmentMySQLPassword));
+        }
+    }
+
+    SUBCASE(UNIT_TEST_ID_COMMANDLINEPARSER "1.3 Test program name and multiple boolean arguments 2 long, 1 short.")
+    {
+        char testBoolean[] = "--verbose";
+        char secondLongBoolean[] = "--force-errors";
+        char shortBoolean[] = "-x"; // force exceptions
+        char *test_argv[] = {programName, testBoolean, secondLongBoolean, shortBoolean, nullptr};
+        int test_argc = (sizeof(test_argv) / sizeof(*test_argv)) - 1;
+
+        const auto progOptions = parseCommandLine(test_argc, test_argv);
+        REQUIRE(progOptions.has_value());
+
+        ProgramOptions testProgramOptions = *progOptions;
+        REQUIRE(testProgramOptions.progName == "unit_test_commandlneparser");
+        REQUIRE(testProgramOptions.mySqlPort == 3306);
+        REQUIRE(testProgramOptions.mySqlDBName == "test_ptsdb");
+        REQUIRE(testProgramOptions.mySqlUrl == "127.0.0.1");
+        REQUIRE(testProgramOptions.forceErrors);
+        REQUIRE(testProgramOptions.forceExceptions);
+        REQUIRE_FALSE(testProgramOptions.runSelfTest);
+        REQUIRE_FALSE(testProgramOptions.quitFirstFail);
+        REQUIRE_FALSE(testProgramOptions.canConnectToDatabase);
+        REQUIRE_FALSE(testProgramOptions.showTimeStamps);
+        REQUIRE(testProgramOptions.verboseOutput);
+
+        if (environmentMySQLUser != nullptr)
+        {
+            REQUIRE(testProgramOptions.mySqlUser == std::string(environmentMySQLUser));
+        }
+
+        if (environmentMySQLPassword != nullptr)
+        {
+            REQUIRE(testProgramOptions.mySqlPassword == std::string(environmentMySQLPassword));
+        }
+    }
+
+    SUBCASE(UNIT_TEST_ID_COMMANDLINEPARSER "1.4 Test program name and all booleans.")
+    {
+        char testBoolean[] = "--verbose";
+        char secondLongBoolean[] = "--force-errors";
+        char shortBoolean[] = "-x"; // force exceptions
+        char quitFirstFail[] = "--quit-first-fail";
+        char selfTest[] = "--run-self-test";
+        char *test_argv[] = {programName, testBoolean, secondLongBoolean, shortBoolean, quitFirstFail, selfTest, nullptr};
+        int test_argc = (sizeof(test_argv) / sizeof(*test_argv)) - 1;
+
+        const auto progOptions = parseCommandLine(test_argc, test_argv);
+        REQUIRE(progOptions.has_value());
+
+        ProgramOptions testProgramOptions = *progOptions;
+        REQUIRE(testProgramOptions.progName == "unit_test_commandlneparser");
+        REQUIRE(testProgramOptions.mySqlPort == 3306);
+        REQUIRE(testProgramOptions.mySqlDBName == "test_ptsdb");
+        REQUIRE(testProgramOptions.mySqlUrl == "127.0.0.1");
+        REQUIRE(testProgramOptions.forceErrors);
+        REQUIRE(testProgramOptions.forceExceptions);
+        REQUIRE(testProgramOptions.runSelfTest);
+        REQUIRE(testProgramOptions.quitFirstFail);
+        REQUIRE_FALSE(testProgramOptions.canConnectToDatabase);
+        REQUIRE_FALSE(testProgramOptions.showTimeStamps);
+        REQUIRE(testProgramOptions.verboseOutput);
+
+        if (environmentMySQLUser != nullptr)
+        {
+            REQUIRE(testProgramOptions.mySqlUser == std::string(environmentMySQLUser));
+        }
+
+        if (environmentMySQLPassword != nullptr)
+        {
+            REQUIRE(testProgramOptions.mySqlPassword == std::string(environmentMySQLPassword));
+        }
+    }
+
+    SUBCASE(UNIT_TEST_ID_COMMANDLINEPARSER "1.5 Test program name override database user with double argument.")
+    {
+        char dbuserswitch[] = "--mysql-user";
+        char newdbUserName[] = "notTheDefaultOrEnvironmentV";
+        char *test_argv[] = {programName, dbuserswitch, newdbUserName, nullptr};
+        int test_argc = (sizeof(test_argv) / sizeof(*test_argv)) - 1;
+
+        const auto progOptions = parseCommandLine(test_argc, test_argv);
+        REQUIRE(progOptions.has_value());
+
+        ProgramOptions testProgramOptions = *progOptions;
+        REQUIRE(testProgramOptions.progName == "unit_test_commandlneparser");
+        REQUIRE(testProgramOptions.mySqlPort == 3306);
+        REQUIRE(testProgramOptions.mySqlDBName == "test_ptsdb");
+        REQUIRE(testProgramOptions.mySqlUrl == "127.0.0.1");
+        REQUIRE_FALSE(testProgramOptions.forceErrors);
+        REQUIRE_FALSE(testProgramOptions.forceExceptions);
+        REQUIRE_FALSE(testProgramOptions.runSelfTest);
+        REQUIRE_FALSE(testProgramOptions.quitFirstFail);
+        REQUIRE_FALSE(testProgramOptions.canConnectToDatabase);
+        REQUIRE_FALSE(testProgramOptions.showTimeStamps);
+        REQUIRE_FALSE(testProgramOptions.verboseOutput);
+
+        if (environmentMySQLUser != nullptr)
+        {
+            REQUIRE_FALSE(testProgramOptions.mySqlUser == std::string(environmentMySQLUser));
+        }
+        REQUIRE(testProgramOptions.mySqlUser == std::string(newdbUserName));
+
+        if (environmentMySQLPassword != nullptr)
+        {
+            REQUIRE(testProgramOptions.mySqlPassword == std::string(environmentMySQLPassword));
+        }
+    }
+}
+
+#endif // UNIT_TEST_COMMANDLINEPARSER_H_

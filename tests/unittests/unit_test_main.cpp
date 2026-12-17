@@ -25,18 +25,19 @@
  *  K - ScheduleItemModel
  *  L - ScheduleItemQueryProcessor
  */
-#define UNIT_TEST_ID_ORGMODEL   "A"
-#define UINT_TEST_ID_ORGQUERY   "B"
-#define UNIT_TEST_ID_USERMODEL  "C"
-#define UNIT_TEST_ID_USERQUERY  "D"
-#define UNIT_TEST_ID_GOALMODEL  "E"
-#define UNIT_TEST_ID_GOALQUERY  "F"
-#define UNIT_TEST_ID_NOTEMODEL  "G"
-#define UNIT_TEST_ID_NOTEQUERY  "H"
-#define UNIT_TEST_ID_TASKMODEL  "I"
-#define UNIT_TEST_ID_TASKQUERY  "J"
-#define UNIT_TEST_ID_EVENTMODEL "K"
-#define UNIT_TEST_ID_EVENTQUERY "L"
+#define UNIT_TEST_ID_COMMANDLINEPARSER "A"
+#define UNIT_TEST_ID_ORGMODEL "B"
+#define UINT_TEST_ID_ORGQUERY   "C"
+#define UNIT_TEST_ID_USERMODEL  "D"
+#define UNIT_TEST_ID_USERQUERY  "E"
+#define UNIT_TEST_ID_GOALMODEL  "F"
+#define UNIT_TEST_ID_GOALQUERY  "G"
+#define UNIT_TEST_ID_NOTEMODEL  "H"
+#define UNIT_TEST_ID_NOTEQUERY  "I"
+#define UNIT_TEST_ID_TASKMODEL  "J"
+#define UNIT_TEST_ID_TASKQUERY  "K"
+#define UNIT_TEST_ID_EVENTMODEL "L"
+#define UNIT_TEST_ID_EVENTQUERY "M"
 /*
  * Perform unit tests and integration tests on the database models and the
  * database queries.
@@ -45,6 +46,7 @@
 // Project Header Files
 #include "CommandLineParser.h"
 #include "commonTestValues.h"
+#include "unit_test_CommandLineParser.h"
 #include "unit_test_GoalQueryProcessor.h"
 #include "unit_test_NoteModel.h"
 #include "unit_test_NoteQueryProcessor.h"

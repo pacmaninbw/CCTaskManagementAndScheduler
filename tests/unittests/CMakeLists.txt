@@ -2,6 +2,7 @@
 
 target_sources(unit_tests PRIVATE
     unit_test_main.cpp
+    unit_test_CommandLineParser.h
     unit_test_GoalQueryProcessor.h
     unit_test_NoteModel.h
     unit_test_NoteQueryProcessor.h
