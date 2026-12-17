@@ -69,6 +69,9 @@ TEST_CASE(INTEGRATION_TEST_ID_DBCONNECTION "1.3 Integration test production data
     REQUIRE_FALSE(integration_test_dbConnection.isSelfTest());
     REQUIRE(integration_test_dbConnection.isConnectingToProductionDB());
     REQUIRE(integration_test_dbConnection.hasFormatOptions());
+
+    // Force it to test detabase for all following tests.
+    programOptions.mySqlDBName = "test_ptsdb";
 }
 
 #endif // INTEGRATION_TEST_DBCONNNECTION_H_

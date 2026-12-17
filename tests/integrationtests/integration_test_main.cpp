@@ -32,7 +32,7 @@
 #include "CommandLineParser.h"
 #include "commonTestValues.h"
 //#include "integration_test_NoteModel.h"
-//#include "integration_test_OrganizationModel.h"
+#include "integration_test_OrganizationModel.h"
 //#include "integration_test_ScheduleItemModel.h"
 //#include "integration_test_TaskModel.h"
 #include "integration_test_dbConnection.h"
@@ -56,6 +56,8 @@ int main(int argc, char* argv[])
 		if (const auto progOptions = parseCommandLine(argc, argv); progOptions.has_value())
 		{
 			programOptions = *progOptions;
+            // Force it to use the test database, not the production database.
+            programOptions.mySqlDBName = "test_ptsdb";
 
             // User a common date to reduce the differences in the regression test
             // output. The date chosen is the date development started.

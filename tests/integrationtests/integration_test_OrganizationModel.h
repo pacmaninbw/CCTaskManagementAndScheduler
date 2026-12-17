@@ -50,11 +50,23 @@ public:
     using OrganizationModel::m_parentOrganization;
 };
 
-TEST_CASE(INTEGRATION_TEST_ID_ORGMODEL"1 Create and insert an organization")
+TEST_CASE(INTEGRATION_TEST_ID_ORGMODEL "1 Sanity Check")
+{
+    const char *environmentMySQLUser = std::getenv("CHERNICKSW_PLANNERORGANIZER_DBUSERNAME");
+    const char *environmentMySQLPassword = std::getenv("CHERNICKSW_PLANNERORGANIZER_PASSWORD");
+
+    integration_test_OrganizationModel integrationTestOrg;
+
+    REQUIRE(integrationTestOrg.m_dbConnection.username == environmentMySQLUser);
+    REQUIRE(integrationTestOrg.m_dbConnection.password == environmentMySQLPassword);
+    REQUIRE(integrationTestOrg.m_dbConnection.database == "test_ptsdb");
+}
+
+TEST_CASE(INTEGRATION_TEST_ID_ORGMODEL "2 Create and insert an organization")
 {
     integration_test_OrganizationModel integrationTestOrg;
 
-    SUBCASE(INTEGRATION_TEST_ID_ORGMODEL"1.1 Organization ID access")
+    SUBCASE(INTEGRATION_TEST_ID_ORGMODEL"2.1 Organization ID access")
     {
     }
 
