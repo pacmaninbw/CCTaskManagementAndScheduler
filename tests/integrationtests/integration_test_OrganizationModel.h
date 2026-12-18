@@ -13,17 +13,11 @@
 #include "doctest.h"
 
 // Standard C++ Header Files
+#include <vector>
 
 class integration_test_OrganizationModel : public OrganizationModel
 {
 public:
-    integration_test_OrganizationModel()
-    {
-        // By setting m_selfTest to true, the queries are not actually sent
-        // to the database server, data retrieved will not be examined for
-        // content, since it didn't come from the database.
-        m_selfTest = true;
-    }
     // Member variables from CoreDBInterface or ModelDBInterface
     using OrganizationModel::m_createdTimeStamp;
     using OrganizationModel::m_dbConnection;
@@ -37,19 +31,6 @@ public:
     using OrganizationModel::m_selfTest;
     using OrganizationModel::m_showTimeStamps;
     using OrganizationModel::m_verboseOutput;
-    // Member variables from OrganizationModel
-    using OrganizationModel::m_organizationName;
-    using OrganizationModel::m_email;
-    using OrganizationModel::m_phoneNumber;
-    using OrganizationModel::m_primaryContactUser;
-    using OrganizationModel::m_secondaryContactUser;
-    using OrganizationModel::m_addressLine1;
-    using OrganizationModel::m_addressLine2;
-    using OrganizationModel::m_city;
-    using OrganizationModel::m_postalCode;
-    using OrganizationModel::m_stateOrProvince;
-    using OrganizationModel::m_nation;
-    using OrganizationModel::m_parentOrganization;
 };
 
 TEST_CASE(INTEGRATION_TEST_ID_ORGMODEL "1 Sanity Check")
@@ -99,7 +80,7 @@ TEST_CASE(INTEGRATION_TEST_ID_ORGMODEL "2 Create and insert an organizations")
     }
     REQUIRE(userTwo->isInDataBase());
 
-    SUBCASE(INTEGRATION_TEST_ID_ORGMODEL"2.1 Organization ID insert with minimum arguements")
+    SUBCASE(INTEGRATION_TEST_ID_ORGMODEL"2.1 Organization ID insert with minimum arguements plus time stamps")
     {
         OrganizationModel TestOrg1;
 
@@ -141,11 +122,28 @@ TEST_CASE(INTEGRATION_TEST_ID_ORGMODEL "2 Create and insert an organizations")
         REQUIRE(allFieldsFilled.insert());
         REQUIRE(allFieldsFilled.isInDataBase());
     }
+
+    SUBCASE(INTEGRATION_TEST_ID_ORGMODEL "2.3 Organization ID insert with minimum arguements no time stamps")
+    {
+        OrganizationModel noTimeStamp;
+
+        noTimeStamp.setOrganizationName("noTimeStamp");
+        noTimeStamp.setEmailAddress("noTimeStamp@gmail.com");
+        noTimeStamp.setPhoneNumber("(800) 555-1414");
+        noTimeStamp.setPrimaryContactUserId(userOne->getUserID());
+        noTimeStamp.setSecondaryContactUserId(userTwo->getUserID());
+
+        REQUIRE(noTimeStamp.insert());
+        REQUIRE(noTimeStamp.isInDataBase());
+    }
 }
 
 TEST_CASE(INTEGRATION_TEST_ID_ORGMODEL"3 Retrieve organizations from database.")
 {
-    SUBCASE(INTEGRATION_TEST_ID_ORGMODEL"3.1 Get all organizations.")
+    UserQueryProcessor userFinder;
+    UserModel_shp userOne = userFinder.getUserByFullName("One", "User", "P");
+
+    SUBCASE(INTEGRATION_TEST_ID_ORGMODEL "3.1 Get all organizations.")
     {
         OrganizationQueryProcessor organizationQueryProcessor;
         OrganizationList allOrganizations = organizationQueryProcessor.getAllOrganizations();
@@ -153,12 +151,148 @@ TEST_CASE(INTEGRATION_TEST_ID_ORGMODEL"3 Retrieve organizations from database.")
         REQUIRE_FALSE(allOrganizations.empty());
     }
 
-    SUBCASE(INTEGRATION_TEST_ID_ORGMODEL "3.2 Get all organizations where user one is the primary contact.")
+    SUBCASE(INTEGRATION_TEST_ID_ORGMODEL "3.2 Get all organizations where user one is the primary contact using the user name.")
     {
         OrganizationQueryProcessor organizationQueryProcessor;
-        OrganizationList allOrganizations = organizationQueryProcessor.findOrganizationsByPrimaryContactName("User", "One", "P");
+        OrganizationList allOrganizations = organizationQueryProcessor.findOrganizationsByPrimaryContactName(
+            userOne->getFirstName(), userOne->getLastName(), userOne->getMiddleInitial());
 
         REQUIRE_FALSE(allOrganizations.empty());
+    }
+
+    SUBCASE(INTEGRATION_TEST_ID_ORGMODEL "3.3 Get all organizations where user one is the primary contact using the user ID.")
+    {
+        OrganizationQueryProcessor organizationQueryProcessor;
+        OrganizationList allOrganizations = organizationQueryProcessor.findOrganizationsByPrimaryContactID(userOne->getUserID());
+
+        REQUIRE_FALSE(allOrganizations.empty());
+    }
+
+    SUBCASE(INTEGRATION_TEST_ID_ORGMODEL "3.4 Get all organizations with the same organization name.")
+    {
+        OrganizationQueryProcessor organizationQueryProcessor;
+        OrganizationList allOrganizations = organizationQueryProcessor.findOrganizationsByName("TestOrg1");
+
+        REQUIRE_FALSE(allOrganizations.empty());
+    }
+
+    SUBCASE(INTEGRATION_TEST_ID_ORGMODEL "3.5 Get all organizations added within a date range.")
+    {
+        OrganizationQueryProcessor organizationQueryProcessor;
+        OrganizationList allOrganizations = organizationQueryProcessor.getAllOrganizationsAddedBetween(common::TestDateRangeStartValue, common::TestDateRangeEndValue);
+
+        REQUIRE_FALSE(allOrganizations.empty());
+    }
+
+    SUBCASE(INTEGRATION_TEST_ID_ORGMODEL "3.6 Get all organizations added on a specific date.")
+    {
+        OrganizationQueryProcessor organizationQueryProcessor;
+        OrganizationList allOrganizations = organizationQueryProcessor.getAnyOrganizationsAddedOnDate(common::TestDateValue);
+        REQUIRE_FALSE(allOrganizations.empty());
+    }
+
+    SUBCASE(INTEGRATION_TEST_ID_ORGMODEL "3.7 Get all organizations modified on a specific date.")
+    {
+        OrganizationQueryProcessor organizationQueryProcessor;
+        OrganizationList allOrganizations = organizationQueryProcessor.getAnyOrganizationsModifiedOnDate(common::TestDateValue);
+        REQUIRE_FALSE(allOrganizations.empty());
+    }
+}
+
+TEST_CASE(INTEGRATION_TEST_ID_ORGMODEL"4 Test modifying an OrganizationModel.")
+{
+    UserQueryProcessor userFinder;
+    UserModel_shp userOne = userFinder.getUserByFullName("One", "User", "P");
+    UserModel_shp userTwo = userFinder.getUserByFullName("Doe", "John", "Q");
+
+    OrganizationModel testModify;
+
+    testModify.setOrganizationName("TestModify");
+    testModify.setEmailAddress("TestModify@gmail.com");
+    testModify.setPhoneNumber("(800) 555-1515");
+    testModify.setPrimaryContactUserId(userOne->getUserID());
+    testModify.setSecondaryContactUserId(userTwo->getUserID());
+
+    REQUIRE(testModify.insert());
+    REQUIRE(testModify.isInDataBase());
+
+    std::size_t testModifyOrgID = testModify.getOrganizationId();
+    OrganizationQueryProcessor organizationQueryProcessor;
+
+    OrganizationModel_shp modifyMe = organizationQueryProcessor.getOrganizationById(testModifyOrgID);
+    modifyMe->setAddressLine1("1919 Modify Way");
+    modifyMe->setCity("Los Angeles");
+    modifyMe->setPostalCode("90049");
+    modifyMe->setStateOrProvince("California");
+    modifyMe->setNation("USA");
+    REQUIRE(modifyMe->save());
+
+    OrganizationModel_shp IWasModified = organizationQueryProcessor.getOrganizationById(modifyMe->getOrganizationId());
+    bool orgsAreEquivalent = *modifyMe == *IWasModified;
+    REQUIRE(orgsAreEquivalent);
+}
+
+TEST_CASE(INTEGRATION_TEST_ID_ORGMODEL"5 Delete an organization")
+{
+    UserQueryProcessor userFinder;
+    UserModel_shp userOne = userFinder.getUserByFullName("One", "User", "P");
+
+    OrganizationQueryProcessor organizationQueryProcessor;
+    OrganizationList allActiveOrganizations = organizationQueryProcessor.getAllActiveOrganizations();
+    REQUIRE_FALSE(allActiveOrganizations.empty());
+
+    std::size_t itemToHideIndex = allActiveOrganizations.size() > 3 ? allActiveOrganizations.size() - 2 : allActiveOrganizations.size() - 1;
+    OrganizationModel_shp organizationToDelete = allActiveOrganizations[itemToHideIndex];
+
+    REQUIRE(organizationToDelete->hide(userOne->getUserID()));
+    REQUIRE(organizationToDelete->isDeleted());
+
+    OrganizationList alteredList = organizationQueryProcessor.getAllActiveOrganizations();
+    REQUIRE((alteredList.size() < allActiveOrganizations.size()));
+
+    auto foundDeletedOrganization = [&](OrganizationModel_shp item)
+    { return item->getOrganizationId() == organizationToDelete->getOrganizationId(); };
+
+    REQUIRE(std::find_if(alteredList.begin(), alteredList.end(), foundDeletedOrganization) == alteredList.end());
+
+    OrganizationList deletedList = organizationQueryProcessor.getAllDeletedOrganizations();
+    REQUIRE_FALSE(deletedList.empty());
+
+    REQUIRE_FALSE(std::find_if(deletedList.begin(), deletedList.end(), foundDeletedOrganization) == deletedList.end());
+}
+
+TEST_CASE(INTEGRATION_TEST_ID_ORGMODEL"6 Set parent organization.")
+{
+    OrganizationQueryProcessor organizationFinder;
+    OrganizationList activeOrganizations = organizationFinder.getAllActiveOrganizations();
+
+    OrganizationModel_shp notFirstOrg;
+    for (auto org: activeOrganizations)
+    {
+        if (org->getOrganizationId() > 1)
+        {
+            notFirstOrg = org;
+            break;
+        }
+    }
+
+    REQUIRE(notFirstOrg != nullptr);
+
+    SUBCASE(INTEGRATION_TEST_ID_ORGMODEL"6.1 Positive path")
+    {
+        notFirstOrg->setParentOrganization(1);
+        notFirstOrg->setLastModifiedBy(1);
+        REQUIRE(notFirstOrg->update());
+
+        notFirstOrg->setParentOrganization(0);
+        REQUIRE(notFirstOrg->update());
+    }
+
+    SUBCASE(INTEGRATION_TEST_ID_ORGMODEL "6.2 Negative path")
+    {
+        notFirstOrg->setParentOrganization(1);
+        REQUIRE_THROWS_MESSAGE(notFirstOrg->setParentOrganization(notFirstOrg->getOrganizationId()),
+            "Parent OrganizationModel ID can't be same as current Task id");
     }
 }
 
