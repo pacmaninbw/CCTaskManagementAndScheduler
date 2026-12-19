@@ -37,7 +37,7 @@
 //#include "integration_test_TaskModel.h"
 #include "integration_test_dbConnection.h"
 //#include "integration_test_UserGoalModel.h"
-//#include "integration_test_UserModel.h"
+#include "integration_test_UserModel.h"
 
 // Standard C++ Header Files
 
