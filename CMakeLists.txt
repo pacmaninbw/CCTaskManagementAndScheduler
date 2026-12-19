@@ -65,7 +65,7 @@ add_custom_target(unit_test_coverage ALL
 
     COMMAND ${LCOV_PATH} --directory ${CMAKE_BINARY_DIR} --capture --output-file ${CMAKE_BINARY_DIR}/TestCoverage/unit_test_coverage.info
 
-    COMMAND ${LCOV_PATH} --remove ${CMAKE_BINARY_DIR}/TestCoverage/unit_test_coverage.info '/usr/include/*' '*/boost/*' '*/unittests/*' '*/doctest.h' --output-file ${CMAKE_BINARY_DIR}/TestCoverage/unit_test_coverage.info
+    COMMAND ${LCOV_PATH} --remove ${CMAKE_BINARY_DIR}/TestCoverage/unit_test_coverage.info '/usr/include/*' '*/boost/*' '*/unittests/*' '*/integrationtests/*' '*/doctest.h' --output-file ${CMAKE_BINARY_DIR}/TestCoverage/unit_test_coverage.info
 
     COMMAND ${GENHTML_PATH} ${CMAKE_BINARY_DIR}/TestCoverage/unit_test_coverage.info --output-directory ${CMAKE_BINARY_DIR}/TestCoverage
 
