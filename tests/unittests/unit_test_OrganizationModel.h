@@ -49,10 +49,11 @@ public:
     using OrganizationModel::m_parentOrganization;
 };
 
-TEST_CASE("A1 Unit Test OrganizationModel attribute access") {
+TEST_CASE(UNIT_TEST_ID_ORGMODEL"1 Unit Test OrganizationModel attribute access")
+{
     unit_test_OrganizationModel unitTestOrg;
 
-    SUBCASE("A1.1 Organization ID access")
+    SUBCASE(UNIT_TEST_ID_ORGMODEL"1.1 Organization ID access")
     {
         REQUIRE_EQ(unitTestOrg.m_selfTest, true);
 
@@ -62,7 +63,7 @@ TEST_CASE("A1 Unit Test OrganizationModel attribute access") {
         REQUIRE_EQ(unitTestOrg.getOrganizationId(), testValue);
     }
 
-    SUBCASE("A1.2 Organization name")
+    SUBCASE(UNIT_TEST_ID_ORGMODEL"1.2 Organization name")
     {
         std::string testOrgName("Any organization name up to 255 characters, Inc.");
         unitTestOrg.setOrganizationName(testOrgName);
@@ -70,7 +71,7 @@ TEST_CASE("A1 Unit Test OrganizationModel attribute access") {
         REQUIRE_EQ(unitTestOrg.getOrganizationName(), testOrgName);
     }
 
-    SUBCASE("A1.3 Organization email address")
+    SUBCASE(UNIT_TEST_ID_ORGMODEL"1.3 Organization email address")
     {
         std::string testEmail("Any_organization_email_up_to 255-characters@gmail.com");
         unitTestOrg.setEmailAddress(testEmail);
@@ -78,7 +79,7 @@ TEST_CASE("A1 Unit Test OrganizationModel attribute access") {
         REQUIRE_EQ(unitTestOrg.getEmailAddress(), testEmail);
     }
 
-    SUBCASE("A1.4 Organization contact phone number")
+    SUBCASE(UNIT_TEST_ID_ORGMODEL"1.4 Organization contact phone number")
     {
         std::string testPhoneNumber("Any_organization_phone number");
         unitTestOrg.setPhoneNumber(testPhoneNumber);
@@ -86,7 +87,7 @@ TEST_CASE("A1 Unit Test OrganizationModel attribute access") {
         REQUIRE_EQ(unitTestOrg.getPhoneNumber(), testPhoneNumber);
     }
 
-    SUBCASE("A1.5 Primary contact user id")
+    SUBCASE(UNIT_TEST_ID_ORGMODEL"1.5 Primary contact user id")
     {
         std::size_t primaryContactUserId = 1;
         unitTestOrg.setPrimaryContactUserId(primaryContactUserId);
@@ -94,7 +95,7 @@ TEST_CASE("A1 Unit Test OrganizationModel attribute access") {
         REQUIRE_EQ(unitTestOrg.getPrimaryContactUserId(), primaryContactUserId);
     }
 
-    SUBCASE("A1.6 Secondary contact user id")
+    SUBCASE(UNIT_TEST_ID_ORGMODEL"1.6 Secondary contact user id")
     {
         std::size_t secondaryContactUserId = 2;
         unitTestOrg.setSecondaryContactUserId(secondaryContactUserId);
@@ -102,7 +103,7 @@ TEST_CASE("A1 Unit Test OrganizationModel attribute access") {
         REQUIRE_EQ(unitTestOrg.getSecondaryContactUserId(), secondaryContactUserId);
     }
 
-    SUBCASE("A1.7 Address Line 1 access")
+    SUBCASE(UNIT_TEST_ID_ORGMODEL"1.7 Address Line 1 access")
     {
         std::string testValue("Any street address up to 255 characters.");
         unitTestOrg.setAddressLine1(testValue);
@@ -111,7 +112,7 @@ TEST_CASE("A1 Unit Test OrganizationModel attribute access") {
         REQUIRE_EQ(unitTestOrg.getAddressLine1(), testValue);
     }
 
-    SUBCASE("A1.8 Address Line 2 access")
+    SUBCASE(UNIT_TEST_ID_ORGMODEL"1.8 Address Line 2 access")
     {
         std::string testValue("Any additional street address up to 255 characters.");
         unitTestOrg.setAddressLine2(testValue);
@@ -120,7 +121,7 @@ TEST_CASE("A1 Unit Test OrganizationModel attribute access") {
         REQUIRE_EQ(unitTestOrg.getAddressLine2(), testValue);
     }
 
-    SUBCASE("A1.9 City access")
+    SUBCASE(UNIT_TEST_ID_ORGMODEL"1.9 City access")
     {
         std::string testValue("Any city name up to 127 characters.");
         unitTestOrg.setCity(testValue);
@@ -129,7 +130,7 @@ TEST_CASE("A1 Unit Test OrganizationModel attribute access") {
         REQUIRE_EQ(unitTestOrg.getCity(), testValue);
     }
 
-    SUBCASE("A1.10 Postal code access")
+    SUBCASE(UNIT_TEST_ID_ORGMODEL"1.10 Postal code access")
     {
         std::string testValue("Any postal code up to 31 characters.");
         unitTestOrg.setPostalCode(testValue);
@@ -138,7 +139,7 @@ TEST_CASE("A1 Unit Test OrganizationModel attribute access") {
         REQUIRE_EQ(unitTestOrg.getPostalCode(), testValue);
     }
 
-    SUBCASE("A1.11 State or Province access")
+    SUBCASE(UNIT_TEST_ID_ORGMODEL"1.11 State or Province access")
     {
         std::string testValue("Any state or province up to 255 characters.");
         unitTestOrg.setStateOrProvince(testValue);
@@ -147,7 +148,7 @@ TEST_CASE("A1 Unit Test OrganizationModel attribute access") {
         REQUIRE_EQ(unitTestOrg.getStateOrProvince(), testValue);
     }
 
-    SUBCASE("A1.12 Nation access")
+    SUBCASE(UNIT_TEST_ID_ORGMODEL"1.12 Nation access")
     {
         std::string testValue("Any nation up to 63 characters.");
         unitTestOrg.setNation(testValue);
@@ -156,7 +157,7 @@ TEST_CASE("A1 Unit Test OrganizationModel attribute access") {
         REQUIRE_EQ(unitTestOrg.getNation(), testValue);
     }
 
-    SUBCASE("A1.13 Parent Organization ID")
+    SUBCASE(UNIT_TEST_ID_ORGMODEL"1.13 Parent Organization ID")
     {
         std::size_t testValue = 23;
         unitTestOrg.setParentOrganization(testValue);
@@ -165,7 +166,7 @@ TEST_CASE("A1 Unit Test OrganizationModel attribute access") {
         REQUIRE_EQ(unitTestOrg.getParentOrganization(), testValue);
     }
 
-    SUBCASE("A1.14 Creation Date Access")
+    SUBCASE(UNIT_TEST_ID_ORGMODEL"1.14 Creation Date Access")
     {
         std::chrono::system_clock::time_point testValue = common::TestTimeStampValue;
         unitTestOrg.setCreatedTimeStamp(testValue);
@@ -173,7 +174,7 @@ TEST_CASE("A1 Unit Test OrganizationModel attribute access") {
         REQUIRE_EQ(unitTestOrg.getCreatedTSValue(), testValue);
     }
 
-    SUBCASE("A1.15 Last Modified TimeStamp Access")
+    SUBCASE(UNIT_TEST_ID_ORGMODEL"1.15 Last Modified TimeStamp Access")
     {
         std::chrono::system_clock::time_point testValue = common::TestTimeStampValue;
         unitTestOrg.setLastModifiedTimeStamp(testValue);
@@ -181,7 +182,7 @@ TEST_CASE("A1 Unit Test OrganizationModel attribute access") {
         REQUIRE_EQ(unitTestOrg.getLastModifiedValue(), testValue);
     }
 
-    SUBCASE("A1.16 Last Modified by User Access")
+    SUBCASE(UNIT_TEST_ID_ORGMODEL"1.16 Last Modified by User Access")
     {
         std::size_t testValue = 3;
         unitTestOrg.setLastModifiedBy(testValue);
@@ -189,13 +190,13 @@ TEST_CASE("A1 Unit Test OrganizationModel attribute access") {
         REQUIRE_EQ(unitTestOrg.getLastModifiedBy(), testValue);
     }
 
-    SUBCASE("A1.17 Get Model Name")
+    SUBCASE(UNIT_TEST_ID_ORGMODEL"1.17 Get Model Name")
     {
         REQUIRE_EQ(unitTestOrg.getModelName(), "Organization");
     }
 }
 
-TEST_CASE("A2 Test OrganizationModel Insert")
+TEST_CASE(UNIT_TEST_ID_ORGMODEL"2 Test OrganizationModel Insert")
 {
     unit_test_OrganizationModel unitTestOrg;
 
@@ -217,7 +218,7 @@ TEST_CASE("A2 Test OrganizationModel Insert")
     unitTestOrg.setCreatedTimeStamp(timeStamp);
     unitTestOrg.setLastModifiedTimeStamp(timeStamp);
 
-    SUBCASE("A2.1 Successful insertion")
+    SUBCASE(UNIT_TEST_ID_ORGMODEL"2.1 Successful insertion")
     {
         REQUIRE_EQ(unitTestOrg.insert(), true);
     }
@@ -228,7 +229,7 @@ TEST_CASE("A2 Test OrganizationModel Insert")
         std::cout << unitTestOrg << std::endl;
     }
 
-    SUBCASE("A2.2 Force Exception")
+    SUBCASE(UNIT_TEST_ID_ORGMODEL"2.2 Force Exception")
     {
         unitTestOrg.m_forceException = true;
         // Since the previous test was successful, the object primary key was set
@@ -245,7 +246,7 @@ TEST_CASE("A2 Test OrganizationModel Insert")
     }
 
     // Remove a required value and make sure the insert fails.
-    SUBCASE("A2.3 Missing Require Value")
+    SUBCASE(UNIT_TEST_ID_ORGMODEL"2.3 Missing Require Value")
     {
         unitTestOrg.m_forceException = false;
         unitTestOrg.m_primaryKey = 0;
@@ -259,7 +260,7 @@ TEST_CASE("A2 Test OrganizationModel Insert")
         }
     }
 
-    SUBCASE("A2.4 Already in database")
+    SUBCASE(UNIT_TEST_ID_ORGMODEL"2.4 Already in database")
     {
         unitTestOrg.m_forceException = false;
         unitTestOrg.m_primaryKey = 0;
@@ -273,7 +274,7 @@ TEST_CASE("A2 Test OrganizationModel Insert")
         }
     }
 
-    SUBCASE("A2.5 Not modified")
+    SUBCASE(UNIT_TEST_ID_ORGMODEL"2.5 Not modified")
     {
         unitTestOrg.m_forceException = false;
         unitTestOrg.m_primaryKey = 0;
@@ -288,7 +289,7 @@ TEST_CASE("A2 Test OrganizationModel Insert")
     }
 }
 
-TEST_CASE("A3 Unit Test OrganizationModel update")
+TEST_CASE(UNIT_TEST_ID_ORGMODEL"3 Unit Test OrganizationModel update")
 {
     unit_test_OrganizationModel unitTestOrg;
 
@@ -309,12 +310,12 @@ TEST_CASE("A3 Unit Test OrganizationModel update")
     unitTestOrg.setCreatedTimeStamp(common::TestTimeStampValue);
     unitTestOrg.setLastModifiedTimeStamp(common::TestTimeStampValue);
 
-    SUBCASE("A3.1 Successful modification")
+    SUBCASE(UNIT_TEST_ID_ORGMODEL"3.1 Successful modification")
     {
         REQUIRE_EQ(unitTestOrg.update(), true);
     }
 
-    SUBCASE("A3.2 Force Exception")
+    SUBCASE(UNIT_TEST_ID_ORGMODEL"3.2 Force Exception")
     {
         unitTestOrg.m_forceException = true;
         REQUIRE_FALSE(unitTestOrg.update());
@@ -326,7 +327,7 @@ TEST_CASE("A3 Unit Test OrganizationModel update")
         }
     }
 
-    SUBCASE("A3.3 Not modified")
+    SUBCASE(UNIT_TEST_ID_ORGMODEL"3.3 Not modified")
     {
         unitTestOrg.m_forceException = false;
         unitTestOrg.clearModified();
@@ -340,7 +341,7 @@ TEST_CASE("A3 Unit Test OrganizationModel update")
     }
 }
 
-TEST_CASE("A4 Unit Test OrganizationModel delete")
+TEST_CASE(UNIT_TEST_ID_ORGMODEL"4 Unit Test OrganizationModel delete")
 {
     unit_test_OrganizationModel unitTestOrg;
 
@@ -361,12 +362,12 @@ TEST_CASE("A4 Unit Test OrganizationModel delete")
     unitTestOrg.setCreatedTimeStamp(common::TestTimeStampValue);
     unitTestOrg.setLastModifiedTimeStamp(common::TestTimeStampValue);
 
-    SUBCASE("A4.1 Successful modification")
+    SUBCASE(UNIT_TEST_ID_ORGMODEL"4.1 Successful modification")
     {
         REQUIRE_EQ(unitTestOrg.hide(1), true);
     }
 
-    SUBCASE("A4.2 Force Exception")
+    SUBCASE(UNIT_TEST_ID_ORGMODEL"4.2 Force Exception")
     {
         unitTestOrg.m_forceException = true;
         REQUIRE_FALSE(unitTestOrg.hide(1));
@@ -374,7 +375,7 @@ TEST_CASE("A4 Unit Test OrganizationModel delete")
         REQUIRE(unitTestOrg.getAllErrorMessages() == doctest::Contains(expectedError));
     }
 
-    SUBCASE("A4.3 Not in database")
+    SUBCASE(UNIT_TEST_ID_ORGMODEL"4.3 Not in database")
     {
         unitTestOrg.m_primaryKey = 0;
         REQUIRE_FALSE(unitTestOrg.hide(1));
@@ -383,7 +384,7 @@ TEST_CASE("A4 Unit Test OrganizationModel delete")
     }
 }
 
-TEST_CASE("A5 Test Equality Operator")
+TEST_CASE(UNIT_TEST_ID_ORGMODEL"5 Test Equality Operator")
 {
     unit_test_OrganizationModel primary;
     unit_test_OrganizationModel other;
@@ -414,7 +415,7 @@ TEST_CASE("A5 Test Equality Operator")
     REQUIRE_FALSE(equality_test);
 }
 
-TEST_CASE("A6 Test second constructor, the data base side constructor")
+TEST_CASE(UNIT_TEST_ID_ORGMODEL"6 Test second constructor, the data base side constructor")
 {
     OrganizationDbQueryValues existingDataBaseDat;
     existingDataBaseDat.id_organization = 3;

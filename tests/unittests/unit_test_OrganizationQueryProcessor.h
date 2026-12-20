@@ -37,12 +37,12 @@ public:
     using OrganizationQueryProcessor::m_verboseOutput;
 };
 
-TEST_CASE("B1 Unit Test OrganizationQueryProcessor Exception Handling")
+TEST_CASE(UNIT_TEST_ID_ORGQUERY"1 Unit Test OrganizationQueryProcessor Exception Handling")
 {
     unit_test_OrganizationQueries orgQueryTests;
     std::string expectedError = "Forcing Exception in CoreDBInterface::coRoutineExecuteSqlQuery";
 
-    SUBCASE("B1.1 Test get all organizations for exception handling")
+    SUBCASE(UNIT_TEST_ID_ORGQUERY"1.1 Test get all organizations for exception handling")
     {
         orgQueryTests.clearErrorMessages();
         // First check to see that it is successful
@@ -67,7 +67,7 @@ TEST_CASE("B1 Unit Test OrganizationQueryProcessor Exception Handling")
         REQUIRE(actualError == doctest::Contains(expectedError));
     }
 
-    SUBCASE("B1.2 Test get all active organizations for exception handling")
+    SUBCASE(UNIT_TEST_ID_ORGQUERY"1.2 Test get all active organizations for exception handling")
     {
         OrganizationList testList = orgQueryTests.getAllActiveOrganizations();
         REQUIRE_FALSE(testList.empty());
@@ -85,7 +85,7 @@ TEST_CASE("B1 Unit Test OrganizationQueryProcessor Exception Handling")
         REQUIRE(actualError == doctest::Contains(expectedError));
     }
 
-    SUBCASE("B1.3 Test get all deleted organizations for exception handling")
+    SUBCASE(UNIT_TEST_ID_ORGQUERY"1.3 Test get all deleted organizations for exception handling")
     {
         OrganizationList testList = orgQueryTests.getAllDeletedOrganizations();
         REQUIRE_FALSE(testList.empty());
@@ -103,7 +103,7 @@ TEST_CASE("B1 Unit Test OrganizationQueryProcessor Exception Handling")
         REQUIRE(actualError == doctest::Contains(expectedError));
     }
 
-    SUBCASE("B1.4 Test get all find all organizations with the name specified for exception handling")
+    SUBCASE(UNIT_TEST_ID_ORGQUERY"1.4 Test get all find all organizations with the name specified for exception handling")
     {
         std::string testOrgname("Any organization name up to 255 characters, Inc.");
 
@@ -123,7 +123,7 @@ TEST_CASE("B1 Unit Test OrganizationQueryProcessor Exception Handling")
         REQUIRE(actualError == doctest::Contains(expectedError));
     }
 
-    SUBCASE("B1.5 Test get all organizations where the primary user contact has the user ID for exception handling")
+    SUBCASE(UNIT_TEST_ID_ORGQUERY"1.5 Test get all organizations where the primary user contact has the user ID for exception handling")
     {
         std::size_t primaryContactUserId = 23;
 
@@ -148,7 +148,7 @@ TEST_CASE("B1 Unit Test OrganizationQueryProcessor Exception Handling")
     // full name and then uses the user id from that query to search for
     // the organizations. This will require integration testing for full
     // coverage.
-    SUBCASE("B1.6 Test get all organizations where the primary user contact has the the full user name exception handling")
+    SUBCASE(UNIT_TEST_ID_ORGQUERY"1.6 Test get all organizations where the primary user contact has the the full user name exception handling")
     {
         std::string userLastName("User");
         std::string userFirstName("One");
@@ -171,7 +171,7 @@ TEST_CASE("B1 Unit Test OrganizationQueryProcessor Exception Handling")
         REQUIRE(actualError == doctest::Contains(localExpectedError));
     }
 
-    SUBCASE("B1.7 Test get all organizations added in a date range for exception handling")
+    SUBCASE(UNIT_TEST_ID_ORGQUERY"1.7 Test get all organizations added in a date range for exception handling")
     {
         std::chrono::year_month_day startDate = common::TestDateRangeStartValue;
         std::chrono::year_month_day endDate = common::TestDateRangeEndValue;
@@ -192,7 +192,7 @@ TEST_CASE("B1 Unit Test OrganizationQueryProcessor Exception Handling")
         REQUIRE(actualError == doctest::Contains(expectedError));
     }
 
-    SUBCASE("B1.8 Test get all organizations added on a specific date for exception handling")
+    SUBCASE(UNIT_TEST_ID_ORGQUERY"1.8 Test get all organizations added on a specific date for exception handling")
     {
         std::chrono::year_month_day testDate = common::TestDateValue;
 
@@ -212,7 +212,7 @@ TEST_CASE("B1 Unit Test OrganizationQueryProcessor Exception Handling")
         REQUIRE(actualError == doctest::Contains(expectedError));
     }
 
-    SUBCASE("B1.9 Test get all organizations modified on a specific date for exception handling")
+    SUBCASE(UNIT_TEST_ID_ORGQUERY"1.9 Test get all organizations modified on a specific date for exception handling")
     {
         std::chrono::year_month_day testDate = common::TestDateValue;
 
@@ -232,7 +232,7 @@ TEST_CASE("B1 Unit Test OrganizationQueryProcessor Exception Handling")
         REQUIRE(actualError == doctest::Contains(expectedError));
     }
 
-    SUBCASE("B1.10 Test get the organizations by organization ID for exception handling")
+    SUBCASE(UNIT_TEST_ID_ORGQUERY"1.10 Test get the organizations by organization ID for exception handling")
     {
         std::size_t testId = 70;
 

@@ -46,11 +46,11 @@ public:
     using UserModel::m_organizationId;
 };
 
-TEST_CASE("C1 Unit Test UserModel attribute access")
+TEST_CASE(UNIT_TEST_ID_USERMODEL"1 Unit Test UserModel attribute access")
 {
     unit_test_UserModel unitTestUser;
 
-    SUBCASE("C1.1 User ID access")
+    SUBCASE(UNIT_TEST_ID_USERMODEL"1.1 User ID access")
     {
         REQUIRE_EQ(unitTestUser.m_selfTest, true);
 
@@ -60,7 +60,7 @@ TEST_CASE("C1 Unit Test UserModel attribute access")
         REQUIRE_EQ(unitTestUser.getUserID(), testValue);
     }
 
-    SUBCASE("C1.2 Last Name Access")
+    SUBCASE(UNIT_TEST_ID_USERMODEL"1.2 Last Name Access")
     {
         std::string testValue("AnyLastName");
         unitTestUser.setLastName(testValue);
@@ -68,7 +68,7 @@ TEST_CASE("C1 Unit Test UserModel attribute access")
         REQUIRE_EQ(unitTestUser.getLastName(), testValue);
     }
 
-    SUBCASE("C1.3 First Name Access")
+    SUBCASE(UNIT_TEST_ID_USERMODEL"1.3 First Name Access")
     {
         std::string testValue("AnyFirstName");
         unitTestUser.setFirstName(testValue);
@@ -76,7 +76,7 @@ TEST_CASE("C1 Unit Test UserModel attribute access")
         REQUIRE_EQ(unitTestUser.getFirstName(), testValue);
     }
 
-    SUBCASE("C1.4 Login Name Access")
+    SUBCASE(UNIT_TEST_ID_USERMODEL"1.4 Login Name Access")
     {
         std::string testValue("AnyLoginName");
         unitTestUser.setLoginName(testValue);
@@ -84,7 +84,7 @@ TEST_CASE("C1 Unit Test UserModel attribute access")
         REQUIRE_EQ(unitTestUser.getLoginName(), testValue);
     }
 
-    SUBCASE("C1.5 Password Access")
+    SUBCASE(UNIT_TEST_ID_USERMODEL"1.5 Password Access")
     {
         std::string testValue("AnyPassword");
         unitTestUser.setPassword(testValue);
@@ -92,7 +92,7 @@ TEST_CASE("C1 Unit Test UserModel attribute access")
         REQUIRE_EQ(unitTestUser.getPassword(), testValue);
     }
 
-    SUBCASE("C1.6 Creation Date Access")
+    SUBCASE(UNIT_TEST_ID_USERMODEL"1.6 Creation Date Access")
     {
         std::chrono::system_clock::time_point testValue = common::TestTimeStampValue;
         unitTestUser.setCreatedTimeStamp(testValue);
@@ -100,7 +100,7 @@ TEST_CASE("C1 Unit Test UserModel attribute access")
         REQUIRE_EQ(unitTestUser.getCreatedTSValue(), testValue);
     }
 
-    SUBCASE("C1.7 Last Login Access")
+    SUBCASE(UNIT_TEST_ID_USERMODEL"1.7 Last Login Access")
     {
         std::chrono::system_clock::time_point testValue = common::TestTimeStampValue;
         unitTestUser.setLastLogin(testValue);
@@ -108,7 +108,7 @@ TEST_CASE("C1 Unit Test UserModel attribute access")
         REQUIRE_EQ(unitTestUser.getLastLogin(), testValue);
     }
 
-    SUBCASE("C1.8 Email Access")
+    SUBCASE(UNIT_TEST_ID_USERMODEL"1.8 Email Access")
     {
         std::string testValue("AnyEmail");
         unitTestUser.setEmail(testValue);
@@ -116,7 +116,7 @@ TEST_CASE("C1 Unit Test UserModel attribute access")
         REQUIRE_EQ(unitTestUser.getEmail(), testValue);
     }
 
-    SUBCASE("C1.9 Organization ID Access")
+    SUBCASE(UNIT_TEST_ID_USERMODEL"1.9 Organization ID Access")
     {
         std::size_t testValue = 22;
         unitTestUser.setOrganizationID(testValue);
@@ -124,7 +124,7 @@ TEST_CASE("C1 Unit Test UserModel attribute access")
         REQUIRE_EQ(unitTestUser.getOrganizationID(), testValue);
     }
 
-    SUBCASE("C1.10 Last Modified TimeStamp Access")
+    SUBCASE(UNIT_TEST_ID_USERMODEL"1.10 Last Modified TimeStamp Access")
     {
         std::chrono::system_clock::time_point testValue = common::TestTimeStampValue;
         unitTestUser.setLastModifiedTimeStamp(testValue);
@@ -132,7 +132,7 @@ TEST_CASE("C1 Unit Test UserModel attribute access")
         REQUIRE_EQ(unitTestUser.getLastModifiedValue(), testValue);
     }
 
-    SUBCASE("C1.11 Last Modified by User Access")
+    SUBCASE(UNIT_TEST_ID_USERMODEL"1.11 Last Modified by User Access")
     {
         std::size_t testValue = 3;
         unitTestUser.setLastModifiedBy(testValue);
@@ -140,13 +140,13 @@ TEST_CASE("C1 Unit Test UserModel attribute access")
         REQUIRE_EQ(unitTestUser.getLastModifiedBy(), testValue);
     }
 
-    SUBCASE("C1.12 Get Model Name")
+    SUBCASE(UNIT_TEST_ID_USERMODEL"1.12 Get Model Name")
     {
         REQUIRE_EQ(unitTestUser.getModelName(), "User");
     }
 }
 
-TEST_CASE("C2 Test UserModel Insert")
+TEST_CASE(UNIT_TEST_ID_USERMODEL"2 Test UserModel Insert")
 {
     unit_test_UserModel unitTestUser;
 
@@ -161,7 +161,7 @@ TEST_CASE("C2 Test UserModel Insert")
     unitTestUser.setCreatedTimeStamp(common::TestTimeStampValue);
     unitTestUser.setLastModifiedTimeStamp(common::TestTimeStampValue);
 
-    SUBCASE("C2.1 Successful insertion")
+    SUBCASE(UNIT_TEST_ID_USERMODEL"2.1 Successful insertion")
     {
         REQUIRE_EQ(unitTestUser.insert(), true);
     }
@@ -172,7 +172,7 @@ TEST_CASE("C2 Test UserModel Insert")
         std::cout << unitTestUser << std::endl;
     }
 
-    SUBCASE("C2.2 Force Exception")
+    SUBCASE(UNIT_TEST_ID_USERMODEL"2.2 Force Exception")
     {
         unitTestUser.m_forceException = true;
         // Since the previous test was successful, the object primary key was set
@@ -189,7 +189,7 @@ TEST_CASE("C2 Test UserModel Insert")
     }
 
     // Remove a required value and make sure the insert fails.
-    SUBCASE("C2.3 Missing Require Value")
+    SUBCASE(UNIT_TEST_ID_USERMODEL"2.3 Missing Require Value")
     {
         unitTestUser.m_forceException = false;
         unitTestUser.m_primaryKey = 0;
@@ -203,7 +203,7 @@ TEST_CASE("C2 Test UserModel Insert")
         }
     }
 
-    SUBCASE("C2.4 Already in database")
+    SUBCASE(UNIT_TEST_ID_USERMODEL"2.4 Already in database")
     {
         unitTestUser.m_forceException = false;
         unitTestUser.m_primaryKey = 0;
@@ -217,7 +217,7 @@ TEST_CASE("C2 Test UserModel Insert")
         }
     }
 
-    SUBCASE("C2.5 Not modified")
+    SUBCASE(UNIT_TEST_ID_USERMODEL"2.5 Not modified")
     {
         unitTestUser.m_forceException = false;
         unitTestUser.m_primaryKey = 0;
@@ -232,7 +232,7 @@ TEST_CASE("C2 Test UserModel Insert")
     }
 }
 
-TEST_CASE("C3 Unit Test UserModel update")
+TEST_CASE(UNIT_TEST_ID_USERMODEL"3 Unit Test UserModel update")
 {
     unit_test_UserModel unitTestUser;
 
@@ -248,12 +248,12 @@ TEST_CASE("C3 Unit Test UserModel update")
     unitTestUser.setCreatedTimeStamp(common::TestTimeStampValue);
     unitTestUser.setLastModifiedTimeStamp(common::TestTimeStampValue);
 
-    SUBCASE("C3.1 Successful modification")
+    SUBCASE(UNIT_TEST_ID_USERMODEL"3.1 Successful modification")
     {
         REQUIRE_EQ(unitTestUser.update(), true);
     }
 
-    SUBCASE("C3.2 Force Exception")
+    SUBCASE(UNIT_TEST_ID_USERMODEL"3.2 Force Exception")
     {
         unitTestUser.m_forceException = true;
         REQUIRE_FALSE(unitTestUser.update());
@@ -265,7 +265,7 @@ TEST_CASE("C3 Unit Test UserModel update")
         }
     }
 
-    SUBCASE("C3.3 Not modified")
+    SUBCASE(UNIT_TEST_ID_USERMODEL"3.3 Not modified")
     {
         unitTestUser.m_forceException = false;
         unitTestUser.clearModified();
@@ -279,7 +279,7 @@ TEST_CASE("C3 Unit Test UserModel update")
     }
 }
 
-TEST_CASE("C4 Unit Test UserModel delete")
+TEST_CASE(UNIT_TEST_ID_USERMODEL"4 Unit Test UserModel delete")
 {
     unit_test_UserModel unitTestUser;
 
@@ -295,12 +295,12 @@ TEST_CASE("C4 Unit Test UserModel delete")
     unitTestUser.setCreatedTimeStamp(common::TestTimeStampValue);
     unitTestUser.setLastModifiedTimeStamp(common::TestTimeStampValue);
 
-    SUBCASE("C4.1 Successful modification")
+    SUBCASE(UNIT_TEST_ID_USERMODEL"4.1 Successful modification")
     {
         REQUIRE_EQ(unitTestUser.hide(1), true);
     }
 
-    SUBCASE("C4.2 Force Exception")
+    SUBCASE(UNIT_TEST_ID_USERMODEL"4.2 Force Exception")
     {
         unitTestUser.m_forceException = true;
         REQUIRE_FALSE(unitTestUser.hide(1));
@@ -308,7 +308,7 @@ TEST_CASE("C4 Unit Test UserModel delete")
         REQUIRE(unitTestUser.getAllErrorMessages() == doctest::Contains(expectedError));
     }
 
-    SUBCASE("C4.3 Not in database")
+    SUBCASE(UNIT_TEST_ID_USERMODEL"4.3 Not in database")
     {
         unitTestUser.m_primaryKey = 0;
         REQUIRE_FALSE(unitTestUser.hide(1));
@@ -317,7 +317,7 @@ TEST_CASE("C4 Unit Test UserModel delete")
     }
 }
 
-TEST_CASE("C5 Unit Test User Model automatic user name generation")
+TEST_CASE(UNIT_TEST_ID_USERMODEL"5 Unit Test User Model automatic user name generation")
 {
     unit_test_UserModel unitTestUser;
 
@@ -334,7 +334,7 @@ TEST_CASE("C5 Unit Test User Model automatic user name generation")
     testValue += unitTestUser.getFirstName();
     testValue += unitTestUser.getMiddleInitial();
 
-    SUBCASE("C5.1 Generate user name and password")
+    SUBCASE(UNIT_TEST_ID_USERMODEL"5.1 Generate user name and password")
     {
         unitTestUser.autoGenerateLoginAndPassword();
         REQUIRE_EQ(testValue, unitTestUser.getLoginName());
@@ -348,7 +348,7 @@ TEST_CASE("C5 Unit Test User Model automatic user name generation")
         CHECK_EQ(true, insertPassed);
     }
 
-    SUBCASE("C5.2 Generate user name and password")
+    SUBCASE(UNIT_TEST_ID_USERMODEL"5.2 Generate user name and password")
     {
         unitTestUser.setPassword("AnyPassword");
         unitTestUser.setLoginName("AnyLoginName");
@@ -365,7 +365,7 @@ TEST_CASE("C5 Unit Test User Model automatic user name generation")
     }
 }
 
-TEST_CASE("C6 Test UserModel save function")
+TEST_CASE(UNIT_TEST_ID_USERMODEL"6 Test UserModel save function")
 {
     unit_test_UserModel unitTestUser;
 
@@ -374,14 +374,14 @@ TEST_CASE("C6 Test UserModel save function")
     unitTestUser.setMiddleInitial("A");
     unitTestUser.setEmail("AnyEmail@AnyDomain.dom");
 
-    SUBCASE("C6.1 Missing Require values")
+    SUBCASE(UNIT_TEST_ID_USERMODEL"6.1 Missing Require values")
     {
         REQUIRE_FALSE(unitTestUser.save());
         std::string expectedError = "Missing User required ";
         REQUIRE(unitTestUser.getAllErrorMessages() == doctest::Contains(expectedError));
     }
 
-    SUBCASE("C6.2 Not Modified")
+    SUBCASE(UNIT_TEST_ID_USERMODEL"6.2 Not Modified")
     {
         unitTestUser.clearModified();
         REQUIRE_FALSE(unitTestUser.save());
@@ -389,13 +389,13 @@ TEST_CASE("C6 Test UserModel save function")
         REQUIRE(unitTestUser.getAllErrorMessages() == doctest::Contains(expectedError));
     }
 
-    SUBCASE("C6.3 should insert")
+    SUBCASE(UNIT_TEST_ID_USERMODEL"6.3 should insert")
     {
         unitTestUser.autoGenerateLoginAndPassword();
         REQUIRE(unitTestUser.save());
     }
 
-    SUBCASE("C6.4 should update")
+    SUBCASE(UNIT_TEST_ID_USERMODEL"6.4 should update")
     {
         unitTestUser.autoGenerateLoginAndPassword();
         unitTestUser.setUserID(1);
@@ -403,7 +403,7 @@ TEST_CASE("C6 Test UserModel save function")
     }
 }
 
-TEST_CASE("C7 Test Equality Operator")
+TEST_CASE(UNIT_TEST_ID_USERMODEL"7 Test Equality Operator")
 {
     UserModel primary;
     UserModel other;
@@ -429,7 +429,7 @@ TEST_CASE("C7 Test Equality Operator")
     REQUIRE_FALSE(equality_test);
 }
 
-TEST_CASE("C9 Test second constructor, the data base side constructor")
+TEST_CASE(UNIT_TEST_ID_USERMODEL"9 Test second constructor, the data base side constructor")
 {
     UserDbQueryValues existingDataBaseDat;
     existingDataBaseDat.user_id = 23;
@@ -470,7 +470,7 @@ TEST_CASE("C9 Test second constructor, the data base side constructor")
  * are likely to be moved into their own table, but until that class exists
  * the code needs to be tested.
  */
-TEST_CASE("C10 Test UserModel preference attributes access")
+TEST_CASE(UNIT_TEST_ID_USERMODEL"10 Test UserModel preference attributes access")
 {
     unit_test_UserModel unitTestUser;
 
@@ -488,7 +488,7 @@ TEST_CASE("C10 Test UserModel preference attributes access")
     unitTestUser.m_preferences.userLetterForMajorPriority = false;
     unitTestUser.m_preferences.separateMajorAndMinorWithDot = false;
 
-    SUBCASE("C8.1 Set preferred start schedule time")
+    SUBCASE(UNIT_TEST_ID_USERMODEL"8.1 Set preferred start schedule time")
     {
         std::string testValue("6:30 AM");
         unitTestUser.setStartTime(testValue);
@@ -497,7 +497,7 @@ TEST_CASE("C10 Test UserModel preference attributes access")
         REQUIRE(unitTestUser.insert());
     }
 
-    SUBCASE("C8.2 Set preferred end schedule time")
+    SUBCASE(UNIT_TEST_ID_USERMODEL"8.2 Set preferred end schedule time")
     {
         std::string testValue("4:30 PM");
         unitTestUser.setEndTime(testValue);
@@ -506,7 +506,7 @@ TEST_CASE("C10 Test UserModel preference attributes access")
         REQUIRE(unitTestUser.insert());
     }
 
-    SUBCASE("C8.3 Enable priority in schedule use")
+    SUBCASE(UNIT_TEST_ID_USERMODEL"8.3 Enable priority in schedule use")
     {
         bool testValue = true;;
         unitTestUser.setPriorityInSchedule(testValue);
@@ -515,7 +515,7 @@ TEST_CASE("C10 Test UserModel preference attributes access")
         REQUIRE(unitTestUser.insert());
     }
 
-    SUBCASE("C8.4 Enable minor priority in schedule use")
+    SUBCASE(UNIT_TEST_ID_USERMODEL"8.4 Enable minor priority in schedule use")
     {
         bool testValue = true;;
         unitTestUser.setMinorPriorityInSchedule(testValue);
@@ -524,7 +524,7 @@ TEST_CASE("C10 Test UserModel preference attributes access")
         REQUIRE(unitTestUser.insert());
     }
 
-    SUBCASE("C8.5 Separate priority from minor priority with a dot in schedule use")
+    SUBCASE(UNIT_TEST_ID_USERMODEL"8.5 Separate priority from minor priority with a dot in schedule use")
     {
         bool testValue = true;;
         unitTestUser.setSeparatingPriorityWithDot(testValue);
@@ -533,7 +533,7 @@ TEST_CASE("C10 Test UserModel preference attributes access")
         REQUIRE(unitTestUser.insert());
     }
 
-    SUBCASE("C8.6 Use a character in the alphabet for the major priority in schedule use")
+    SUBCASE(UNIT_TEST_ID_USERMODEL"8.6 Use a character in the alphabet for the major priority in schedule use")
     {
         bool testValue = true;;
         unitTestUser.setUsingLettersForMaorPriority(testValue);
@@ -542,7 +542,7 @@ TEST_CASE("C10 Test UserModel preference attributes access")
         REQUIRE(unitTestUser.insert());
     }
 
-    SUBCASE("C8.7 Combine all the preferences into 1 insert")
+    SUBCASE(UNIT_TEST_ID_USERMODEL"8.7 Combine all the preferences into 1 insert")
     {
         std::string startTime("8:00 AM");
         std::string endTime("5:00 PM");

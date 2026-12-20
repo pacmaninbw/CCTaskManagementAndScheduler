@@ -38,11 +38,11 @@ public:
     using UserQueryProcessor::m_verboseOutput;
 };
 
-TEST_CASE("D1 Unit Test UserQueryProcessor Exception Handling") {
+TEST_CASE(UNIT_TEST_ID_USERQUERY"1 Unit Test UserQueryProcessor Exception Handling") {
     unit_test_UserQueryProcessor unitTestUserQueries;
     std::string expectedError = "Forcing Exception in CoreDBInterface::coRoutineExecuteSqlQuery";
 
-    SUBCASE("D1.1 Test get all users for exception handling")
+    SUBCASE(UNIT_TEST_ID_USERQUERY"1.1 Test get all users for exception handling")
     {
         // First check to see that it is successful
         UserModelList testList = unitTestUserQueries.getAllUsers();
@@ -62,7 +62,7 @@ TEST_CASE("D1 Unit Test UserQueryProcessor Exception Handling") {
         REQUIRE(actualError == doctest::Contains(expectedError));
     }
 
-    SUBCASE("D1.2 Test get user by User ID for exception handling")
+    SUBCASE(UNIT_TEST_ID_USERQUERY"1.2 Test get user by User ID for exception handling")
     {
         UserModel_shp testUser = unitTestUserQueries.getUserByID(1);
         REQUIRE(testUser != nullptr);
@@ -80,7 +80,7 @@ TEST_CASE("D1 Unit Test UserQueryProcessor Exception Handling") {
         REQUIRE(actualError == doctest::Contains(expectedError));
     }
 
-    SUBCASE("D1.3 Test get user by User Name for exception handling")
+    SUBCASE(UNIT_TEST_ID_USERQUERY"1.3 Test get user by User Name for exception handling")
     {
         std::string testUser1("UserOne");
         UserModel_shp testUser = unitTestUserQueries.getUserByLoginName(testUser1);
@@ -99,7 +99,7 @@ TEST_CASE("D1 Unit Test UserQueryProcessor Exception Handling") {
         REQUIRE(actualError == doctest::Contains(expectedError));
     }
 
-    SUBCASE("D1.4 Test get user by email address for exception handling")
+    SUBCASE(UNIT_TEST_ID_USERQUERY"1.4 Test get user by email address for exception handling")
     {
         std::string testUser1("UserOne@readyUserOne.com");
         UserModel_shp testUser = unitTestUserQueries.getUserByEmail(testUser1);
@@ -118,7 +118,7 @@ TEST_CASE("D1 Unit Test UserQueryProcessor Exception Handling") {
         REQUIRE(actualError == doctest::Contains(expectedError));
     }
 
-    SUBCASE("D1.5 Test get user by user login and password exception handling")
+    SUBCASE(UNIT_TEST_ID_USERQUERY"1.5 Test get user by user login and password exception handling")
     {
         std::string testUser1("UserOne");
         std::string testPassword("testPassword");
@@ -134,7 +134,7 @@ TEST_CASE("D1 Unit Test UserQueryProcessor Exception Handling") {
         REQUIRE(actualError == doctest::Contains(expectedError));
     }
 
-    SUBCASE("D1.6 Test get user by user login and password exception handling")
+    SUBCASE(UNIT_TEST_ID_USERQUERY"1.6 Test get user by user login and password exception handling")
     {
         std::string testFirstName("First");
         std::string testLastName("Last");
@@ -154,7 +154,7 @@ TEST_CASE("D1 Unit Test UserQueryProcessor Exception Handling") {
         REQUIRE(actualError == doctest::Contains(expectedError));
     }
 
-    SUBCASE("D1.7 Test get all users added on a specific date")
+    SUBCASE(UNIT_TEST_ID_USERQUERY"1.7 Test get all users added on a specific date")
     {
         std::chrono::year_month_day testDate = common::ProductionTestDataAddedDate;
         UserModelList testList = unitTestUserQueries.getAllUsersAddedOn(testDate);
@@ -169,7 +169,7 @@ TEST_CASE("D1 Unit Test UserQueryProcessor Exception Handling") {
         REQUIRE(actualError == doctest::Contains(expectedError));
     }
 
-    SUBCASE("D1.8 Test get all users deleted on a specific date")
+    SUBCASE(UNIT_TEST_ID_USERQUERY"1.8 Test get all users deleted on a specific date")
     {
         std::chrono::year_month_day testDate = common::ProductionTestDataAddedDate;
         UserModelList testList = unitTestUserQueries.getAllUsersDeletedOn(testDate);
@@ -184,7 +184,7 @@ TEST_CASE("D1 Unit Test UserQueryProcessor Exception Handling") {
         REQUIRE(actualError == doctest::Contains(expectedError));
     }
 
-    SUBCASE("D1.9 Test get all active users")
+    SUBCASE(UNIT_TEST_ID_USERQUERY"1.9 Test get all active users")
     {
         UserModelList testList = unitTestUserQueries.getAllActiveUsers();
         REQUIRE_FALSE(testList.empty());
@@ -198,7 +198,7 @@ TEST_CASE("D1 Unit Test UserQueryProcessor Exception Handling") {
         REQUIRE(actualError == doctest::Contains(expectedError));
     }
 
-    SUBCASE("D1.10 Test get all users from a specific organization")
+    SUBCASE(UNIT_TEST_ID_USERQUERY"1.10 Test get all users from a specific organization")
     {
         OrganizationModel_shp testOrganization = std::make_shared<OrganizationModel>();
 
