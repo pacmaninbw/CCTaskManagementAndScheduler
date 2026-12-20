@@ -38,7 +38,6 @@ public:
         std::cout << "\tformat_opts: " << (m_formatOpts.has_value()? "TRUE" : "FALSE") << "\n";
         std::cout << "\tinSelfTest: " << (m_selfTest? "TRUE" : "FALSE") << "\n";
         std::cout << "\tforceException: " << (m_forceException? "TRUE" : "FALSE") << "\n";
-        std::cout << "\tforceError: " << (m_forceError? "TRUE" : "FALSE") << "\n";
         std::cout << std::endl;
     }
 #endif 
@@ -133,7 +132,6 @@ protected:
     std::string m_errorMessages;// Provides database access error messsages to the application and for unit testing
     boost::mysql::connect_params m_dbConnection;
     bool m_verboseOutput;       // Used in unit testing and debugging
-    bool m_forceError;          // Used in unit testing
     bool m_forceException;      // User in uint testing
     bool m_unitTest;            // used in unit testing
     bool m_showTimeStamps;      // Used in unit testing and debugging

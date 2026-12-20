@@ -21,7 +21,6 @@ public:
     using NoteModel::m_errorMessages;
     using NoteModel::m_dbConnection;
     using NoteModel::m_verboseOutput;
-    using NoteModel::m_forceError;
     using NoteModel::m_forceException;
     using NoteModel::m_unitTest;
     using NoteModel::m_showTimeStamps;

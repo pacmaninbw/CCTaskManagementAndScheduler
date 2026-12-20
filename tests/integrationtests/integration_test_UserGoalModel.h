@@ -20,7 +20,6 @@ public:
     using UserGoalModel::m_createdTimeStamp;
     using UserGoalModel::m_dbConnection;
     using UserGoalModel::m_errorMessages;
-    using UserGoalModel::m_forceError;
     using UserGoalModel::m_forceException;
     using UserGoalModel::m_formatOpts;
     using UserGoalModel::m_lastModifiedByUser;

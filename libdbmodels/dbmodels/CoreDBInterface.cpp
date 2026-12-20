@@ -22,7 +22,6 @@
 CoreDBInterface::CoreDBInterface()
 :   m_errorMessages{""},
     m_verboseOutput{programOptions.verboseOutput},
-    m_forceError{programOptions.forceErrors},
     m_forceException{programOptions.forceExceptions},
     m_unitTest{false},
     m_showTimeStamps{programOptions.showTimeStamps}

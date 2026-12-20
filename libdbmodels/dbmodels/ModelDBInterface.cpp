@@ -115,23 +115,11 @@ bool ModelDBInterface::hide([[maybe_unused]]std::size_t userRequestingDelete) no
     }
 }
 
-bool ModelDBInterface::isInDataBase() const noexcept
-{
-    return !m_forceError? (m_primaryKey > 0) : false;
-}
+bool ModelDBInterface::isInDataBase() const noexcept { return m_primaryKey > 0; }
 
-bool ModelDBInterface::isModified() const noexcept
-{
-    return m_modified;
-}
+bool ModelDBInterface::isModified() const noexcept { return m_modified; }
 
-void ModelDBInterface::clearModified()
-{
-    if (!(m_unitTest && m_forceError))
-    {
-        m_modified = false;
-    }
-}
+void ModelDBInterface::clearModified() { m_modified = false; }
 
 bool ModelDBInterface::hasRequiredValues()
 {
@@ -242,7 +230,7 @@ std::string ModelDBInterface::conditionallyOutputCoreTimeStamps() const
         output.append("\n");
     };
 
-    if (m_showTimeStamps || m_forceError)
+    if (m_showTimeStamps)
     {
         showTime("Created", m_createdTimeStamp);
         showTime("Last Updated", m_lastUpdateTimeStamp);

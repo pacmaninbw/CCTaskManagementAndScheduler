@@ -26,15 +26,13 @@ public:
      */
     using NoteQueryProcessor::m_dbConnection;
     using NoteQueryProcessor::m_errorMessages;
-    using NoteQueryProcessor::m_forceError;
-    using NoteQueryProcessor::m_forceException;
     using NoteQueryProcessor::m_formatOpts;
     using NoteQueryProcessor::m_listTypeName;
     using NoteQueryProcessor::m_QPmodelName;
-    using NoteQueryProcessor::m_unitTest;
     using NoteQueryProcessor::m_showTimeStamps;
     using NoteQueryProcessor::m_stringOnlyResults;
-    using NoteQueryProcessor::m_verboseOutput;
+    using NoteQueryProcessor::m_unitTest;
+    using NoteQueryProcessor::m_forceException;
 };
 
 TEST_CASE(UNIT_TEST_ID_NOTEQUERY"1 Note Query Processor unit test sanity check.")

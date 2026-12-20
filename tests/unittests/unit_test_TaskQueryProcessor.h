@@ -28,7 +28,6 @@ public:
      */
     using TaskQueryProcessor::m_dbConnection;
     using TaskQueryProcessor::m_errorMessages;
-    using TaskQueryProcessor::m_forceError;
     using TaskQueryProcessor::m_forceException;
     using TaskQueryProcessor::m_formatOpts;
     using TaskQueryProcessor::m_listTypeName;

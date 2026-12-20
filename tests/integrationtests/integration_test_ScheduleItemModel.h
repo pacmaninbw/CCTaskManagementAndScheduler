@@ -23,7 +23,6 @@ public:
     using ScheduleItemModel::m_errorMessages;
     using ScheduleItemModel::m_dbConnection;
     using ScheduleItemModel::m_verboseOutput;
-    using ScheduleItemModel::m_forceError;
     using ScheduleItemModel::m_forceException;
     using ScheduleItemModel::m_unitTest;
     using ScheduleItemModel::m_showTimeStamps;

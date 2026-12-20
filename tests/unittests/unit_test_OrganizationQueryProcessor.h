@@ -26,7 +26,6 @@ public:
      */
     using OrganizationQueryProcessor::m_dbConnection;
     using OrganizationQueryProcessor::m_errorMessages;
-    using OrganizationQueryProcessor::m_forceError;
     using OrganizationQueryProcessor::m_forceException;
     using OrganizationQueryProcessor::m_formatOpts;
     using OrganizationQueryProcessor::m_listTypeName;

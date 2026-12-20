@@ -26,7 +26,6 @@ public:
      */
     using GoalQueryProcessor::m_dbConnection;
     using GoalQueryProcessor::m_errorMessages;
-    using GoalQueryProcessor::m_forceError;
     using GoalQueryProcessor::m_forceException;
     using GoalQueryProcessor::m_formatOpts;
     using GoalQueryProcessor::m_listTypeName;

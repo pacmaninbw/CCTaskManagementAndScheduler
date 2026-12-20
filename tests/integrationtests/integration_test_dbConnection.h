@@ -19,7 +19,6 @@ TEST_CASE(INTEGRATION_TEST_ID_DBCONNECTION "1.1 Force exception test database co
     REQUIRE_FALSE(integration_test_dbConnection.isSelfTest());
     REQUIRE_FALSE(integration_test_dbConnection.isConnectingToProductionDB());
     REQUIRE_FALSE(integration_test_dbConnection.hasFormatOptions());
-    REQUIRE_FALSE(integration_test_dbConnection.isForcingErrors());
     REQUIRE_FALSE(integration_test_dbConnection.isForcingExcpetions());
 
     integration_test_dbConnection.setForceException();
@@ -43,7 +42,6 @@ TEST_CASE(INTEGRATION_TEST_ID_DBCONNECTION "1.2 Integration test database connec
     REQUIRE_FALSE(integration_test_dbConnection.isSelfTest());
     REQUIRE_FALSE(integration_test_dbConnection.isConnectingToProductionDB());
     REQUIRE_FALSE(integration_test_dbConnection.hasFormatOptions());
-    REQUIRE_FALSE(integration_test_dbConnection.isForcingErrors());
     REQUIRE_FALSE(integration_test_dbConnection.isForcingExcpetions());
 
     REQUIRE(integration_test_dbConnection.runTestConnect());
@@ -60,7 +58,6 @@ TEST_CASE(INTEGRATION_TEST_ID_DBCONNECTION "1.3 Integration test production data
     REQUIRE_FALSE(integration_test_dbConnection.isSelfTest());
     REQUIRE_FALSE(integration_test_dbConnection.isConnectingToProductionDB());
     REQUIRE_FALSE(integration_test_dbConnection.hasFormatOptions());
-    REQUIRE_FALSE(integration_test_dbConnection.isForcingErrors());
     REQUIRE_FALSE(integration_test_dbConnection.isForcingExcpetions());
 
     integration_test_dbConnection.testAllConnections();

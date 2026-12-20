@@ -26,7 +26,6 @@ public:
     using UserModel::m_errorMessages;
     using UserModel::m_dbConnection;
     using UserModel::m_verboseOutput;
-    using UserModel::m_forceError;
     using UserModel::m_forceException;
     using UserModel::m_unitTest;
     using UserModel::m_showTimeStamps;

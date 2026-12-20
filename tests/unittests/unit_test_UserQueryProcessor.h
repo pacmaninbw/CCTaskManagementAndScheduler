@@ -27,7 +27,6 @@ public:
      */
     using UserQueryProcessor::m_dbConnection;
     using UserQueryProcessor::m_errorMessages;
-    using UserQueryProcessor::m_forceError;
     using UserQueryProcessor::m_forceException;
     using UserQueryProcessor::m_formatOpts;
     using UserQueryProcessor::m_listTypeName;

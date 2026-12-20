@@ -22,7 +22,6 @@ public:
     using OrganizationModel::m_createdTimeStamp;
     using OrganizationModel::m_dbConnection;
     using OrganizationModel::m_errorMessages;
-    using OrganizationModel::m_forceError;
     using OrganizationModel::m_forceException;
     using OrganizationModel::m_formatOpts;
     using OrganizationModel::m_lastModifiedByUser;

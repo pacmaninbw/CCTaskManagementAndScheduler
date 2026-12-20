@@ -68,12 +68,6 @@ protected:
         queryResultValues.clear();
         if (m_unitTest)
         {
-            // In self test if we are not forcing errors, the function must return
-            // something.
-            if (m_forceError)
-            {
-                return queryResultValues;
-            }
             queryResultValues.push_back(std::make_shared<ListType>());
         }
         else {
@@ -124,10 +118,6 @@ protected:
     {
         if (m_unitTest)
         {
-            if (m_forceError)
-            {
-                return false;
-            }
             m_stringOnlyResults.push_back("Test String");
             return true;
         }

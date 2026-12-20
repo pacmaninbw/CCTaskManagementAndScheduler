@@ -26,8 +26,6 @@ public:
      */
     using ScheduleItemQueryProcessor::m_dbConnection;
     using ScheduleItemQueryProcessor::m_errorMessages;
-    using ScheduleItemQueryProcessor::m_forceError;
-    using ScheduleItemQueryProcessor::m_forceException;
     using ScheduleItemQueryProcessor::m_formatOpts;
     using ScheduleItemQueryProcessor::m_listTypeName;
     using ScheduleItemQueryProcessor::m_QPmodelName;
@@ -35,8 +33,9 @@ public:
     using ScheduleItemQueryProcessor::m_showTimeStamps;
     using ScheduleItemQueryProcessor::m_stringOnlyResults;
     using ScheduleItemQueryProcessor::m_verboseOutput;
-    // Member variables specific to ScheduleItemQueryProcessor
-    using ScheduleItemQueryProcessor::m_userID;
+    using ScheduleItemQueryProcessor::m_forceException;
+        // Member variables specific to ScheduleItemQueryProcessor
+        using ScheduleItemQueryProcessor::m_userID;
 };
 
 TEST_CASE(UNIT_TEST_ID_EVENTQUERY"1")

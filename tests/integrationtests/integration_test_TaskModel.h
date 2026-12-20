@@ -23,7 +23,6 @@ public:
     using TaskModel::m_errorMessages;
     using TaskModel::m_dbConnection;
     using TaskModel::m_verboseOutput;
-    using TaskModel::m_forceError;
     using TaskModel::m_forceException;
     using TaskModel::m_unitTest;
     using TaskModel::m_showTimeStamps;

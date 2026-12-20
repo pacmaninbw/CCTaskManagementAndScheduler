@@ -26,7 +26,6 @@ public:
     bool hasFormatOptions() const { return m_formatOpts.has_value(); };
     bool isVerboseOutput() const { return m_verboseOutput; };
     bool isSelfTest() const { return m_selfTest; };
-    bool isForcingErrors() const { return m_forceError; };
     bool isForcingExcpetions() const { return m_forceException; };
     std::string getAllErrorMessages() const noexcept { return m_errorMessages; };
     bool isConnectingToProductionDB() const { return m_testProductionConn; };
@@ -45,7 +44,6 @@ private:
     std::string m_errorMessages;
     boost::mysql::connect_params m_dbConnection;
     bool m_verboseOutput;
-    bool m_forceError;
     bool m_forceException;
     bool m_selfTest;
     bool m_testProductionConn;

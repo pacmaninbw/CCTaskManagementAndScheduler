@@ -20,7 +20,6 @@ TestDBConnection::TestDBConnection()
     m_testProductionConn{false}
 {
     m_verboseOutput = programOptions.verboseOutput;
-    m_forceError = programOptions.forceErrors;
     m_forceException = programOptions.forceExceptions;
 }
 
