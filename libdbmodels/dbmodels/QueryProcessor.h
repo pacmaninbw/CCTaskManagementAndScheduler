@@ -66,7 +66,7 @@ protected:
     {
         std::vector<std::shared_ptr<ListType>> queryResultValues;
         queryResultValues.clear();
-        if (m_selfTest)
+        if (m_unitTest)
         {
             // In self test if we are not forcing errors, the function must return
             // something.
@@ -122,7 +122,7 @@ protected:
 
     virtual bool processStringOnlyResults(boost::mysql::results& results)
     {
-        if (m_selfTest)
+        if (m_unitTest)
         {
             if (m_forceError)
             {

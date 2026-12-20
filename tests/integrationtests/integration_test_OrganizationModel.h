@@ -28,7 +28,7 @@ public:
     using OrganizationModel::m_lastModifiedByUser;
     using OrganizationModel::m_lastUpdateTimeStamp;
     using OrganizationModel::m_primaryKey;
-    using OrganizationModel::m_selfTest;
+    using OrganizationModel::m_unitTest;
     using OrganizationModel::m_showTimeStamps;
     using OrganizationModel::m_verboseOutput;
 };

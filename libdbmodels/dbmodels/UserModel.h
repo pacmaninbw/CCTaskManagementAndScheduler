@@ -110,7 +110,7 @@ public:
         os << std::format(outFmtStr, "Middle Initial", user.m_middleInitial);
         os << std::format(outFmtStr, "Email", user.m_email);
         os << std::format(outFmtStr, "Login Name", user.m_loginName);
-        if (user.m_selfTest)
+        if (user.m_unitTest)
         {
             os << std::format(outFmtStr, "PassWord", user.m_password);
         }

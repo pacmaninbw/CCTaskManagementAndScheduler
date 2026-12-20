@@ -127,7 +127,7 @@ bool ModelDBInterface::isModified() const noexcept
 
 void ModelDBInterface::clearModified()
 {
-    if (!(m_selfTest && m_forceError))
+    if (!(m_unitTest && m_forceError))
     {
         m_modified = false;
     }
@@ -255,7 +255,7 @@ std::size_t ModelDBInterface::getPrimaryKeyValue(boost::mysql::results &dbResult
 {
     // If this is self test then we don't actually connect to the database, the code that
     // tests insert statements still needs a value returned.
-    if (m_selfTest)
+    if (m_unitTest)
     {
         return 1;
     }

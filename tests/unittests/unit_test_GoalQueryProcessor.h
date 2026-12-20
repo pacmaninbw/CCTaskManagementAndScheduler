@@ -19,7 +19,7 @@ public:
         // By setting m_selfTest to true, the queries are not actually sent
         // to the database server, data retrieved will not be examined for
         // content, since it didn't come from the database.
-        m_selfTest = true;
+        m_unitTest = true;
     }
     /*
      * Member variables from CoreDBInterface or QueryProcessor.h
@@ -31,7 +31,7 @@ public:
     using GoalQueryProcessor::m_formatOpts;
     using GoalQueryProcessor::m_listTypeName;
     using GoalQueryProcessor::m_QPmodelName;
-    using GoalQueryProcessor::m_selfTest;
+    using GoalQueryProcessor::m_unitTest;
     using GoalQueryProcessor::m_showTimeStamps;
     using GoalQueryProcessor::m_stringOnlyResults;
     using GoalQueryProcessor::m_verboseOutput;
@@ -43,7 +43,7 @@ TEST_CASE(UNIT_TEST_ID_GOALQUERY"1 GoalQueryProcessor unit test sanity check.")
 
     REQUIRE_EQ(unitTestGoalQP.getListTypeName(), "UserGoalModelQueryProcessor");
 
-    REQUIRE_EQ(unitTestGoalQP.m_selfTest, true);
+    REQUIRE_EQ(unitTestGoalQP.m_unitTest, true);
 }
 
 TEST_CASE(UNIT_TEST_ID_GOALQUERY"2 Test all UserGoalModel query exception handling")

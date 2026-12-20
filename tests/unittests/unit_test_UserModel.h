@@ -28,7 +28,7 @@ public:
     using UserModel::m_verboseOutput;
     using UserModel::m_forceError;
     using UserModel::m_forceException;
-    using UserModel::m_selfTest;
+    using UserModel::m_unitTest;
     using UserModel::m_showTimeStamps;
     using UserModel::m_formatOpts;
     using UserModel::m_lastModifiedByUser;
@@ -52,7 +52,7 @@ TEST_CASE(UNIT_TEST_ID_USERMODEL"1 Unit Test UserModel attribute access")
 
     SUBCASE(UNIT_TEST_ID_USERMODEL"1.1 User ID access")
     {
-        REQUIRE_EQ(unitTestUser.m_selfTest, true);
+        REQUIRE_EQ(unitTestUser.m_unitTest, true);
 
         std::size_t testValue = 1;
         unitTestUser.setUserID(testValue);
@@ -342,7 +342,7 @@ TEST_CASE(UNIT_TEST_ID_USERMODEL"5 Unit Test User Model automatic user name gene
         bool insertPassed = unitTestUser.insert();
         if (!insertPassed)
         {
-            std::cerr << "unitTestUser.m_selfTest = " << (unitTestUser.m_selfTest? "TRUE": "FALSE") << std::endl;
+            std::cerr << "unitTestUser.m_selfTest = " << (unitTestUser.m_unitTest? "TRUE": "FALSE") << std::endl;
             std::cerr << "Insert Failed " << unitTestUser.getAllErrorMessages() << std::endl;
         }
         CHECK_EQ(true, insertPassed);
@@ -358,7 +358,7 @@ TEST_CASE(UNIT_TEST_ID_USERMODEL"5 Unit Test User Model automatic user name gene
         bool insertPassed = unitTestUser.insert();
         if (!insertPassed)
         {
-            std::cerr << "unitTestUser.m_selfTest = " << (unitTestUser.m_selfTest? "TRUE": "FALSE") << std::endl;
+            std::cerr << "unitTestUser.m_selfTest = " << (unitTestUser.m_unitTest? "TRUE": "FALSE") << std::endl;
             std::cerr << "Insert Failed " << unitTestUser.getAllErrorMessages() << std::endl;
         }
         REQUIRE_EQ(true, insertPassed);

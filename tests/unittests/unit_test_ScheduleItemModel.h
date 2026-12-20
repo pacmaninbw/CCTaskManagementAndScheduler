@@ -16,7 +16,7 @@ class unit_test_ScheduleItemModel : public ScheduleItemModel
 public:
     unit_test_ScheduleItemModel()
     {
-        m_selfTest = true;
+        m_unitTest = true;
     }
 // Member variables from CoreDBInterface or ModelDBInterface
     using ScheduleItemModel::m_primaryKey;
@@ -25,7 +25,7 @@ public:
     using ScheduleItemModel::m_verboseOutput;
     using ScheduleItemModel::m_forceError;
     using ScheduleItemModel::m_forceException;
-    using ScheduleItemModel::m_selfTest;
+    using ScheduleItemModel::m_unitTest;
     using ScheduleItemModel::m_showTimeStamps;
     using ScheduleItemModel::m_formatOpts;
     using ScheduleItemModel::m_lastModifiedByUser;

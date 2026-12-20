@@ -28,7 +28,7 @@ public:
     std::string getAllErrorMessages() const noexcept { return m_errorMessages; };
     inline void clearErrorMessages() { m_errorMessages.clear(); };
     void setForceExceptions(bool forceIt) { m_forceException = forceIt; };
-    void setSelfTest(bool isSelfTest) { m_selfTest = isSelfTest; };
+    void setSelfTest(bool isSelfTest) { m_unitTest = isSelfTest; };
     void testResetFormatOpts() { m_formatOpts.reset(); };
 
 #ifdef SHOW_DEBUG_VARIABLES
@@ -76,7 +76,7 @@ protected:
                 throw forcedException;
             }
 
-            if (m_selfTest)
+            if (m_unitTest)
             {
                 if (m_verboseOutput)
                 {
@@ -135,7 +135,7 @@ protected:
     bool m_verboseOutput;       // Used in unit testing and debugging
     bool m_forceError;          // Used in unit testing
     bool m_forceException;      // User in uint testing
-    bool m_selfTest;            // used in unit testing
+    bool m_unitTest;            // used in unit testing
     bool m_showTimeStamps;      // Used in unit testing and debugging
     std::optional<boost::mysql::format_options> m_formatOpts;
 };

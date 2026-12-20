@@ -20,7 +20,7 @@ public:
         // By setting m_selfTest to true, the queries are not actually sent
         // to the database server, data retrieved will not be examined for
         // content, since it didn't come from the database.
-        m_selfTest = true;
+        m_unitTest = true;
     }
     /*
      * Member variables from CoreDBInterface or QueryProcessor.h
@@ -32,7 +32,7 @@ public:
     using UserQueryProcessor::m_formatOpts;
     using UserQueryProcessor::m_listTypeName;
     using UserQueryProcessor::m_QPmodelName;
-    using UserQueryProcessor::m_selfTest;
+    using UserQueryProcessor::m_unitTest;
     using UserQueryProcessor::m_showTimeStamps;
     using UserQueryProcessor::m_stringOnlyResults;
     using UserQueryProcessor::m_verboseOutput;

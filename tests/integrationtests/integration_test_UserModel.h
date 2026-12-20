@@ -22,7 +22,7 @@ class integration_test_UserModel : public UserModel
 public:
 // Member variables from CoreDBInterface or ModelDBInterface
     using UserModel::m_dbConnection;
-    using UserModel::m_selfTest;
+    using UserModel::m_unitTest;
 };
 
 TEST_CASE(INTEGRATION_TEST_ID_USERMODEL"1 Integration User Model test sanity check")
@@ -33,7 +33,7 @@ TEST_CASE(INTEGRATION_TEST_ID_USERMODEL"1 Integration User Model test sanity che
     const char *environmentMySQLUser = std::getenv("CHERNICKSW_PLANNERORGANIZER_DBUSERNAME");
     const char *environmentMySQLPassword = std::getenv("CHERNICKSW_PLANNERORGANIZER_PASSWORD");
 
-    REQUIRE_FALSE(integrationTestUser.m_selfTest);
+    REQUIRE_FALSE(integrationTestUser.m_unitTest);
     REQUIRE(integrationTestUser.m_dbConnection.username == environmentMySQLUser);
     REQUIRE(integrationTestUser.m_dbConnection.password == environmentMySQLPassword);
     REQUIRE(integrationTestUser.m_dbConnection.database == "test_ptsdb");

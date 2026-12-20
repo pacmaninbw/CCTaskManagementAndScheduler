@@ -19,7 +19,7 @@ public:
         // By setting m_selfTest to true, the queries are not actually sent
         // to the database server, data retrieved will not be examined for
         // content, since it didn't come from the database.
-        m_selfTest = true;
+        m_unitTest = true;
     }
     // Member variables from CoreDBInterface or ModelDBInterface
     using OrganizationModel::m_createdTimeStamp;
@@ -31,7 +31,7 @@ public:
     using OrganizationModel::m_lastModifiedByUser;
     using OrganizationModel::m_lastUpdateTimeStamp;
     using OrganizationModel::m_primaryKey;
-    using OrganizationModel::m_selfTest;
+    using OrganizationModel::m_unitTest;
     using OrganizationModel::m_showTimeStamps;
     using OrganizationModel::m_verboseOutput;
     // Member variables from OrganizationModel
@@ -55,7 +55,7 @@ TEST_CASE(UNIT_TEST_ID_ORGMODEL"1 Unit Test OrganizationModel attribute access")
 
     SUBCASE(UNIT_TEST_ID_ORGMODEL"1.1 Organization ID access")
     {
-        REQUIRE_EQ(unitTestOrg.m_selfTest, true);
+        REQUIRE_EQ(unitTestOrg.m_unitTest, true);
 
         std::size_t testValue = 1;
         unitTestOrg.setOrganizationId(testValue);

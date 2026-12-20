@@ -19,7 +19,7 @@ public:
         // By setting m_selfTest to true, the queries are not actually sent
         // to the database server, data retrieved will not be examined for
         // content, since it didn't come from the database.
-        m_selfTest = true;
+        m_unitTest = true;
     }
     /*
      * Member variables from CoreDBInterface or QueryProcessor.h
@@ -31,7 +31,7 @@ public:
     using NoteQueryProcessor::m_formatOpts;
     using NoteQueryProcessor::m_listTypeName;
     using NoteQueryProcessor::m_QPmodelName;
-    using NoteQueryProcessor::m_selfTest;
+    using NoteQueryProcessor::m_unitTest;
     using NoteQueryProcessor::m_showTimeStamps;
     using NoteQueryProcessor::m_stringOnlyResults;
     using NoteQueryProcessor::m_verboseOutput;
@@ -43,7 +43,7 @@ TEST_CASE(UNIT_TEST_ID_NOTEQUERY"1 Note Query Processor unit test sanity check."
 
     REQUIRE_EQ(unitTestNoteQP.getListTypeName(), "NoteModelQueryProcessor");
 
-    REQUIRE_EQ(unitTestNoteQP.m_selfTest, true);
+    REQUIRE_EQ(unitTestNoteQP.m_unitTest, true);
 }
 
 TEST_CASE(UNIT_TEST_ID_NOTEQUERY"2 Test all NoteModel query exception handling")

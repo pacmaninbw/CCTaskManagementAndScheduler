@@ -14,7 +14,7 @@
 class unit_test_NoteModel : public NoteModel
 {
 public:
-    unit_test_NoteModel() { m_selfTest = true; };
+    unit_test_NoteModel() { m_unitTest = true; };
 
     // Member variables from CoreDBInterface or ModelDBInterface
     using NoteModel::m_primaryKey;
@@ -23,7 +23,7 @@ public:
     using NoteModel::m_verboseOutput;
     using NoteModel::m_forceError;
     using NoteModel::m_forceException;
-    using NoteModel::m_selfTest;
+    using NoteModel::m_unitTest;
     using NoteModel::m_showTimeStamps;
     using NoteModel::m_formatOpts;
     using NoteModel::m_lastModifiedByUser;

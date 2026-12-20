@@ -24,7 +24,7 @@ CoreDBInterface::CoreDBInterface()
     m_verboseOutput{programOptions.verboseOutput},
     m_forceError{programOptions.forceErrors},
     m_forceException{programOptions.forceExceptions},
-    m_selfTest{false},
+    m_unitTest{false},
     m_showTimeStamps{programOptions.showTimeStamps}
 {
     m_dbConnection.server_address.emplace_host_and_port(programOptions.mySqlUrl, programOptions.mySqlPort);
@@ -83,7 +83,7 @@ boost::asio::awaitable<boost::mysql::results> CoreDBInterface::coRoutineExecuteS
         throw forcedException;
     }
 
-    if (m_selfTest)
+    if (m_unitTest)
     {
         if (m_verboseOutput)
         {

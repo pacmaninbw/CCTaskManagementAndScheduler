@@ -14,7 +14,7 @@
 class unit_test_UserGoalModel : public UserGoalModel
 {
 public:
-    unit_test_UserGoalModel() { m_selfTest = true; };
+    unit_test_UserGoalModel() { m_unitTest = true; };
 
     // Member variables from CoreDBInterface or ModelDBInterface
     using UserGoalModel::m_createdTimeStamp;
@@ -26,7 +26,7 @@ public:
     using UserGoalModel::m_lastModifiedByUser;
     using UserGoalModel::m_lastUpdateTimeStamp;
     using UserGoalModel::m_primaryKey;
-    using UserGoalModel::m_selfTest;
+    using UserGoalModel::m_unitTest;
     using UserGoalModel::m_showTimeStamps;
     using UserGoalModel::m_verboseOutput;
 

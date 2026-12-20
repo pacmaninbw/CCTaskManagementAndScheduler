@@ -16,7 +16,7 @@ class integration_test_TaskModel : public TaskModel
 public:
     integration_test_TaskModel()
     {
-        m_selfTest = true;
+        m_unitTest = true;
     }
     // Member variables from CoreDBInterface or ModelDBInterface
     using TaskModel::m_primaryKey;
@@ -25,7 +25,7 @@ public:
     using TaskModel::m_verboseOutput;
     using TaskModel::m_forceError;
     using TaskModel::m_forceException;
-    using TaskModel::m_selfTest;
+    using TaskModel::m_unitTest;
     using TaskModel::m_showTimeStamps;
     using TaskModel::m_formatOpts;
     using TaskModel::m_lastModifiedByUser;
