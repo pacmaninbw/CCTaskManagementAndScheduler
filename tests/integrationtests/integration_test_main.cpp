@@ -33,7 +33,7 @@
 #include "commonTestValues.h"
 //#include "integration_test_NoteModel.h"
 #include "integration_test_OrganizationModel.h"
-//#include "integration_test_ScheduleItemModel.h"
+#include "integration_test_ScheduleItemModel.h"
 //#include "integration_test_TaskModel.h"
 #include "integration_test_dbConnection.h"
 //#include "integration_test_UserGoalModel.h"
