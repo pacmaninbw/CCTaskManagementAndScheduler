@@ -1,9 +1,18 @@
+/*
+ * Perform integration tests on the database models and the database queries.
+ *
+ * While unit testing provides over 95% test coverage by itself, it does not
+ * and can not test the generated SQL code. The integration test is necessary
+ * to test the generated SQL code, as well as test the the return data for 
+ * queries is properly formated. Every generated SQL statement must be tested.
+ */
+
 // External Libraries
 #define DOCTEST_CONFIG_IMPLEMENT
 #include "doctest.h"
 
 /*
- * Test are named As A1 though Ln (where n is currently an unspecified)
+ * Test are named As A1 though Gn (where n is currently an unspecified)
  * number. The capital letter is for a specific class being tested.
  * The order is based on the location of the table for the Model in
  * the database. There are dependecies in the database that force
@@ -23,10 +32,6 @@
 #define INTEGRATION_TEST_ID_NOTEMODEL       "E"
 #define INTEGRATION_TEST_ID_TASKMODEL       "F"
 #define INTEGRATION_TEST_ID_EVENTMODEL      "G"
-/*
- * Perform integration tests and integration tests on the database models and the
- * database queries.
- */
 
 // Project Header Files
 #include "CommandLineParser.h"
