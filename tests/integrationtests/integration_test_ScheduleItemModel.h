@@ -118,7 +118,6 @@ TEST_CASE(INTEGRATION_TEST_ID_EVENTMODEL"2 Unit Test ScheduleItemModel insertion
 
     SUBCASE(INTEGRATION_TEST_ID_EVENTMODEL "1.4 ScheduleItemModel update the event")
     {
-
         ScheduleItemQueryProcessor stringFinder(1);
         ScheduleItemQueryProcessor testEventQueryProcessor(userOne->getUserID());
         ScheduleItemList userOneEvents = testEventQueryProcessor.getUserDaySchedule(common::getTodaysDate());
@@ -131,32 +130,101 @@ TEST_CASE(INTEGRATION_TEST_ID_EVENTMODEL"2 Unit Test ScheduleItemModel insertion
     }
 }
 
-TEST_CASE(INTEGRATION_TEST_ID_EVENTMODEL "2 Test ScheduleItemModel Insert")
+TEST_CASE(INTEGRATION_TEST_ID_EVENTMODEL "3 Test ScheduleItemModel Queries")
 {
-//    integration_test_ScheduleItemModel integrationTestEvent;
+    ScheduleItemQueryProcessor stringFinder(1);
 
+    SUBCASE(INTEGRATION_TEST_ID_EVENTMODEL "3.1 Test ScheduleItemModel get all title strings for user 1")
+    {
+        std::vector<std::string> testTitles = stringFinder.findEventsForRepeatCompletion();
+        REQUIRE(stringFinder.getAllErrorMessages().empty());
+        REQUIRE_FALSE(testTitles.empty());
+        REQUIRE_GT(testTitles.size(), static_cast<std::size_t>(1));
+        std::cout << "Number of unique titles found for user 1:" << testTitles.size() << std::endl;
+    }
+
+    SUBCASE(INTEGRATION_TEST_ID_EVENTMODEL "3.2 Test ScheduleItemModel get all location strings for user 1")
+    {
+        std::vector<std::string> testLocations = stringFinder.findLocationsForRepeatCompletion();
+        REQUIRE(stringFinder.getAllErrorMessages().empty());
+        REQUIRE_FALSE(testLocations.empty());
+        REQUIRE_GT(testLocations.size(), static_cast<std::size_t>(1));
+        std::cout << "Number of unique locations found for user 1:" << testLocations.size() << std::endl;
+    }
+
+    SUBCASE(INTEGRATION_TEST_ID_EVENTMODEL "3.3 Test ScheduleItemModel get day schedule for user 1")
+    {
+        ScheduleItemList testEvents = stringFinder.getUserDaySchedule(common::constantStringToChronoDate("2026-02-05"));
+        REQUIRE(stringFinder.getAllErrorMessages().empty());
+        REQUIRE_FALSE(testEvents.empty());
+        REQUIRE_GT(testEvents.size(), static_cast<std::size_t>(1));
+        std::cout << "Number of events found for user 1:" << testEvents.size() << std::endl;
+    }
+
+    SUBCASE(INTEGRATION_TEST_ID_EVENTMODEL "3.4 Test ScheduleItemModel event by title and date range")
+    {
+        std::chrono::year_month_day startRange = common::constantStringToChronoDate("2026-02-05");
+        std::chrono::year_month_day endRange = common::getTodaysDate();
+        ScheduleItemList testEvents = stringFinder.findUserScheduleItemsByContentAndDateRange("Check v", startRange, endRange);
+        REQUIRE(stringFinder.getAllErrorMessages().empty());
+        REQUIRE_FALSE(testEvents.empty());
+        REQUIRE_GT(testEvents.size(), static_cast<std::size_t>(1));
+        std::cout << "Number of events found for user 1:" << testEvents.size() << std::endl;
+    }
+
+    SUBCASE(INTEGRATION_TEST_ID_EVENTMODEL "3.5 Test ScheduleItemModel unique events by title ")
+    {
+        std::vector<std::string> testEvents = stringFinder.findEventSToRepeat("Check v");
+        REQUIRE(stringFinder.getAllErrorMessages().empty());
+        REQUIRE_FALSE(testEvents.empty());
+        std::cout << "Number of events found for user 1:" << testEvents.size() << std::endl;
+    }
+
+    SUBCASE(INTEGRATION_TEST_ID_EVENTMODEL "3.6 Test ScheduleItemModel get event by event ID")
+    {
+        ScheduleItemModel_shp testevent = stringFinder.getScheduleItemById(512);
+        REQUIRE(stringFinder.getAllErrorMessages().empty());
+        REQUIRE(testevent != nullptr);
+        std::cout << *testevent;
+    }
 }
 
-TEST_CASE(INTEGRATION_TEST_ID_EVENTMODEL "3 Unit Test ScheduleItemModel update")
+TEST_CASE(INTEGRATION_TEST_ID_EVENTMODEL "4 Test ScheduleItemModel delete")
 {
-  
+    ScheduleItemQueryProcessor stringFinder(1);
+
+    ScheduleItemModel_shp testevent = stringFinder.getScheduleItemById(512);
+    REQUIRE(stringFinder.getAllErrorMessages().empty());
+    REQUIRE(testevent != nullptr);
+
+    REQUIRE(testevent->hide(1));
+    REQUIRE(testevent->isDeleted());
+
+    ScheduleItemModel_shp checkdb = stringFinder.getScheduleItemById(512);
+    std::cerr << stringFinder.getAllErrorMessages() << std::endl;
+    REQUIRE(stringFinder.getAllErrorMessages() == doctest::Contains("ScheduleItem not found!"));
+    REQUIRE(checkdb == nullptr);
 }
 
-TEST_CASE(INTEGRATION_TEST_ID_EVENTMODEL "4 Unit Test ScheduleItemModel delete")
+TEST_CASE(INTEGRATION_TEST_ID_EVENTMODEL "6 No titles or locations found")
 {
-}
+    ScheduleItemQueryProcessor stringFinder(6);
 
-TEST_CASE(INTEGRATION_TEST_ID_EVENTMODEL "6 Test ScheduleItemModel save function")
-{
-}
+    SUBCASE(INTEGRATION_TEST_ID_EVENTMODEL "6.1 Test ScheduleItemModel get all title strings for user 6 should be none")
+    {
+        std::vector<std::string> testTitles = stringFinder.findEventsForRepeatCompletion();
+        REQUIRE(stringFinder.getAllErrorMessages().empty());
+        REQUIRE(testTitles.empty());
+        REQUIRE_EQ(testTitles.size(), static_cast<std::size_t>(0));
+    }
 
-TEST_CASE(INTEGRATION_TEST_ID_EVENTMODEL "7 Test Equality Operator")
-{
-}
-
-TEST_CASE(INTEGRATION_TEST_ID_EVENTMODEL "9 Test second constructor, the data base side constructor")
-{
+    SUBCASE(INTEGRATION_TEST_ID_EVENTMODEL "6.2 Test ScheduleItemModel get all location strings for user 6 should be none")
+    {
+        std::vector<std::string> testTitles = stringFinder.findLocationsForRepeatCompletion();
+        REQUIRE(stringFinder.getAllErrorMessages().empty());
+        REQUIRE(testTitles.empty());
+        REQUIRE_EQ(testTitles.size(), static_cast<std::size_t>(0));
+    }
 }
 
 #endif // INTEGRATION_TEST_SCHEDULEITEMMODEL_H_
-
