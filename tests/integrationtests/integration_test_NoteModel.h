@@ -4,6 +4,7 @@
 // Project Header Files
 #include "chronoBoostConversions.h"
 #include "commonTestValues.h"
+#include "commonUtilities.h"
 #include "NoteModel.h"
 #include "NoteQueryProcessor.h"
 #include "UserQueryProcessor.h"
@@ -12,6 +13,9 @@
 #include "doctest.h"
 
 // Standard C++ Header Files
+#include <format>
+#include <memory>
+#include <vector>
 
 class integration_test_NoteModel : public NoteModel
 {
@@ -131,6 +135,92 @@ TEST_CASE(INTEGRATION_TEST_ID_NOTEMODEL"4 Integration test NoteModel delete")
     NoteList noNotesNow = testNoteQueries.getAllNotesForUser(userOne->getUserID());
     REQUIRE(testNoteQueries.getAllErrorMessages().empty());
     REQUIRE(noNotesNow.empty());
+}
+
+static NoteList noteTestControlList;
+TEST_CASE(INTEGRATION_TEST_ID_NOTEMODEL "5 Integration test NoteModel all queries")
+{
+    NoteQueryProcessor testNoteQueries;
+    UserQueryProcessor userFinder;
+    UserModel_shp userOne = userFinder.getUserByFullName("One", "User", "P");
+    REQUIRE(userOne != nullptr);
+
+    // Warning, each subcase reruns this code, prevent filling the control test list multiple times
+    std::size_t loopMax = 10;
+    if (noteTestControlList.empty())
+    {
+        for (std::size_t i = 0; i < loopMax; ++i)
+        {
+            NoteModel_shp testNoteQueryData = std::make_shared<NoteModel>();
+            testNoteQueryData->setUserId(userOne->getUserID());
+            testNoteQueryData->setCreatedTimeStamp(common::TestTimeStampValue);
+            testNoteQueryData->setContent(std::format("Test note {} of {} notes for user {} {} {}", i + 1,
+                loopMax, userOne->getFirstName(), userOne->getMiddleInitial(), userOne->getLastName()));
+            REQUIRE(testNoteQueryData->insert());
+            noteTestControlList.push_back(std::move(testNoteQueryData));
+        }
+    }
+    REQUIRE_FALSE(noteTestControlList.empty());
+    REQUIRE_EQ(noteTestControlList.size(), loopMax);
+
+    SUBCASE(INTEGRATION_TEST_ID_NOTEMODEL"5.1 Integration test NoteModel query get Note by Note ID")
+    {
+        NoteModel_shp imFound = testNoteQueries.getNoteById(noteTestControlList[4]->getNoteId());
+        REQUIRE(testNoteQueries.getAllErrorMessages().empty());
+        REQUIRE(imFound != nullptr);
+        REQUIRE(imFound->getContent() == doctest::Contains("Test note 5"));
+    }
+
+    SUBCASE(INTEGRATION_TEST_ID_NOTEMODEL "5.2 Integration test NoteModel query get all of a users notes")
+    {
+        NoteList allUserOneNotes = testNoteQueries.getAllNotesForUser(userOne->getUserID());
+        REQUIRE(testNoteQueries.getAllErrorMessages().empty());
+        REQUIRE_FALSE(allUserOneNotes.empty());
+        REQUIRE_EQ(allUserOneNotes.size(), noteTestControlList.size());
+    }
+
+    SUBCASE(INTEGRATION_TEST_ID_NOTEMODEL "5.3 Integration test NoteModel query get Notes by user ID and similar content")
+    {
+        std::string searchString(std::format(" of {} notes for user {} {} {}", loopMax,
+            userOne->getFirstName(), userOne->getMiddleInitial(), userOne->getLastName()));
+        NoteList similarNotes = testNoteQueries.getNotesForUserSimlarToContent(userOne->getUserID(), searchString);
+        REQUIRE(testNoteQueries.getAllErrorMessages().empty());
+        REQUIRE_FALSE(similarNotes.empty());
+        REQUIRE_EQ(similarNotes.size(), noteTestControlList.size());
+
+        // Test something more specific
+        searchString = "Test note 5";
+        NoteList shouldOnlyBeOne = testNoteQueries.getNotesForUserSimlarToContent(userOne->getUserID(), searchString);
+        REQUIRE(testNoteQueries.getAllErrorMessages().empty());
+        REQUIRE_FALSE(shouldOnlyBeOne.empty());
+        REQUIRE_EQ(shouldOnlyBeOne.size(), static_cast<std::size_t>(1));
+    }
+
+    SUBCASE(INTEGRATION_TEST_ID_NOTEMODEL"5.4 Integration test NoteModel query get Notes by user ID created in a range of dates")
+    {
+        NoteList allUserOneNotesInRange = testNoteQueries.getAllNotesForUserCreatedInDatgeRange(userOne->getUserID(),
+            common::TestDateRangeStartValue, common::TestDateRangeEndValue);
+        REQUIRE(testNoteQueries.getAllErrorMessages().empty());
+        REQUIRE_FALSE(allUserOneNotesInRange.empty());
+        REQUIRE_GE(allUserOneNotesInRange.size(), static_cast<std::size_t>(1));
+    }
+
+    SUBCASE(INTEGRATION_TEST_ID_NOTEMODEL"5.5 Integration test NoteModel query get Notes by user ID modified in a range of dates")
+    {
+        NoteList allUserOneNotesInRange = testNoteQueries.getAllNotesForUserEditedInDatgeRange(userOne->getUserID(),
+            common::getTodaysDateMinus(2), common::getTodaysDatePlus(2));
+        REQUIRE(testNoteQueries.getAllErrorMessages().empty());
+        REQUIRE_FALSE(allUserOneNotesInRange.empty());
+        REQUIRE_GE(allUserOneNotesInRange.size(), static_cast<std::size_t>(1));
+    }
+
+    SUBCASE(INTEGRATION_TEST_ID_NOTEMODEL"5.6 Integration test NoteModel query get Notes by user ID modified in a range of dates")
+    {
+        NoteList userOneDashboardView = testNoteQueries.getDashboardNoteTable(userOne->getUserID(), common::TestDateValue);
+        REQUIRE(testNoteQueries.getAllErrorMessages().empty());
+        REQUIRE_FALSE(userOneDashboardView.empty());
+        REQUIRE_EQ(userOneDashboardView.size(), noteTestControlList.size());
+    }
 }
 
 #endif // INTEGRATION_TEST_NOTEMODEL_H_
