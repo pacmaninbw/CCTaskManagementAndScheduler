@@ -119,8 +119,10 @@ TEST_CASE(INTEGRATION_TEST_ID_GOALMODEL"3 Unit Test UserGoalModel delete")
 {
     UserQueryProcessor userFinder;
     UserModel_shp userOne = userFinder.getUserByFullName("One", "User", "P");
+
     std::string searchString;
     searchString = std::format("User {} {} secondary goal 1.1", userOne->getFirstName(), userOne->getLastName());
+
     GoalQueryProcessor goalFinder;
     UserGoalModel_shp goalToDelete = goalFinder.findGoalByUserIdAndExactDescription(userOne->getUserID(), searchString);
     REQUIRE(goalFinder.getAllErrorMessages().empty());
@@ -150,14 +152,112 @@ TEST_CASE(INTEGRATION_TEST_ID_GOALMODEL"3 Unit Test UserGoalModel delete")
 
 TEST_CASE(INTEGRATION_TEST_ID_GOALMODEL "4 Unit Test UserGoalModel update")
 {
+    UserQueryProcessor userFinder;
+    UserModel_shp userOne = userFinder.getUserByFullName("One", "User", "P");
+
+    GoalQueryProcessor goalFinder;
+    std::string searchString("A simple test of goal insertion for user one");
+
+    SUBCASE(INTEGRATION_TEST_ID_GOALMODEL "4.1 Unit Test UserGoalModel update failure path and success")
+    {
+        UserGoalModel_shp userOneGoal1 = goalFinder.findGoalByUserIdAndExactDescription(userOne->getUserID(), searchString);
+        REQUIRE(goalFinder.getAllErrorMessages().empty());
+        REQUIRE(userOneGoal1 != nullptr);
+
+        REQUIRE_FALSE(userOneGoal1->update());
+        REQUIRE_FALSE(userOneGoal1->getAllErrorMessages().empty());
+        REQUIRE(userOneGoal1->getAllErrorMessages() == doctest::Contains(" not modified!"));
+
+        std::size_t tempGoalId = userOneGoal1->getGoalId();
+        userOneGoal1->setGoalId(0);
+        REQUIRE_FALSE(userOneGoal1->update());
+        REQUIRE_FALSE(userOneGoal1->getAllErrorMessages().empty());
+        REQUIRE(userOneGoal1->getAllErrorMessages() == doctest::Contains(" not in Database, use Insert!"));
+
+        userOneGoal1->setGoalId(tempGoalId);
+        userOneGoal1->setPriority(25);
+        userOneGoal1->setDescription("This user goal has been updated");
+        REQUIRE(userOneGoal1->update());
+        REQUIRE(userOneGoal1->getAllErrorMessages().empty());
+    }
+
+    SUBCASE(INTEGRATION_TEST_ID_GOALMODEL "4.2 Unit Test UserGoalModel experiment with multiple updates")
+    {
+        searchString = std::format("User {} {} secondary goal 1.", userOne->getFirstName(), userOne->getLastName());
+        UserGoalList goalsToModify1 = goalFinder.findGoalsByUserIdAndSimilarDescription(userOne->getUserID(), searchString);
+        REQUIRE(goalFinder.getAllErrorMessages().empty());
+        REQUIRE_FALSE(goalsToModify1.empty());
+
+        for (auto goalToModify: goalsToModify1)
+        {
+            unsigned int newPriority = goalToModify->getPriority() - 1;
+            goalToModify->setPriority(newPriority);
+            goalToModify->setDescription(std::format("User {} {} secondary goal 1.{}, priority changed", userOne->getFirstName(), userOne->getLastName(), newPriority));
+            REQUIRE(goalToModify->update());
+            REQUIRE(goalToModify->getAllErrorMessages().empty());
+        }
+
+        searchString = std::format("User {} {} secondary goal 2.", userOne->getFirstName(), userOne->getLastName());
+        UserGoalList goalsToModify2 = goalFinder.findGoalsByUserIdAndSimilarDescription(userOne->getUserID(), searchString);
+        REQUIRE(goalFinder.getAllErrorMessages().empty());
+        REQUIRE_FALSE(goalsToModify2.empty());
+
+        for (auto goalToModify : goalsToModify2)
+        {
+            unsigned int newPriority = goalToModify->getPriority() - 1;
+            goalToModify->setPriority(newPriority);
+            goalToModify->setDescription(std::format("User {} {} secondary goal 2.{}, priority changed", userOne->getFirstName(), userOne->getLastName(), newPriority));
+            REQUIRE(goalToModify->update());
+            REQUIRE(goalToModify->getAllErrorMessages().empty());
+        }
+    }
 }
 
-TEST_CASE(INTEGRATION_TEST_ID_GOALMODEL"6 Test UserGoalModel save function")
+TEST_CASE(INTEGRATION_TEST_ID_GOALMODEL"5 Test all UserGoalModel queries")
 {
-}
+    UserQueryProcessor userFinder;
+    UserModel_shp userOne = userFinder.getUserByFullName("One", "User", "P");
 
-TEST_CASE(INTEGRATION_TEST_ID_GOALMODEL"7 Test Equality Operator")
-{
+    GoalQueryProcessor goalFinder;
+    std::string searchString("This user goal has been updated");
+
+    SUBCASE(INTEGRATION_TEST_ID_GOALMODEL"5.1 Test all UserGoalModel find goal by user id and description, then find it by goal id, test equality")
+    {
+        UserGoalModel_shp testGoalControl = goalFinder.findGoalByUserIdAndExactDescription(userOne->getUserID(), searchString);
+        REQUIRE(goalFinder.getAllErrorMessages().empty());
+        REQUIRE(testGoalControl != nullptr);
+
+        UserGoalModel_shp foundById = goalFinder.getGoalById(testGoalControl->getGoalId());
+        REQUIRE(goalFinder.getAllErrorMessages().empty());
+        REQUIRE(foundById != nullptr);
+        bool areEqual = *testGoalControl == *foundById;
+        REQUIRE(areEqual);
+
+        foundById->setUserId(foundById->getUserId() + 1);
+        areEqual = *testGoalControl == *foundById;
+        REQUIRE_FALSE(areEqual);
+    }
+
+    SUBCASE(INTEGRATION_TEST_ID_GOALMODEL
+        "5.2 Test get all goals from user one where the description"
+        " contains primary goal, then for each primary goal get all children")
+    {
+        searchString = " primary goal ";
+        UserGoalList parentGoals = goalFinder.findGoalsByUserIdAndSimilarDescription(userOne->getUserID(), searchString);
+        REQUIRE(goalFinder.getAllErrorMessages().empty());
+        REQUIRE_FALSE(parentGoals.empty());
+        REQUIRE_EQ(parentGoals.size(), static_cast<std::size_t>(2));
+
+        UserGoalList parent1Children = goalFinder.getAllChildrenFromParent(*parentGoals[0]);
+        REQUIRE(goalFinder.getAllErrorMessages().empty());
+        REQUIRE_FALSE(parent1Children.empty());
+        REQUIRE_EQ(parent1Children.size(), static_cast<std::size_t>(9));
+
+        UserGoalList parent2Children = goalFinder.getAllChildrenFromParent(*parentGoals[1]);
+        REQUIRE(goalFinder.getAllErrorMessages().empty());
+        REQUIRE_FALSE(parent2Children.empty());
+        REQUIRE_EQ(parent2Children.size(), static_cast<std::size_t>(9));
+    }
 }
 
 #endif // INTEGRATION_TEST_USERGOALMODEL_H_
