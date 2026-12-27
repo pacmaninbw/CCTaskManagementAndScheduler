@@ -241,7 +241,7 @@ std::string ModelDBInterface::conditionallyOutputCoreTimeStamps() const
 
 std::size_t ModelDBInterface::getPrimaryKeyValue(boost::mysql::results &dbResultSet)
 {
-    // If this is self test then we don't actually connect to the database, the code that
+    // If this is unit test then we don't actually connect to the database, the code that
     // tests insert statements still needs a value returned.
     if (m_unitTest)
     {

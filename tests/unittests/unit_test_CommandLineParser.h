@@ -32,7 +32,7 @@ TEST_CASE(UNIT_TEST_ID_COMMANDLINEPARSER "1 Positive path tests")
         REQUIRE(testProgramOptions.mySqlUrl == "127.0.0.1");
         REQUIRE_FALSE(testProgramOptions.forceErrors);
         REQUIRE_FALSE(testProgramOptions.forceExceptions);
-        REQUIRE_FALSE(testProgramOptions.runSelfTest);
+        REQUIRE_FALSE(testProgramOptions.runUnitTest);
         REQUIRE_FALSE(testProgramOptions.quitFirstFail);
         REQUIRE_FALSE(testProgramOptions.canConnectToDatabase);
         REQUIRE_FALSE(testProgramOptions.showTimeStamps);
@@ -65,7 +65,7 @@ TEST_CASE(UNIT_TEST_ID_COMMANDLINEPARSER "1 Positive path tests")
         REQUIRE(testProgramOptions.mySqlUrl == "127.0.0.1");
         REQUIRE_FALSE(testProgramOptions.forceErrors);
         REQUIRE_FALSE(testProgramOptions.forceExceptions);
-        REQUIRE_FALSE(testProgramOptions.runSelfTest);
+        REQUIRE_FALSE(testProgramOptions.runUnitTest);
         REQUIRE_FALSE(testProgramOptions.quitFirstFail);
         REQUIRE_FALSE(testProgramOptions.canConnectToDatabase);
         REQUIRE_FALSE(testProgramOptions.showTimeStamps);
@@ -100,7 +100,7 @@ TEST_CASE(UNIT_TEST_ID_COMMANDLINEPARSER "1 Positive path tests")
         REQUIRE(testProgramOptions.mySqlUrl == "127.0.0.1");
         REQUIRE(testProgramOptions.forceErrors);
         REQUIRE(testProgramOptions.forceExceptions);
-        REQUIRE_FALSE(testProgramOptions.runSelfTest);
+        REQUIRE_FALSE(testProgramOptions.runUnitTest);
         REQUIRE_FALSE(testProgramOptions.quitFirstFail);
         REQUIRE_FALSE(testProgramOptions.canConnectToDatabase);
         REQUIRE_FALSE(testProgramOptions.showTimeStamps);
@@ -123,8 +123,8 @@ TEST_CASE(UNIT_TEST_ID_COMMANDLINEPARSER "1 Positive path tests")
         char secondLongBoolean[] = "--force-errors";
         char shortBoolean[] = "-x"; // force exceptions
         char quitFirstFail[] = "--quit-first-fail";
-        char selfTest[] = "--run-self-test";
-        char *test_argv[] = {programName, testBoolean, secondLongBoolean, shortBoolean, quitFirstFail, selfTest, nullptr};
+        char unitTest[] = "--run-unit-test";
+        char *test_argv[] = {programName, testBoolean, secondLongBoolean, shortBoolean, quitFirstFail, unitTest, nullptr};
         int test_argc = (sizeof(test_argv) / sizeof(*test_argv)) - 1;
 
         const auto progOptions = parseCommandLine(test_argc, test_argv);
@@ -137,7 +137,7 @@ TEST_CASE(UNIT_TEST_ID_COMMANDLINEPARSER "1 Positive path tests")
         REQUIRE(testProgramOptions.mySqlUrl == "127.0.0.1");
         REQUIRE(testProgramOptions.forceErrors);
         REQUIRE(testProgramOptions.forceExceptions);
-        REQUIRE(testProgramOptions.runSelfTest);
+        REQUIRE(testProgramOptions.runUnitTest);
         REQUIRE(testProgramOptions.quitFirstFail);
         REQUIRE_FALSE(testProgramOptions.canConnectToDatabase);
         REQUIRE_FALSE(testProgramOptions.showTimeStamps);
@@ -171,7 +171,7 @@ TEST_CASE(UNIT_TEST_ID_COMMANDLINEPARSER "1 Positive path tests")
         REQUIRE(testProgramOptions.mySqlUrl == "127.0.0.1");
         REQUIRE_FALSE(testProgramOptions.forceErrors);
         REQUIRE_FALSE(testProgramOptions.forceExceptions);
-        REQUIRE_FALSE(testProgramOptions.runSelfTest);
+        REQUIRE_FALSE(testProgramOptions.runUnitTest);
         REQUIRE_FALSE(testProgramOptions.quitFirstFail);
         REQUIRE_FALSE(testProgramOptions.canConnectToDatabase);
         REQUIRE_FALSE(testProgramOptions.showTimeStamps);
@@ -230,7 +230,7 @@ TEST_CASE(UNIT_TEST_ID_COMMANDLINEPARSER "1 Positive path tests")
         REQUIRE(testProgramOptions.mySqlUrl == "127.0.0.1");
         REQUIRE_FALSE(testProgramOptions.forceErrors);
         REQUIRE_FALSE(testProgramOptions.forceExceptions);
-        REQUIRE_FALSE(testProgramOptions.runSelfTest);
+        REQUIRE_FALSE(testProgramOptions.runUnitTest);
         REQUIRE(testProgramOptions.quitFirstFail);
         REQUIRE_FALSE(testProgramOptions.canConnectToDatabase);
         REQUIRE_FALSE(testProgramOptions.showTimeStamps);

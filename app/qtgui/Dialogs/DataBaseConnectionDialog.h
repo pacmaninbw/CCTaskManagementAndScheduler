@@ -57,7 +57,7 @@ private:
     QGroupBox* m_qt_optionsGB = nullptr;
     QFormLayout* m_qt_optionsFormLayout = nullptr;
     QCheckBox* m_qt_verboseOutput = nullptr;
-    QCheckBox* m_qt_runSelftTest = nullptr;
+    QCheckBox* m_qt_runUnittTest = nullptr;
     QCheckBox* m_qt_forceErrors = nullptr;
     QCheckBox* m_qt_forceExceptions = nullptr;
 };

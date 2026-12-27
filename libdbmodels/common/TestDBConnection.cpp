@@ -16,7 +16,7 @@
 
 TestDBConnection::TestDBConnection()
 :   m_errorMessages{""},
-    m_selfTest{false},
+    m_unitTest{false},
     m_testProductionConn{false}
 {
     m_verboseOutput = programOptions.verboseOutput;
@@ -27,7 +27,7 @@ void TestDBConnection::debugShowVariables(std::string functionName) const noexce
 {
     std::cerr << "In " << functionName << ":\n";
     std::cerr << "\tformat_opts: " << (m_formatOpts.has_value()? "TRUE" : "FALSE") << "\n";
-    std::cerr << "\tinSelfTest: " << (m_selfTest? "TRUE" : "FALSE") << "\n";
+    std::cerr << "\tinUnitTest: " << (m_unitTest? "TRUE" : "FALSE") << "\n";
     std::cerr << "\tforceException: " << (m_forceException? "TRUE" : "FALSE") << "\n";
     std::cerr << std::endl;
 }

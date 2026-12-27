@@ -16,7 +16,7 @@ class unit_test_ScheduleItemQueryProcessor : public ScheduleItemQueryProcessor
 public:
     unit_test_ScheduleItemQueryProcessor() : ScheduleItemQueryProcessor(1)
     {
-        // By setting m_selfTest to true, the queries are not actually sent
+        // By setting m_unitTest to true, the queries are not actually sent
         // to the database server, data retrieved will not be examined for
         // content, since it didn't come from the database.
         m_unitTest = true;

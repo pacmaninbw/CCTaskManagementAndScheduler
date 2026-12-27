@@ -28,7 +28,7 @@ public:
     std::string getAllErrorMessages() const noexcept { return m_errorMessages; };
     inline void clearErrorMessages() { m_errorMessages.clear(); };
     void setForceExceptions(bool forceIt) { m_forceException = forceIt; };
-    void setSelfTest(bool isSelfTest) { m_unitTest = isSelfTest; };
+    void setUnitTest(bool isUnitTest) { m_unitTest = isUnitTest; };
     void testResetFormatOpts() { m_formatOpts.reset(); };
 
 #ifdef SHOW_DEBUG_VARIABLES
@@ -36,7 +36,7 @@ public:
     {
         std::cout << "In " << functionName << ":\n";
         std::cout << "\tformat_opts: " << (m_formatOpts.has_value()? "TRUE" : "FALSE") << "\n";
-        std::cout << "\tinSelfTest: " << (m_selfTest? "TRUE" : "FALSE") << "\n";
+        std::cout << "\tinUnitTest: " << (m_unitTest? "TRUE" : "FALSE") << "\n";
         std::cout << "\tforceException: " << (m_forceException? "TRUE" : "FALSE") << "\n";
         std::cout << std::endl;
     }
@@ -79,7 +79,7 @@ protected:
             {
                 if (m_verboseOutput)
                 {
-                    std::cout << "In Self Test Query is: \n\t" << query << std::endl;
+                    std::cout << "In Unit Test Query is: \n\t" << query << std::endl;
                 }
                 co_return staticResults;
             }

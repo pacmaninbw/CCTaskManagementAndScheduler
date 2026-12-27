@@ -17,9 +17,9 @@ class unit_test_UserModel : public UserModel
 public:
     unit_test_UserModel()
     {
-        // Since this is unit testing, set m_selfTest to true, this prevents
+        // Since this is unit testing, set m_unitTest to true, this prevents
         // the generated code from being executed and stored in the database.
-        setSelfTest(true);
+        setUnitTest(true);
     }
 // Member variables from CoreDBInterface or ModelDBInterface
     using UserModel::m_primaryKey;
@@ -341,7 +341,7 @@ TEST_CASE(UNIT_TEST_ID_USERMODEL"5 Unit Test User Model automatic user name gene
         bool insertPassed = unitTestUser.insert();
         if (!insertPassed)
         {
-            std::cerr << "unitTestUser.m_selfTest = " << (unitTestUser.m_unitTest? "TRUE": "FALSE") << std::endl;
+            std::cerr << "unitTestUser.m_unitTest = " << (unitTestUser.m_unitTest? "TRUE": "FALSE") << std::endl;
             std::cerr << "Insert Failed " << unitTestUser.getAllErrorMessages() << std::endl;
         }
         CHECK_EQ(true, insertPassed);
@@ -357,7 +357,7 @@ TEST_CASE(UNIT_TEST_ID_USERMODEL"5 Unit Test User Model automatic user name gene
         bool insertPassed = unitTestUser.insert();
         if (!insertPassed)
         {
-            std::cerr << "unitTestUser.m_selfTest = " << (unitTestUser.m_unitTest? "TRUE": "FALSE") << std::endl;
+            std::cerr << "unitTestUser.m_unitTest = " << (unitTestUser.m_unitTest? "TRUE": "FALSE") << std::endl;
             std::cerr << "Insert Failed " << unitTestUser.getAllErrorMessages() << std::endl;
         }
         REQUIRE_EQ(true, insertPassed);

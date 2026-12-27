@@ -16,7 +16,7 @@ struct ProgramOptions
     std::string userTestDataFile;
     std::string taskTestDataFile;
     bool verboseOutput = false;
-    bool runSelfTest = false;
+    bool runUnitTest = false;
     bool forceErrors = false;
     bool forceExceptions = false;
     bool quitFirstFail = false;

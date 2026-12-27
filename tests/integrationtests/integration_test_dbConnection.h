@@ -16,7 +16,7 @@ TEST_CASE(INTEGRATION_TEST_ID_DBCONNECTION "1.1 Force exception test database co
 {
     TestDBConnection integration_test_dbConnection;
 
-    REQUIRE_FALSE(integration_test_dbConnection.isSelfTest());
+    REQUIRE_FALSE(integration_test_dbConnection.isUnitTest());
     REQUIRE_FALSE(integration_test_dbConnection.isConnectingToProductionDB());
     REQUIRE_FALSE(integration_test_dbConnection.hasFormatOptions());
     REQUIRE_FALSE(integration_test_dbConnection.isForcingExcpetions());
@@ -30,7 +30,7 @@ TEST_CASE(INTEGRATION_TEST_ID_DBCONNECTION "1.1 Force exception test database co
     std::cerr << actualError << std::endl;
     REQUIRE(actualError == doctest::Contains(expectedError));
 
-    REQUIRE_FALSE(integration_test_dbConnection.isSelfTest());
+    REQUIRE_FALSE(integration_test_dbConnection.isUnitTest());
     REQUIRE_FALSE(integration_test_dbConnection.isConnectingToProductionDB());
     REQUIRE_FALSE(integration_test_dbConnection.hasFormatOptions());
 }
@@ -39,14 +39,14 @@ TEST_CASE(INTEGRATION_TEST_ID_DBCONNECTION "1.2 Integration test database connec
 {
     TestDBConnection integration_test_dbConnection;
 
-    REQUIRE_FALSE(integration_test_dbConnection.isSelfTest());
+    REQUIRE_FALSE(integration_test_dbConnection.isUnitTest());
     REQUIRE_FALSE(integration_test_dbConnection.isConnectingToProductionDB());
     REQUIRE_FALSE(integration_test_dbConnection.hasFormatOptions());
     REQUIRE_FALSE(integration_test_dbConnection.isForcingExcpetions());
 
     REQUIRE(integration_test_dbConnection.runTestConnect());
 
-    REQUIRE_FALSE(integration_test_dbConnection.isSelfTest());
+    REQUIRE_FALSE(integration_test_dbConnection.isUnitTest());
     REQUIRE_FALSE(integration_test_dbConnection.isConnectingToProductionDB());
     REQUIRE(integration_test_dbConnection.hasFormatOptions());
 }
@@ -55,7 +55,7 @@ TEST_CASE(INTEGRATION_TEST_ID_DBCONNECTION "1.3 Integration test production data
 {
     TestDBConnection integration_test_dbConnection;
 
-    REQUIRE_FALSE(integration_test_dbConnection.isSelfTest());
+    REQUIRE_FALSE(integration_test_dbConnection.isUnitTest());
     REQUIRE_FALSE(integration_test_dbConnection.isConnectingToProductionDB());
     REQUIRE_FALSE(integration_test_dbConnection.hasFormatOptions());
     REQUIRE_FALSE(integration_test_dbConnection.isForcingExcpetions());
@@ -63,7 +63,7 @@ TEST_CASE(INTEGRATION_TEST_ID_DBCONNECTION "1.3 Integration test production data
     integration_test_dbConnection.testAllConnections();
     REQUIRE(integration_test_dbConnection.runTestConnect());
 
-    REQUIRE_FALSE(integration_test_dbConnection.isSelfTest());
+    REQUIRE_FALSE(integration_test_dbConnection.isUnitTest());
     REQUIRE(integration_test_dbConnection.isConnectingToProductionDB());
     REQUIRE(integration_test_dbConnection.hasFormatOptions());
 

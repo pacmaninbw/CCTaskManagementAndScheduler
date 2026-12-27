@@ -121,7 +121,7 @@ std::vector<std::string> ScheduleItemQueryProcessor::findEventSToRepeat(std::str
 
         if (!m_unitTest)
         {
-            // localresult will abort with an assert in self test
+            // localresult will abort with an assert in unit test
             if (!localResult.rows().empty())
             {
                 for (auto row: localResult.rows())

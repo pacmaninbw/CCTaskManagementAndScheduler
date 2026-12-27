@@ -26,7 +26,7 @@ PlannerInitializer::PlannerInitializer(int argc, char *argv[])
     programOptions.userTestDataFile = "";
     programOptions.taskTestDataFile = "";
     programOptions.verboseOutput = false;
-    programOptions.runSelfTest = false;
+    programOptions.runUnitTest = false;
     programOptions.forceErrors = false;
     programOptions.forceExceptions = false;
     programOptions.quitFirstFail = false;

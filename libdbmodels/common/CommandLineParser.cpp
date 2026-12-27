@@ -39,7 +39,7 @@ static po::options_description addOptions()
 		("user-data-file", po::value<std::string>()->default_value("Testing/testData/userData.txt"), "File path including file name to user test data")
 		("task-data-file", po::value<std::string>()->default_value("Testing/testData/planData.txt"), "File path including file name to task test data")
 		("verbose", "Output additional information for testing and debugging.")
-		("run-self-test", "Execute model self test")
+		("run-unit-test", "Execute model unit test")
 		("force-errors,e", "Force error conditions during negative test path")
 		("force-exceptions,x", "Force exceptions in model tests")
 		("quit-first-fail,q", "Stop execution on first failure")
@@ -153,9 +153,9 @@ static auto processProgramOptions(po::variables_map& inputOptions,
 		programOptions.verboseOutput = true;
 	}
 
-	if (inputOptions.count("run-self-test"))
+	if (inputOptions.count("run-unit-test"))
 	{
-		programOptions.runSelfTest = true;
+		programOptions.runUnitTest = true;
 	}
 
 	if (inputOptions.count("force-errors"))

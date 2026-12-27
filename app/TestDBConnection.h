@@ -38,7 +38,7 @@ private:
     bool m_qt_verboseOutput;
     bool forceError;
     bool forceException;
-    bool inSelfTest;
+    bool inUnitTest;
     std::optional<boost::mysql::format_options> format_opts;
 };
 

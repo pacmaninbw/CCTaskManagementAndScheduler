@@ -86,7 +86,7 @@ boost::asio::awaitable<boost::mysql::results> CoreDBInterface::coRoutineExecuteS
     {
         if (m_verboseOutput)
         {
-            std::cout << "In Self Test Query is: \n\t" << query << std::endl;
+            std::cout << "In Unit Test Query is: \n\t" << query << std::endl;
         }
         boost::mysql::results selectResult;
         co_return selectResult;

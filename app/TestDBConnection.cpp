@@ -20,7 +20,7 @@ TestDBConnection::TestDBConnection()
     m_qt_verboseOutput{programOptions.verboseOutput},
     forceError{programOptions.forceErrors},
     forceException{programOptions.forceExceptions},
-    inSelfTest{false}
+    inUnitTest{false}
 {
 }
 
@@ -28,7 +28,7 @@ void TestDBConnection::debugShowVariables(std::string functionName) const noexce
 {
     std::cerr << "In " << functionName << ":\n";
     std::cerr << "\tformat_opts: " << (format_opts.has_value()? "TRUE" : "FALSE") << "\n";
-    std::cerr << "\tinSelfTest: " << (inSelfTest? "TRUE" : "FALSE") << "\n";
+    std::cerr << "\tinUnitTest: " << (inUnitTest? "TRUE" : "FALSE") << "\n";
     std::cerr << "\tforceException: " << (forceException? "TRUE" : "FALSE") << "\n";
     std::cerr << std::endl;
 }

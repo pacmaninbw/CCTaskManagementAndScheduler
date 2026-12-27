@@ -173,7 +173,7 @@ bool DataBaseConnectionDialog::validateAndUpdateProgramOption()
     programOptions.mySqlUrl = m_qt_mySqlUrl->text().toStdString();
     programOptions.mySqlDBName = m_qt_mySqlDBName->text().toStdString();
     programOptions.verboseOutput = m_qt_verboseOutput->isChecked();
-    programOptions.runSelfTest = m_qt_runSelftTest->isChecked();
+    programOptions.runUnitTest = m_qt_runUnittTest->isChecked();
     programOptions.forceErrors = m_qt_forceErrors->isChecked();
     programOptions.forceExceptions = m_qt_forceExceptions->isChecked();
 
@@ -202,9 +202,9 @@ QGroupBox *DataBaseConnectionDialog::setUpOptionsGB()
         "verboseOutput", m_qt_optionsGB);
     m_qt_optionsFormLayout->addWidget(m_qt_verboseOutput);
 
-    m_qt_runSelftTest = common::namedWidgetWithText<QCheckBox>("Enable Self Test",
-        "m_qt_runSelftTest", m_qt_optionsGB);
-    m_qt_optionsFormLayout->addWidget(m_qt_runSelftTest);
+    m_qt_runUnittTest = common::namedWidgetWithText<QCheckBox>("Enable Unit Test",
+        "m_qt_runUnittTest", m_qt_optionsGB);
+    m_qt_optionsFormLayout->addWidget(m_qt_runUnittTest);
 
     m_qt_forceErrors = common::namedWidgetWithText<QCheckBox>("Force Errors",
         "forceErrors", m_qt_optionsGB);
