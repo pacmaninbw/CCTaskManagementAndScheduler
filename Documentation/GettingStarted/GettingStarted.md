@@ -9,7 +9,7 @@ The build has been tested in 2 Integrated Development Environments, Visual Studi
 
 ## Prerequisites to build the MyDayPlanner application  
  1. [Install the MariaDB](https://github.com/pacmaninbw/CCTaskManagementAndScheduler/blob/master/Documentation/GettingStarted/InstallMariaDB.md) database server
- 2. Install the necessary libraries and applications  
+ 2. Install the necessary [libraries and applications](https://github.com/pacmaninbw/CCTaskManagementAndScheduler/blob/master/Documentation/GettingStarted/InstallRequiredLibandApps.md)  
   A. Install the Boost libraries  
   B. Install the Qt library  
   C. Install the SSL library  
