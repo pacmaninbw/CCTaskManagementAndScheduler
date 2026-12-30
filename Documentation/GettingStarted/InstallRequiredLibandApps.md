@@ -79,3 +79,16 @@ sudo apt update
 sudo apt install libssl-dev
 ```
 
+## Install the lcov and genhtml applications  
+
+The CMake build runs lcov and genhtml to check test coverage after running the unit and integration tests.  
+
+LCOV is a code coverage front-end—most commonly for GCC's gcov—that collects line, function, branch, and MC/DC coverage data into .info tracefiles and pairs with genhtml to generate interactive HTML reports.  
+
+**bash**  
+
+```
+sudo apt update
+sudo apt install -y lcov
+```
+
