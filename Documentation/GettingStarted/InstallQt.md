@@ -1,3 +1,0 @@
-# Install the Qt Libraries
-
-

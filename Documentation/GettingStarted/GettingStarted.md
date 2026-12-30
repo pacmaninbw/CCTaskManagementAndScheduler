@@ -1,6 +1,6 @@
 # Getting Started  
 
-The build has been tested in 2 Integrated Development Environments, Visual Studio Code and QtCreator. The details provided here describe a build done completely in the Ubunut Terminal.  
+The build has been tested in 2 Integrated Development Environments, Visual Studio Code and QtCreator. The details provided here describe a build done completely in the Ubuntu Terminal.  
 
 ## Assumptions  
  1. The build is being performed on Ubuntu 24.04 LTS or a newer version of Ubuntu.  
